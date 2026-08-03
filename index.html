@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NORD">
+<meta name="theme-color" content="#04060d">
+<title>NORD — Operation Norway</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap');
+
+:root{
+  --void:#04060d;
+  --panel:rgba(12,19,35,.72);
+  --panel-solid:#0b1120;
+  --edge:rgba(130,165,225,.13);
+
+  --aur1:#3ff0a8;
+  --aur2:#4bb4f5;
+  --aur3:#9d7bf5;
+
+  --ice:#eaf0ff;
+  --frost:#8496bd;
+  --dim:#5a678a;
+
+  --flare:#ff7a4d;
+  --flag:#d64545;
+
+  --pad:15px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--void);
+  color:var(--ice);
+  min-height:100vh;
+  overflow-x:hidden;
+  padding:0 var(--pad) calc(60px + env(safe-area-inset-bottom));
+  max-width:520px;margin:0 auto;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ══════════ AURORA FIELD ══════════ */
+#sky{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--void)}
+.band{position:absolute;border-radius:50%;filter:blur(70px);opacity:.30;will-change:transform}
+.b1{width:150%;height:52%;top:-14%;left:-28%;
+  background:radial-gradient(ellipse at 50% 50%,var(--aur1),transparent 68%);
+  animation:sway1 26s ease-in-out infinite alternate}
+.b2{width:135%;height:46%;top:6%;left:-8%;
+  background:radial-gradient(ellipse at 50% 50%,var(--aur2),transparent 68%);
+  animation:sway2 34s ease-in-out infinite alternate}
+.b3{width:120%;height:44%;bottom:-6%;left:-14%;
+  background:radial-gradient(ellipse at 50% 50%,var(--aur3),transparent 70%);
+  opacity:.20;
+  animation:sway3 30s ease-in-out infinite alternate}
+@keyframes sway1{from{transform:translate3d(0,0,0) rotate(-4deg) scaleY(1)}to{transform:translate3d(7%,5%,0) rotate(5deg) scaleY(1.25)}}
+@keyframes sway2{from{transform:translate3d(4%,3%,0) rotate(3deg)}to{transform:translate3d(-7%,-4%,0) rotate(-6deg) scaleY(1.2)}}
+@keyframes sway3{from{transform:translate3d(-5%,0,0) rotate(2deg)}to{transform:translate3d(6%,-4%,0) rotate(-4deg)}}
+
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(1px 1px at 12% 8%,#fff,transparent),
+    radial-gradient(1px 1px at 34% 22%,#cfe0ff,transparent),
+    radial-gradient(1px 1px at 61% 5%,#fff,transparent),
+    radial-gradient(1px 1px at 79% 31%,#bcd4ff,transparent),
+    radial-gradient(1px 1px at 22% 47%,#fff,transparent),
+    radial-gradient(1px 1px at 90% 60%,#dbe7ff,transparent),
+    radial-gradient(1px 1px at 47% 73%,#fff,transparent),
+    radial-gradient(1px 1px at 8% 88%,#c3d8ff,transparent),
+    radial-gradient(1px 1px at 68% 91%,#fff,transparent);
+  background-size:100% 100%}
+
+/* ══════════ SCROLL STAR (signature) ══════════ */
+#trail{position:fixed;top:23vh;left:0;width:100%;height:1px;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(63,240,168,.30),rgba(75,180,245,.16),transparent);
+  transform-origin:left center;transform:scaleX(0);transition:transform .12s linear}
+#star{position:fixed;top:23vh;left:0;width:26px;height:26px;z-index:-1;pointer-events:none;
+  margin:-13px 0 0 -13px;transition:transform .1s linear,left .1s linear;
+  filter:drop-shadow(0 0 9px rgba(63,240,168,.85)) drop-shadow(0 0 22px rgba(75,180,245,.45))}
+
+/* ══════════ HEADER ══════════ */
+header{padding:calc(20px + env(safe-area-inset-top)) 0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mark{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.28rem;letter-spacing:-.4px;line-height:1}
+.mark em{font-style:normal;color:var(--aur1)}
+.live{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:.6rem;
+  font-weight:700;letter-spacing:1.6px;color:var(--aur1);border:1px solid rgba(63,240,168,.3);
+  background:rgba(63,240,168,.07);padding:5px 9px;border-radius:99px;white-space:nowrap}
+.blip{width:5px;height:5px;border-radius:50%;background:var(--aur1);box-shadow:0 0 7px var(--aur1);animation:blip 2.4s infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* ══════════ DAY RAIL ══════════ */
+#rail{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-width:52px;padding:8px 6px;border-radius:13px;text-align:center;cursor:pointer;
+  background:rgba(255,255,255,.03);border:1px solid var(--edge);transition:all .18s ease}
+.chip .cd{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:1px;color:var(--dim);font-weight:700}
+.chip .cn{font-family:'Bricolage Grotesque',sans-serif;font-size:1.12rem;font-weight:700;line-height:1.2;color:var(--frost)}
+.chip.sel{background:linear-gradient(160deg,rgba(63,240,168,.16),rgba(75,180,245,.09));border-color:rgba(63,240,168,.5)}
+.chip.sel .cn{color:#fff}
+.chip.sel .cd{color:var(--aur1)}
+.chip.today::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--flare);margin:3px auto 0}
+.chip.past .cn{color:var(--dim)}
+.chip.past{opacity:.55}
+
+/* ══════════ CARDS ══════════ */
+.card{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--edge);border-radius:20px;padding:17px;margin-bottom:13px;
+  box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:1.8px;
+  color:var(--dim);text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lbl .r{color:var(--frost);letter-spacing:.8px}
+
+/* ══════════ HERO DAY ══════════ */
+#hero{padding:19px 17px;position:relative;overflow:hidden;
+  background:linear-gradient(165deg,rgba(63,240,168,.09),rgba(12,19,35,.82) 55%);
+  border-color:rgba(63,240,168,.2)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:11px}
+#dayNo{font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:800;letter-spacing:2px;color:var(--aur1)}
+#dayDate{font-family:'Bricolage Grotesque',sans-serif;font-size:2.05rem;font-weight:800;line-height:.98;letter-spacing:-1.1px;margin-top:5px}
+#basePill{flex:0 0 auto;text-align:right}
+#basePill .bk{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:1.6px;color:var(--dim)}
+#basePill .bv{font-family:'Bricolage Grotesque',sans-serif;font-size:.98rem;font-weight:700;color:var(--aur2);line-height:1.2;margin-top:2px}
+#basePill .bn{font-size:.63rem;color:var(--dim);margin-top:2px;line-height:1.3}
+#headline{font-family:'Bricolage Grotesque',sans-serif;font-size:1.02rem;font-weight:700;color:#fff;
+  padding-top:12px;border-top:1px solid rgba(255,255,255,.08);letter-spacing:-.2px}
+#brief{font-size:.85rem;line-height:1.55;color:var(--frost);margin-top:6px}
+
+/* ══════════ STREAK ══════════ */
+#streakCard{background:linear-gradient(160deg,rgba(75,180,245,.09),rgba(12,19,35,.8));border-color:rgba(75,180,245,.2)}
+.clock{display:flex;align-items:baseline;justify-content:center;gap:3px;font-family:'JetBrains Mono',monospace;font-weight:800;padding:3px 0 4px}
+.clock .n{font-size:2.15rem;color:#fff;text-shadow:0 0 24px rgba(63,240,168,.45)}
+.clock .u{font-size:.72rem;color:var(--dim);margin-right:9px;font-weight:700}
+.clock .u:last-child{margin-right:0}
+#lastZyn{text-align:center;font-size:.68rem;color:var(--dim);margin-top:2px;font-family:'JetBrains Mono',monospace;letter-spacing:.4px}
+#resetRow{display:flex;gap:7px;justify-content:center;margin-top:11px;flex-wrap:wrap;align-items:center}
+#resetRow input{background:rgba(0,0,0,.4);border:1px solid var(--edge);color:var(--ice);
+  padding:7px 9px;border-radius:9px;font-size:.72rem;font-family:'Inter'}
+.mini{background:transparent;border:1px solid var(--edge);color:var(--frost);padding:7px 11px;border-radius:9px;
+  font-size:.63rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;font-family:'JetBrains Mono',monospace}
+.mini:active{transform:scale(.96)}
+.mini.on{border-color:rgba(63,240,168,.5);color:var(--aur1)}
+
+/* ══════════ TIMELINE ══════════ */
+.tl{position:relative;padding-left:18px}
+.tl::before{content:'';position:absolute;left:4px;top:7px;bottom:9px;width:1px;
+  background:linear-gradient(180deg,var(--aur1),rgba(75,180,245,.5),transparent)}
+.tlrow{position:relative;padding:0 0 15px}
+.tlrow:last-child{padding-bottom:0}
+.tlrow::before{content:'';position:absolute;left:-18px;top:5px;width:9px;height:9px;border-radius:50%;
+  background:var(--void);border:1.5px solid var(--aur2)}
+.tlrow.key::before{background:var(--aur1);border-color:var(--aur1);box-shadow:0 0 9px var(--aur1)}
+.tlt{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:800;color:var(--aur2);letter-spacing:.8px}
+.tlw{font-size:.87rem;font-weight:600;color:#e6ecff;margin-top:2px;line-height:1.4}
+.tln{font-size:.74rem;color:var(--dim);margin-top:3px;line-height:1.5}
+
+/* ══════════ PICK LISTS (eat / do) ══════════ */
+.pick{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.pick:first-child{padding-top:0}
+.pick:last-child{border-bottom:none;padding-bottom:0}
+.pkh{display:flex;justify-content:space-between;align-items:baseline;gap:9px}
+.pkn{font-family:'Bricolage Grotesque',sans-serif;font-size:.92rem;font-weight:700;color:#fff;letter-spacing:-.1px}
+.pkt{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:.52rem;font-weight:700;letter-spacing:1.1px;
+  text-transform:uppercase;padding:3px 7px;border-radius:5px;
+  background:rgba(75,180,245,.11);color:var(--aur2);border:1px solid rgba(75,180,245,.22)}
+.pkt.g{background:rgba(63,240,168,.1);color:var(--aur1);border-color:rgba(63,240,168,.22)}
+.pkt.v{background:rgba(157,123,245,.11);color:var(--aur3);border-color:rgba(157,123,245,.24)}
+.pkt.o{background:rgba(255,122,77,.11);color:var(--flare);border-color:rgba(255,122,77,.24)}
+.pkw{font-size:.78rem;color:var(--frost);line-height:1.5;margin-top:4px}
+
+/* ══════════ CRAVING ══════════ */
+#cravCard{border-color:rgba(255,122,77,.2)}
+.gauge{display:flex;gap:4px;margin-bottom:11px}
+.seg{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.07)}
+.seg.f{background:linear-gradient(90deg,var(--flare),#ff9d6e);box-shadow:0 0 10px rgba(255,122,77,.4)}
+.seg.fl{background:linear-gradient(90deg,var(--aur1),#7df0c4);box-shadow:0 0 10px rgba(63,240,168,.35)}
+#cravLvl{font-family:'Bricolage Grotesque',sans-serif;font-size:1.35rem;font-weight:800;letter-spacing:-.4px}
+.hot{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.055);font-size:.81rem;line-height:1.5;color:#dde5fa;
+  display:flex;gap:8px;align-items:flex-start}
+.hot:last-child{border-bottom:none;padding-bottom:0}
+.hot i{flex:0 0 auto;font-style:normal;color:var(--flare);font-size:.7rem;margin-top:2px}
+
+.btn{width:100%;background:transparent;border:1.5px solid var(--flare);color:var(--flare);
+  padding:15px;border-radius:15px;font-family:'Bricolage Grotesque',sans-serif;font-size:.92rem;font-weight:800;
+  letter-spacing:.4px;text-transform:uppercase;cursor:pointer;transition:all .2s ease;margin-top:13px}
+.btn.live{background:linear-gradient(135deg,var(--flare),#ff5a7a);color:#180500;border-color:transparent;
+  box-shadow:0 0 28px rgba(255,122,77,.4)}
+.btn:active{transform:scale(.975)}
+#wave{display:none;margin-top:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,122,77,.22);
+  border-radius:14px;padding:14px}
+#wave.show{display:block}
+#waveHead{font-family:'Bricolage Grotesque',sans-serif;font-size:.88rem;font-weight:800;color:#ffd0ba;margin-bottom:7px}
+#waveBody{font-size:.83rem;line-height:1.58;color:#e6ecff}
+#waveBody b{color:var(--flare)}
+#waveTask{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);
+  font-size:.83rem;line-height:1.5;color:#fff;font-weight:600}
+.kit{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.kit span{font-family:'JetBrains Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:.6px;
+  padding:5px 9px;border-radius:99px;background:rgba(63,240,168,.07);
+  border:1px solid rgba(63,240,168,.22);color:var(--aur1)}
+
+/* ══════════ STATS ══════════ */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.st{padding:13px 9px;border-radius:14px;text-align:center;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.05)}
+.stv{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.34rem;color:var(--aur2);
+  text-shadow:0 0 16px rgba(75,180,245,.3);line-height:1.1}
+.stl{font-family:'JetBrains Mono',monospace;font-size:.53rem;color:var(--dim);letter-spacing:1.1px;
+  text-transform:uppercase;margin-top:5px}
+.note{font-size:.66rem;color:var(--dim);text-align:center;margin-top:11px;line-height:1.5}
+
+/* ══════════ MILESTONES ══════════ */
+.ms{display:flex;align-items:center;gap:11px;padding:8px 0}
+.msb{flex:0 0 auto;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--dim);
+  display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800}
+.ms.hit .msb{background:linear-gradient(135deg,var(--aur1),var(--aur2));border-color:transparent;color:#031510}
+.msl{font-size:.83rem;color:var(--frost);flex:1}
+.ms.hit .msl{color:#fff;font-weight:600}
+.msx{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--dim);letter-spacing:.6px}
+
+/* ══════════ INTEL ══════════ */
+#intelCard{background:linear-gradient(160deg,rgba(157,123,245,.09),rgba(12,19,35,.8));border-color:rgba(157,123,245,.2)}
+#intelBody{font-size:.88rem;line-height:1.6;color:#e8edfb}
+#intelBody b{color:var(--aur3);font-weight:700}
+#intelNext{margin-top:12px}
+
+/* ══════════ WARN ══════════ */
+.warn{background:rgba(255,122,77,.08);border:1px solid rgba(255,122,77,.3);border-radius:12px;
+  padding:11px 13px;font-size:.8rem;line-height:1.55;color:#ffddd0;margin-top:12px}
+.warn b{color:var(--flare)}
+
+footer{text-align:center;font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--dim);
+  letter-spacing:1.4px;padding:18px 0 8px;text-transform:uppercase}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+:focus-visible{outline:2px solid var(--aur1);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<div id="sky"><div class="band b1"></div><div class="band b2"></div><div class="band b3"></div></div>
+<div id="stars"></div>
+<div id="trail"></div>
+<svg id="star" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 0 L13.7 9.1 L24 12 L13.7 14.9 L12 24 L10.3 14.9 L0 12 L10.3 9.1 Z" fill="#c9ffe9"/>
+</svg>
+
+<header>
+  <div class="mark">OPERATION <em>NORD</em></div>
+  <div class="live"><span class="blip"></span><span id="hdrStreak">—</span></div>
+</header>
+
+<div id="rail"></div>
+
+<!-- HERO -->
+<div class="card" id="hero">
+  <div class="hero-top">
+    <div>
+      <div id="dayNo">—</div>
+      <div id="dayDate">—</div>
+    </div>
+    <div id="basePill">
+      <div class="bk">BASE</div>
+      <div class="bv" id="baseName">—</div>
+      <div class="bn" id="baseNote"></div>
+    </div>
+  </div>
+  <div id="headline">—</div>
+  <div id="brief"></div>
+  <div id="heroWarn"></div>
+</div>
+
+<!-- STREAK -->
+<div class="card" id="streakCard">
+  <div class="lbl">Nicotine-free streak <span class="r" id="statusWord">ACTIVE</span></div>
+  <div class="clock">
+    <span class="n" id="cD">0</span><span class="u">d</span>
+    <span class="n" id="cH">00</span><span class="u">h</span>
+    <span class="n" id="cM">00</span><span class="u">m</span>
+    <span class="n" id="cS">00</span><span class="u">s</span>
+  </div>
+  <div id="lastZyn"></div>
+  <div id="resetRow">
+    <button class="mini" id="editBtn" onclick="toggleEdit()">Edit anchor</button>
+  </div>
+</div>
+
+<!-- TODAY'S RUN -->
+<div class="card">
+  <div class="lbl">Today's run <span class="r" id="runMeta"></span></div>
+  <div class="tl" id="timeline"></div>
+</div>
+
+<!-- FUEL -->
+<div class="card">
+  <div class="lbl">Fuel <span class="r" id="eatMeta"></span></div>
+  <div id="eatList"></div>
+</div>
+
+<!-- MOVES -->
+<div class="card">
+  <div class="lbl">Moves</div>
+  <div id="doList"></div>
+</div>
+
+<!-- CRAVING -->
+<div class="card" id="cravCard">
+  <div class="lbl">Craving forecast <span class="r" id="cravLvl">—</span></div>
+  <div class="gauge" id="gauge"></div>
+  <div id="hotspots"></div>
+  <button class="btn" id="defendBtn" onclick="defend()">Defend the streak</button>
+  <div id="wave">
+    <div id="waveHead">Ride the wave — 10:00</div>
+    <div id="waveBody"><b>This is not a nicotine craving. It's a request for relief.</b> A craving peaks and collapses inside ten minutes whether you feed it or not. You don't have to beat it. You have to outlast it.</div>
+    <div id="waveTask"></div>
+    <div class="kit">
+      <span>TEAZA</span><span>COLD WATER</span><span>MINT</span><span>WALK</span><span>PUSHUPS</span>
+    </div>
+  </div>
+</div>
+
+<!-- INTEL -->
+<div class="card" id="intelCard">
+  <div class="lbl">Norway intel <span class="r" id="intelTag"></span></div>
+  <div id="intelBody">—</div>
+  <button class="mini" id="intelNext" onclick="rollIntel()">Next →</button>
+</div>
+
+<!-- STATS -->
+<div class="card">
+  <div class="lbl">Ledger</div>
+  <div class="grid">
+    <div class="st"><div class="stv" id="sSkip">0</div><div class="stl">Pouches skipped</div></div>
+    <div class="st"><div class="stv" id="sCash">$0</div><div class="stl">Money saved</div></div>
+    <div class="st"><div class="stv" id="sMg">0mg</div><div class="stl">Nicotine avoided</div></div>
+    <div class="st"><div class="stv" id="sRec">—</div><div class="stl">Receptors</div></div>
+  </div>
+  <div class="note">Against your logged baseline: 15 pouches/day · 6&nbsp;mg · $0.40/pouch</div>
+</div>
+
+<!-- MILESTONES -->
+<div class="card">
+  <div class="lbl">Milestones <span class="r" id="msMeta"></span></div>
+  <div id="msList"></div>
+</div>
+
+<footer>SFO · AMS · OSL · BOO · REINE · HENNINGSVÆR · OSL · SFO</footer>
+
+<script>
+/* ═══════════════════════════════════════════
+   ANCHOR — last Zyn: Aug 1 2026, 1:00 PM PT
+   ═══════════════════════════════════════════ */
+const DEFAULT_ANCHOR = new Date('2026-08-01T13:00:00-07:00').getTime();
+
+const BASELINE_PPD = 15, MG = 6, COST = 0.40;
+
+/* ═══════════ STORE (works hosted, local, or in-app) ═══════════ */
+const mem = {};
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v===null? (k in mem? mem[k]:null) : v; }catch(e){ return k in mem? mem[k]:null; } },
+  set(k,v){ mem[k]=String(v); try{ localStorage.setItem(k,String(v)); }catch(e){} }
+};
+
+/* ═══════════════════════════════════════════
+   THE TRIP
+   ═══════════════════════════════════════════ */
+const DAYS = [
+{
+ key:'2026-08-02', n:'D-1', date:'Sun 2 Aug', dow:'SUN', dnum:'2',
+ base:'San Francisco', baseNote:'Home',
+ headline:'Last day stateside',
+ brief:'Everything you forget today you buy in Norway at Norwegian prices. Pack like it.',
+ timeline:[
+   {t:'ALL DAY', w:'Pack + charge everything', n:'Passport. KLM booking X25YZ4. Gotogate order 1114-459-766. Adapter (Type C/F, 230V). Battery bank.', key:true},
+   {t:'DO NOW', w:'Download offline maps', n:'Google Maps offline areas for Lofoten, Bodø and Oslo. Signal on the E10 and out at Bunes is patchy to nonexistent.'},
+   {t:'DO NOW', w:'Sort the phone plan', n:'eSIM or international roaming. You are gone 12 days across two countries.'},
+   {t:'PACK', w:'TeaZa + mints in the personal item', n:'Not the checked bag. The whole point is reaching them at 35,000 feet.'},
+   {t:'TONIGHT', w:'Sleep early', n:'Tomorrow is a 13:45 departure and roughly eleven hours in seat 37B.'}
+ ],
+ eat:[{name:'Eat a real meal tonight',tag:'PREP',cls:'g',why:'Tomorrow is airport food, then airline food, then more airport food. Front-load something good.'}],
+ dos:[
+   {name:'Screenshot everything',tag:'ADMIN',cls:'',why:'Torghatten ferry reservation, both hotel confirmations, rental car booking, KLM boarding passes. Screenshots work without signal. Apps often do not.'},
+   {name:'Check the rental car toll setup',tag:'ADMIN',cls:'',why:'Norwegian roads run on AutoPASS. Confirm the rental includes a tag or you get invoiced later at a markup.'},
+   {name:'Layer check',tag:'PACK',cls:'',why:'Lofoten in August runs roughly 12–17°C and does whatever it wants. Rain shell, warm mid-layer, real boots for Reinebringen.'}
+ ],
+ craving:{lvl:'MEDIUM',fill:3,hot:[
+   'Packing is idle hands with a free hand. Classic pouch window.',
+   'Day two of the streak. The 48-hour mark is where most attempts die.'
+ ]},
+ intel:{tag:'SUPPLY',body:'<b>You cannot buy a Zyn in Norway.</b> Tobacco-free nicotine pouches are not approved for retail sale or private import there — Norwegian customs blocks them outright as of January 2026. Traditional tobacco snus is legal and everywhere, but that is a different product with a different problem. Your supply chain is about to be cut for you by the Norwegian state.'}
+},
+{
+ key:'2026-08-03', n:'DAY 01', date:'Mon 3 Aug', dow:'MON', dnum:'3',
+ base:'In the air', baseNote:'Seat 37B',
+ headline:'SFO → Amsterdam',
+ brief:'The single longest unbroken stretch of the entire trip. No exits, no smoking areas, nowhere to go.',
+ timeline:[
+   {t:'~10:45', w:'Leave for SFO', n:'Three hours ahead of an international departure. Terminal I, KLM.'},
+   {t:'13:45', w:'KL0606 departs SFO', n:'Economy, booking class R, seat 37B. Check-in bag 23 kg max.', key:true},
+   {t:'~15:45', w:'Meal service', n:'Eat it, then try to sleep. This is your best shot at landing functional.'},
+   {t:'IN FLIGHT', w:'Move every 90 minutes', n:'Aisle walk, water, stretch. Sitting still for eleven hours is what makes hour seven unbearable.'},
+   {t:'09:05 +1', w:'Land Amsterdam Schiphol', n:'Connection to Oslo is at 10:45 — you have 1h40m, which at Schiphol is tight but fine.'}
+ ],
+ eat:[
+   {name:'Eat at SFO before boarding',tag:'PRE',cls:'g',why:'The international terminal food is decent and you control the timing. Airline dinner lands about two hours after wheels up.'},
+   {name:'Water, relentlessly',tag:'RULE',cls:'',why:'Cabin air is drier than most deserts. Dehydration reads as a craving. Drink more than feels reasonable.'}
+ ],
+ dos:[
+   {name:'Download offline entertainment now',tag:'FLIGHT',cls:'',why:'Boredom at hour seven is the actual enemy. Load Clash, podcasts, music, something long.'},
+   {name:'Set your watch to Amsterdam',tag:'FLIGHT',cls:'',why:'CEST is nine hours ahead of PT. Start thinking in it before you land.'}
+ ],
+ craving:{lvl:'HIGH',fill:4,hot:[
+   'Boarding and taxi. The old reflex was one before the doors closed.',
+   'Hour seven. Bored, can\'t sleep, nothing to do with your hands.',
+   'Schiphol has smoking lounges you will walk directly past.'
+ ]},
+ intel:{tag:'TRANSIT',body:'Schiphol is one of the last major European hubs with indoor smoking lounges past security. You will see them on the walk to your Oslo gate. <b>Keep walking</b> — you land 09:05 and depart 10:45, so you genuinely do not have the time to detour even if you wanted to.'}
+},
+{
+ key:'2026-08-04', n:'DAY 02', date:'Tue 4 Aug', dow:'TUE', dnum:'4',
+ base:'Bodø', baseNote:'1 night · $102',
+ headline:'Amsterdam → Oslo → Bodø',
+ brief:'Three flights and a six-hour dead zone at Gardermoen. This is the hardest logistics day and the highest-risk one.',
+ timeline:[
+   {t:'09:05', w:'Land Amsterdam (AMS)', n:'Schiphol. Follow signs to your Oslo gate immediately — the walk is long.'},
+   {t:'10:45', w:'KL2864 departs AMS', n:'Operated by SAS, booking class L. Amsterdam → Oslo, 1h45m.', key:true},
+   {t:'12:30', w:'Land Oslo Gardermoen (OSL)', n:'Clear customs here — this is your Schengen entry point for the trip.'},
+   {t:'12:30–19:10', w:'Six and a half hours at OSL', n:'Flytoget to Oslo Central is 19 min and about $25 each way. Roughly three usable hours in the city if you want them. You have also been traveling 24 hours.'},
+   {t:'19:10', w:'Depart Oslo → Bodø', n:'Gotogate order 1114-459-766. About 1h25m north.', key:true},
+   {t:'20:35', w:'Land Bodø', n:'Still fully light. Get to the hotel, eat if anything is open, sleep — tomorrow starts with a ferry.'}
+ ],
+ eat:[
+   {name:'Gardermoen airside',tag:'OSL',cls:'',why:'Better than most airports. Walk past the first thing you see; the food improves deeper into the pier.'},
+   {name:'Grab something before the Bodø flight',tag:'IMPORTANT',cls:'o',why:'You land at 20:35 and Bodø kitchens mostly close between 21:00 and 22:00. Arriving hungry at 21:00 in a small Arctic city is a bad plan.'},
+   {name:'Burgasm',tag:'BODØ',cls:'g',why:'If you do land hungry — reliably the best burger in town and open later than the sit-down places.'}
+ ],
+ dos:[
+   {name:'Decide the layover early',tag:'CHOICE',cls:'o',why:'Flytoget into Oslo and back eats about 90 minutes of the 6.5 hours in transit alone. Worth it if you\'re holding up. If you\'re wrecked, stay airside and rest — you have two real Oslo days on the back end.'},
+   {name:'Confirm tomorrow\'s ferry',tag:'ADMIN',cls:'',why:'Torghatten Nord, Bodø → Moskenes, about 3.5 hours. Aim for the 08:00 or 11:00. Register passenger info via the QR code at the dock — that item is still open on your checklist.'}
+ ],
+ craving:{lvl:'HIGH',fill:5,hot:[
+   'The OSL layover. Six and a half unstructured hours is the single highest-risk block of the whole trip.',
+   'Landing exhausted at 20:35 with nothing scheduled.',
+   'You will pass snus displays at every Narvesen in Gardermoen.'
+ ]},
+ intel:{tag:'TIMING',body:'You land in a country that just came off its best-ever World Cup. <b>Norway reached the quarter-finals in 2026 — their first tournament since 1998</b> — going 8-0 in qualifying, then knocking out Côte d\'Ivoire and Brazil before losing to England. Haaland scored 16 in qualifying and 7 at the finals. The whole country is still insufferable about it. Bring it up with literally anyone.'}
+},
+{
+ key:'2026-08-05', n:'DAY 03', date:'Wed 5 Aug', dow:'WED', dnum:'5',
+ base:'Reine', baseNote:'Rorbu · night 1 of 2 · check-in after 16:00',
+ headline:'Cross the Vestfjord',
+ brief:'Bodø → Moskenes by sea, then the short drive into Reine. The postcard starts here.',
+ timeline:[
+   {t:'EARLY', w:'Pick up the rental car in Bodø', n:'Confirm AutoPASS toll tag and fuel policy at the counter.'},
+   {t:'08:00 / 11:00', w:'Torghatten Nord ferry, Bodø → Moskenes', n:'About 3.5 hours across the Vestfjord. Driving on, so this is the paid leg (~$60). August is very busy — the reservation is worth it.', key:true},
+   {t:'AT DOCK', w:'Register passenger info via QR', n:'Still marked Pending on your checklist. Do it before you board.'},
+   {t:'~MIDDAY', w:'Arrive Moskenes → drive to Reine', n:'About 10 minutes up the E10.'},
+   {t:'AFTERNOON', w:'Walk the bridges', n:'Hamnøy and Sakrisøy. This is the stretch every photo of Lofoten comes from.', key:true},
+   {t:'16:00+', w:'Rorbu check-in', n:'$588 covers Aug 5–7.'},
+   {t:'EVENING', w:'Scout the Reinebringen trailhead', n:'You start at 07:00 tomorrow. Know exactly where you\'re walking to before you\'re doing it half-asleep.'}
+ ],
+ eat:[
+   {name:'Anita\'s Sjømat',tag:'SAKRISØY',cls:'g',why:'The fish soup is the thing. Yellow fishermen\'s cabins right on the water, plus a small gourmet shop with stockfish and local cheese. Daytime and early evening only.'},
+   {name:'Gammelbua',tag:'REINE',cls:'',why:'The dinner spot at Reine Rorbuer. Reindeer, halibut, cod, whale. 4.4 stars across 470+ reviews and consistently the top-ranked restaurant in the village.'},
+   {name:'Tapperiet',tag:'REINE',cls:'',why:'On the village square, laid-back bar and bistro with the longest opening hours in Reine. Your fallback if the ferry runs late.'}
+ ],
+ dos:[
+   {name:'Hamnøy bridge',tag:'PHOTO',cls:'v',why:'The single most photographed viewpoint in Norway. Red rorbuer, black peaks, the whole thing. Best light late evening — and in early August the light lasts until nearly midnight.'},
+   {name:'Sakrisøy',tag:'WALK',cls:'',why:'The ochre-yellow cabins, a five-minute drive or a long walk from Reine. Quieter than Hamnøy and better for it.'},
+   {name:'Reine harbor recon',tag:'PREP',cls:'',why:'Find the Reinefjord passenger ferry dock. Tomorrow afternoon you need to be there early and it is not obvious.'}
+ ],
+ craving:{lvl:'MEDIUM',fill:3,hot:[
+   'Three and a half hours on a ferry with nothing to do. Stand on the deck instead of sitting in the lounge.',
+   'The drive. Oral fixation while driving is on your logged trigger list.'
+ ]},
+ intel:{tag:'GEOGRAPHY',body:'In early August in Lofoten the midnight sun has technically just ended, but it never actually gets dark — you get hours of low golden light and then a long blue twilight. <b>Plan your photography for 21:00–23:30, not midday.</b> The flip side: no northern lights. Aurora season here doesn\'t start until late August at the earliest.'}
+},
+{
+ key:'2026-08-06', n:'DAY 04', date:'Thu 6 Aug', dow:'THU', dnum:'6',
+ base:'Reine', baseNote:'Rorbu · night 2 of 2',
+ headline:'Reinebringen at dawn, Bunes by boat',
+ brief:'The biggest physical day of the trip. Roughly 1,500 stone stairs before breakfast, then a fjord crossing and a beach hike.',
+ timeline:[
+   {t:'07:00', w:'Start Reinebringen', n:'1.7 km, around 1,500 Sherpa-built stone steps, brutally steep. Ninety minutes to two hours round trip. Starting at seven means you get the summit close to empty.', key:true},
+   {t:'~09:30', w:'Back down. Eat something.', n:'You will have earned it several times over.'},
+   {t:'AFTERNOON', w:'Reinefjord ferry → Vindstad', n:'Small passenger ferry from Reine harbor, about 47 NOK. Tickets on board only, no pre-booking, and it fills fast in August. Get to the dock early.', key:true},
+   {t:'+30 MIN', w:'Hike over to Bunes Beach', n:'About 2.8 km over the pass from Vindstad. Wide open sand under a 600m wall.'},
+   {t:'EVENING', w:'Ferry back to Reine', n:'Check the return times when you buy your ticket. Missing the last one is a genuinely bad evening.'}
+ ],
+ eat:[
+   {name:'Bringen Blomster',tag:'CAFÉ',cls:'',why:'Coffee and something soft after the stairs. Small and easy to miss.'},
+   {name:'Underhuset',tag:'REINE',cls:'v',why:'Mexican-Norwegian, run by a Mexican family — tacos with local seafood, salmon with a chocolate-based sauce, and salsa nights. Genuinely one of the more surprising rooms in Lofoten.'},
+   {name:'Gammelbua',tag:'REINE',cls:'',why:'If Underhuset is full. Book ahead either way — Reine has maybe four real restaurants and a lot of tourists in August.'}
+ ],
+ dos:[
+   {name:'Reinebringen',tag:'HIKE',cls:'o',why:'The summit view over Reine and the fjord is the one you came for. Steep and exposed in places — proper shoes, and don\'t do it in rain if you can avoid it.'},
+   {name:'Bunes Beach',tag:'HIKE',cls:'g',why:'Only reachable by ferry plus a walk, which is exactly why it stays quiet. Worth the logistics.'}
+ ],
+ craving:{lvl:'HIGH',fill:4,hot:[
+   'The summit. You will want one at the top of Reinebringen — the reward reflex is the hardest one to unlearn.',
+   'The ferry wait at Reine harbor. Standing around with nothing to do.',
+   'Post-hike wind-down at the rorbu.'
+ ]},
+ intel:{tag:'TERRAIN',body:'The Reinebringen steps were built by Nepalese Sherpas — Norway has flown in Sherpa crews to build stone staircases on its most eroded trails for over a decade. <b>About 1,500 steps, roughly 450 metres of gain.</b> There is no gentle version of this hike; the stairs are the mercy.'}
+},
+{
+ key:'2026-08-07', n:'DAY 05', date:'Fri 7 Aug', dow:'FRI', dnum:'7',
+ base:'Henningsvær', baseNote:'Night 1 of 3 · $774 · check-in after 16:00',
+ headline:'Reine → Henningsvær',
+ brief:'Two hours up the E10 — one of the best drives in Europe — into the village that everything on your feed is filmed in.',
+ timeline:[
+   {t:'MORNING', w:'Check out, drive north', n:'Reine → Henningsvær, roughly 2 hours on the E10. This is a designated Norwegian Scenic Route; the pull-offs are the point, not a delay.', key:true},
+   {t:'EN ROUTE', w:'Stop wherever it looks stupid', n:'Flakstad, Ramberg beach, the Nappstraumen tunnel. Budget an extra hour for stopping and you\'ll still run over.'},
+   {t:'~MIDDAY', w:'Arrive Henningsvær', n:'The approach road hops island to island over open water. It is a genuinely strange piece of engineering.'},
+   {t:'AFTERNOON', w:'Walk the village', n:'U-shaped harbor, stockfish racks, galleries, bridges. It\'s small — you can see all of it in an afternoon.'},
+   {t:'16:00+', w:'Check in', n:'Three nights here. Unpack properly for once.'}
+ ],
+ eat:[
+   {name:'Henningsvær Lysstøperi & Café',tag:'NON-NEG',cls:'g',why:'Widely called the best cinnamon bun in Lofoten. Old candle factory. Go the first day so you have time to go back.'},
+   {name:'Fiskekrogen',tag:'DINNER',cls:'',why:'The serious one — historic wooden building right on the harbor, locally landed fish and seafood. Book ahead; it is the best table in the village and everyone knows it.'},
+   {name:'Klatrekafeen',tag:'CASUAL',cls:'',why:'The Climber\'s Café. An institution — Henningsvær is a rock climbing hub and this is its living room.'},
+   {name:'Trevarefabrikken',tag:'BAR',cls:'v',why:'Old wood factory converted into a café, bar, sauna and cultural space. Concerts, sea swims, the best hang in the village. Note: Restaurant Lofotmat is indefinitely closed as of 2026.'}
+ ],
+ dos:[
+   {name:'The football pitch',tag:'ICONIC',cls:'v',why:'Henningsvær Idrettslag stadion — a green rectangle on a rocky outcrop surrounded by ocean on three sides, no seating, drying racks for a grandstand. Norwegian Instagram has run on this pitch for a decade.'},
+   {name:'KaviarFactory',tag:'ART',cls:'',why:'Old caviar plant turned serious contemporary art gallery with a good bookshop. Better than it has any right to be in a village of 500.'},
+   {name:'Stockfish racks',tag:'WALK',cls:'',why:'The wooden cathedrals where cod hangs to dry. Empty in August but the structures are the whole visual identity of Lofoten.'}
+ ],
+ craving:{lvl:'MEDIUM',fill:3,hot:[
+   'Two hours of driving. Oral fixation behind the wheel is on your list.',
+   'Friday night in a village with a good bar. Drinking nights are your logged #1 trigger.'
+ ]},
+ intel:{tag:'VILLAGE',body:'Henningsvær is about 500 people spread across a handful of rocky islets, and it has a better art scene than most cities its size — old industrial buildings converted into galleries by artists who moved north in the 2000s. <b>The football pitch has no seating because there is nowhere to put any.</b>'}
+},
+{
+ key:'2026-08-08', n:'DAY 06', date:'Sat 8 Aug', dow:'SAT', dnum:'8',
+ base:'Henningsvær', baseNote:'Night 2 of 3',
+ headline:'Lofotr Viking Museum',
+ brief:'The largest Viking building ever found, reconstructed at full scale. Structured, hands-busy, and the easiest day on the calendar for the streak.',
+ timeline:[
+   {t:'MORNING', w:'Drive to Borg', n:'Henningsvær → Lofotr at Borg, roughly an hour west on the E10.', key:true},
+   {t:'BEFORE YOU GO', w:'Verify hours', n:'Your notes say Tue–Sat 11:00–17:00, but summer hours usually run longer and daily. Check lofotr.no before driving an hour.'},
+   {t:'11:00–17:00', w:'The museum', n:'83-metre reconstructed longhouse, replica Viking ship you can row, axe throwing, archery, blacksmith.', key:true},
+   {t:'18:30–21:00', w:'Viking feast (if booked)', n:'Mead, lamb, fire, long tables in the longhouse. $25–40 entry plus feast.'},
+   {t:'LATE', w:'Drive back to Henningsvær', n:'Still light. It stays usable until well past 22:00.'}
+ ],
+ eat:[
+   {name:'The Lofotr feast',tag:'IF BOOKED',cls:'g',why:'Mead and lamb served in the longhouse by staff in character. Corny in theory, actually excellent in practice.'},
+   {name:'Vind Brasserie',tag:'HENNINGSVÆR',cls:'',why:'The restaurant at Henningsvær Bryggehotell — the newest hotel in the village, opened 2024. Elegant room, warm lighting, good food.'},
+   {name:'Café Knusarn',tag:'CASUAL',cls:'',why:'At Henningsvær Guest House. Half café, half restaurant, outdoor terrace when the weather allows it.'}
+ ],
+ dos:[
+   {name:'Lofotr Viking Museum',tag:'MAIN',cls:'o',why:'Built over an actual excavated chieftain\'s hall. The longhouse is 83 metres — the largest Viking-age building ever discovered, found in 1983 when a farmer was plowing his field.'},
+   {name:'Row the ship',tag:'HANDS',cls:'g',why:'They put you on a replica Viking vessel and you row it. Actively good for the streak: your hands are occupied for an hour.'}
+ ],
+ craving:{lvl:'LOW',fill:2,hot:[
+   'Structured day, hands busy, no dead time. Statistically your safest day of the trip.',
+   'Watch the drive back if you\'ve had a drink at the feast.'
+ ]},
+ intel:{tag:'HISTORY',body:'The Borg longhouse was found in 1983 by a farmer plowing his field. <b>At 83 metres it remains the largest Viking building ever discovered anywhere</b> — a chieftain\'s hall that would have held the entire local power structure under one roof. The reconstruction is full scale and you can walk the whole thing.'}
+},
+{
+ key:'2026-08-09', n:'DAY 07', date:'Sun 9 Aug', dow:'SUN', dnum:'9',
+ base:'Henningsvær', baseNote:'Night 3 of 3',
+ headline:'Svolvær, then Haukland',
+ brief:'Town in the morning, the best beach in Lofoten in the afternoon. Sunday, so check hours before you commit to anything.',
+ timeline:[
+   {t:'MORNING', w:'Svolvær', n:'About 25 minutes east. Waterfront, fish market, Magic Ice bar, the Svinøya rorbuer complex.', key:true},
+   {t:'OPTIONAL', w:'Trollfjord sea eagle safari', n:'RIB boat out of Svolvær into the Trollfjord — 2–3 hours, consistently the highest-rated activity in all of Lofoten. Book ahead.'},
+   {t:'AFTERNOON', w:'Drive to Haukland Beach', n:'About an hour west. White sand, genuinely turquoise water, a café, and a car park.', key:true},
+   {t:'+40 MIN', w:'Ridge trail to Uttakleiv', n:'Short walk over the headland to the next beach. Do it if the weather holds — it is the better of the two.'},
+   {t:'EVENING', w:'Last night in Henningsvær', n:'Pack tonight. Tomorrow is a drive plus a 3.5-hour ferry.'}
+ ],
+ eat:[
+   {name:'Børsen Spiseri',tag:'SVOLVÆR',cls:'g',why:'On Svinøya island, in a restored 1828 quayside warehouse. Widely considered one of the best restaurants in all of Northern Norway — traditional Northern Norwegian cooking, stockfish, whale, local lamb. Book ahead.'},
+   {name:'Anker Brygge / Kjøkkenet',tag:'SVOLVÆR',cls:'',why:'The other Svinøya option. Rorbuer complex on the water, solid seafood.'},
+   {name:'Haukland beach café',tag:'BEACH',cls:'',why:'Right at the car park. Nothing fancy, but it exists, which on this stretch of coast is the main thing.'}
+ ],
+ dos:[
+   {name:'Trollfjord sea eagle safari',tag:'BEST',cls:'o',why:'The Trollfjord is 100m wide with 1,000m walls, and white-tailed eagles come down to the boat. The single highest-rated thing to do in Lofoten. Needs booking.'},
+   {name:'Haukland + Uttakleiv',tag:'BEACH',cls:'g',why:'Haukland is the postcard; Uttakleiv over the ridge is quieter and has the famous "Dragon\'s Eye" rock pool. Water is roughly 12°C. People swim anyway.'},
+   {name:'Magic Ice, Svolvær',tag:'ODD',cls:'v',why:'A bar carved entirely out of ice inside an old fish freezing plant. They give you a poncho. It is exactly as ridiculous as it sounds.'}
+ ],
+ craving:{lvl:'MEDIUM',fill:3,hot:[
+   'Sunday pace. Slower days with more downtime are riskier than busy ones — the trigger is boredom, not stress.',
+   'Long drives between Svolvær and Haukland.'
+ ]},
+ intel:{tag:'SUNDAY',body:'A lot of Norway is closed on Sunday. <b>Kiwi and Rema 1000 are shut; Bunnpris, gas stations and Joker often stay open</b> under the small-shop exemption. Check hours before you drive an hour to something. Restaurants in tourist villages generally do open — the supermarkets are the problem.'}
+},
+{
+ key:'2026-08-10', n:'DAY 08', date:'Mon 10 Aug', dow:'MON', dnum:'10',
+ base:'Bodø', baseNote:'1 night · $166 · check-in after 15:00',
+ headline:'Back across the water',
+ brief:'Henningsvær → Moskenes → Bodø. Drop the car. This is the day Lofoten ends.',
+ timeline:[
+   {t:'MORNING', w:'Check out, drive south', n:'Henningsvær → Moskenes, roughly 2 hours back down the E10. Last stops at anything you skipped on the way up.', key:true},
+   {t:'AFTERNOON', w:'Ferry Moskenes → Bodø', n:'About 3.5 hours. Last departure from Moskenes is around 20:30 — do not cut it close, and do not rely on driving on without a reservation in August.', key:true},
+   {t:'ON ARRIVAL', w:'Drop the rental car', n:'Return it full. Norwegian rental refuelling charges are punitive.'},
+   {t:'EVENING', w:'Bodø', n:'Real city, real restaurants, first time in over a week. Use it.'}
+ ],
+ eat:[
+   {name:'BJØRK',tag:'BODØ',cls:'g',why:'The signature is grilled stockfish and it is genuinely excellent. Also the best thin-crust pizza and pasta in town if you\'re done with fish for a while.'},
+   {name:'Hundholmen Brygghus',tag:'BODØ',cls:'',why:'Brewpub with a working brewery in the building, celebrating ten years in 2026. Seasonal beers, proper food, the most reliably good hang in Bodø.'},
+   {name:'LystPå',tag:'BODØ',cls:'v',why:'Award-winning, stockfish signature, one of the best wine lists in Norway at 150+ labels. Book ahead. Note: Sundays are Neapolitan pizza only.'},
+   {name:'ROAST, Scandic Havet',tag:'VIEW',cls:'',why:'17th floor, panoramic over the harbor and the mountains. Go for the view even if you eat elsewhere.'}
+ ],
+ dos:[
+   {name:'Top 13 rooftop bar',tag:'DRINK',cls:'',why:'At the Radisson Blu. Bodø\'s other rooftop. Both it and ROAST are worth one drink each.'},
+   {name:'Bodø Cathedral',tag:'ARCH',cls:'',why:'1956, grey concrete, aggressively brutalist, built after the WWII bombing flattened the city. Same architects as the Town Hall next door.'}
+ ],
+ craving:{lvl:'MEDIUM',fill:3,hot:[
+   'Another 3.5 hours on a ferry.',
+   'First real bar scene in a week, on a Monday, with nothing scheduled after.'
+ ]},
+ intel:{tag:'BODØ',body:'Bodø was a European Capital of Culture in 2024 — the northernmost city ever to hold the title. It is also the northern terminus of Norway\'s entire rail network. <b>Everything north of here goes by boat, plane, or road.</b>'}
+},
+{
+ key:'2026-08-11', n:'DAY 09', date:'Tue 11 Aug', dow:'TUE', dnum:'11',
+ base:'Oslo', baseNote:'Aug 11–14 · $600 · arrive ~22:00',
+ headline:'A full day in Bodø, then south',
+ brief:'You do not fly until 19:30. That is an entire free day most people waste sitting in a hotel lobby.',
+ timeline:[
+   {t:'MORNING', w:'Saltstraumen', n:'About 30 minutes from Bodø. The strongest tidal current on Earth — 400 million cubic metres of water forced through a 150m strait four times a day at up to 20 knots, with whirlpools ten metres across. Check the tide table; the current peaks on a schedule.', key:true},
+   {t:'ALT', w:'Keiservarden', n:'An hour-ish hike straight out of town to a panorama over Bodø and the islands. Free, easy, good.'},
+   {t:'ALT', w:'Norsk Luftfartsmuseum', n:'The national aviation museum. Bigger and better than it sounds — Bodø was a Cold War frontline airbase.'},
+   {t:'AFTERNOON', w:'Eat properly, then to the airport', n:'Bodø airport is small and about ten minutes from the centre.'},
+   {t:'19:30', w:'Bodø → Oslo', n:'Lands 21:00.', key:true},
+   {t:'~21:20', w:'Flytoget to Oslo Central', n:'19 minutes, about $25. Runs late.'}
+ ],
+ eat:[
+   {name:'BJØRK or Hundholmen',tag:'LUNCH',cls:'g',why:'Whichever you didn\'t do last night. This is your last northern seafood meal.'},
+   {name:'Eat before you fly',tag:'RULE',cls:'o',why:'You land in Oslo at 21:00 and reach the centre near 22:00. Kitchens will be closing. Do not arrive hungry.'}
+ ],
+ dos:[
+   {name:'Saltstraumen',tag:'DO THIS',cls:'o',why:'It is not on your itinerary and it should be. World\'s strongest maelstrom, thirty minutes away, and you have a completely free day. Time it to the tide table or you\'ll see a calm channel.'},
+   {name:'Mjelle beach',tag:'ALT',cls:'',why:'Red sand, about 20 minutes out, a local favourite. Good if Saltstraumen\'s timing doesn\'t line up.'}
+ ],
+ craving:{lvl:'MEDIUM',fill:3,hot:[
+   'Unstructured morning. Pick one thing and commit to it early.',
+   'Airport waiting, then a late arrival with nothing planned.'
+ ]},
+ intel:{tag:'ITINERARY FIX',body:'Your spreadsheet says <b>"3 days buffer in Oslo, Aug 11–13."</b> You land at 21:00 on the 11th and leave for the airport at 04:30 on the 14th. You actually have <b>two usable Oslo days: the 12th and the 13th.</b> Plan for two, not three.'}
+},
+{
+ key:'2026-08-12', n:'DAY 10', date:'Wed 12 Aug', dow:'WED', dnum:'12',
+ base:'Oslo', baseNote:'Oslo day 1 of 2',
+ headline:'Fjord, fortress, sculpture park',
+ brief:'The greatest hits, and most of them are free. Oslo is walkable and the tram covers the rest.',
+ timeline:[
+   {t:'MORNING', w:'Oslo Opera House', n:'The roof is a public plaza — walk straight up the marble slope for a panorama over the fjord and the skyline. Free, no ticket, open all the time.', key:true},
+   {t:'MIDDAY', w:'Akershus Fortress', n:'Medieval castle begun in 1299, right on the waterfront. Grounds are free and the fjord views from the ramparts are the best in the centre.'},
+   {t:'AFTERNOON', w:'Vigeland Sculpture Park', n:'Free, open 24/7, over 200 sculptures by one man. Norway\'s most visited attraction and genuinely strange in person.', key:true},
+   {t:'EVENING', w:'Aker Brygge / Tjuvholmen', n:'Harbourside. Good for a walk and a drink, less good for dinner value.'}
+ ],
+ eat:[
+   {name:'Fiskeriet Youngstorget',tag:'BEST VALUE',cls:'g',why:'Fish market and café. A shrimp sandwich runs NOK 180–220 — substantially less than Aker Brygge and better quality. The best seafood-per-krone in Oslo.'},
+   {name:'Mathallen',tag:'FOOD HALL',cls:'',why:'Quality street food, NOK 130–190 a plate, dozens of stalls. Easy call if you can\'t decide.'},
+   {name:'Lofoten Fiskerestaurant',tag:'AKER BRYGGE',cls:'v',why:'Stranden 75. The most reliable traditional Norwegian seafood restaurant on the waterfront. Fitting name given where you just spent a week.'},
+   {name:'Avoid Karl Johans gate',tag:'WARNING',cls:'o',why:'The main tourist drag. Mediocre food at astronomical prices. Walk one street off it in any direction.'}
+ ],
+ dos:[
+   {name:'Opera roof',tag:'FREE',cls:'g',why:'Architecturally the best thing in the city and it costs nothing. Go early before the tour groups.'},
+   {name:'Vigeland Park',tag:'FREE',cls:'g',why:'200+ figures in bronze, granite and iron, all by Gustav Vigeland, laid out along a single axis. Free and open around the clock.'},
+   {name:'Akershus Fortress',tag:'FREE',cls:'',why:'1299. The grounds cost nothing; the castle interior is ticketed and skippable if you\'re short on time.'}
+ ],
+ craving:{lvl:'MEDIUM',fill:3,hot:[
+   'Snus is on the counter at every Narvesen, Kiwi and gas station in Oslo. You will see it constantly.',
+   'City walking with long unstructured gaps between stops.'
+ ]},
+ intel:{tag:'SNUS',body:'<b>27.7% of Norwegian adults use nicotine daily — the highest rate in the Nordics</b>, and it is overwhelmingly snus rather than cigarettes. Among men it\'s roughly one in five, daily. You will be surrounded by it for two days. It is tobacco snus, not the pouches you quit — different product, identical trap.'}
+},
+{
+ key:'2026-08-13', n:'DAY 11', date:'Thu 13 Aug', dow:'THU', dnum:'13',
+ base:'Oslo', baseNote:'Oslo day 2 of 2 · LAST NIGHT',
+ headline:'Bygdøy museums, Grünerløkka, early night',
+ brief:'Last full day. You leave for the airport at 04:30 tomorrow, so this ends early whether you like it or not.',
+ timeline:[
+   {t:'MORNING', w:'Ferry to Bygdøy', n:'Summer ferry from Aker Brygge. The peninsula clusters the Fram Museum, Kon-Tiki Museum and Norwegian Folk Museum (160 relocated historic buildings) within a 15-minute walk of each other.', key:true},
+   {t:'CHECK', w:'Viking Ship Museum status', n:'Closed for rebuilding, reopening as the Museum of the Viking Age. Verify before you plan around it.'},
+   {t:'AFTERNOON', w:'Grünerløkka', n:'Cafés, bakeries, independent shops along Thorvald Meyers gate and the Akerselva. Where Oslo actually eats.', key:true},
+   {t:'OPTIONAL', w:'Holmenkollen ski jump', n:'Metro Line 1 straight from the centre. Observation deck has the best panorama of Oslo and the fjord. Free with the Oslo Pass.'},
+   {t:'EARLY', w:'Pack and sleep', n:'Two alarms. Confirm the Flytoget first departure tonight — you need to be at OSL by 04:30.', key:true}
+ ],
+ eat:[
+   {name:'Godt Brød',tag:'GRÜNERLØKKA',cls:'g',why:'Thorvald Meyers gate 57. Cooperative-run bakery, excellent sourdough and open-faced sandwiches. The neighbourhood landmark.'},
+   {name:'Delicatessen Grünerløkka',tag:'DINNER',cls:'v',why:'Spanish tapas, running since 1999. Informal, buzzy, sit at the bar. The most consistently good room in the neighbourhood.'},
+   {name:'Grønland',tag:'CHEAP',cls:'',why:'Oslo\'s most multicultural neighbourhood and by a distance the best value food in the city. Street food from around NOK 100–150.'}
+ ],
+ dos:[
+   {name:'Fram Museum',tag:'BYGDØY',cls:'g',why:'The actual polar ship Fram, indoors, and you walk through it. The strongest wooden ship ever built and it went further north and south than any other. Best museum in Oslo.'},
+   {name:'Kon-Tiki Museum',tag:'BYGDØY',cls:'',why:'The original balsa raft Heyerdahl sailed 8,000 km across the Pacific in 1947. Ten minutes from the Fram.'},
+   {name:'Grünerløkka on foot',tag:'WALK',cls:'',why:'Both banks of the Akerselva. Bakeries, record shops, weekend markets near the bridges.'}
+ ],
+ craving:{lvl:'MEDIUM',fill:3,hot:[
+   'Last night of the trip. "One to celebrate" is the oldest lie in the book.',
+   'Early forced night with nothing to do but sit in a hotel room.'
+ ]},
+ intel:{tag:'ALARM',body:'<b>You need to be at Gardermoen by 04:30 for the 06:30 departure.</b> Confirm tonight what time the first Flytoget actually runs and whether it gets you there in time — if it doesn\'t, book a taxi tonight rather than discovering the problem at 03:45.'}
+},
+{
+ key:'2026-08-14', n:'DAY 12', date:'Fri 14 Aug', dow:'FRI', dnum:'14',
+ base:'Home', baseNote:'Lands SFO 11:45',
+ headline:'Oslo → Amsterdam → San Francisco',
+ brief:'Two flights and you are home. The last stretch is where guards drop — hold it.',
+ timeline:[
+   {t:'04:00', w:'Leave for Gardermoen', n:'Flytoget or taxi. Be at OSL by 04:30.', key:true},
+   {t:'06:30', w:'KL1196 Oslo → Amsterdam', n:'Seat 27B, booking class L. Lands 08:20.'},
+   {t:'09:50', w:'KL0605 Amsterdam → San Francisco', n:'Seat 37B, booking class R. Roughly eleven hours.', key:true},
+   {t:'11:45', w:'Land SFO', n:'Same-day arrival. Twelve days, thirteen since the last pouch, zero pouches.'}
+ ],
+ eat:[
+   {name:'Schiphol, between flights',tag:'AMS',cls:'',why:'Ninety minutes. Enough for something real before eleven hours of airline food.'},
+   {name:'Hydrate on the long leg',tag:'RULE',cls:'g',why:'Same as the outbound. Dehydration on a long-haul reads as a craving almost every time.'}
+ ],
+ dos:[
+   {name:'Fly the legs in order',tag:'CRITICAL',cls:'o',why:'KLM\'s conditions charge a fixed fee for non-sequential coupon use — EUR 500 on intercontinental economy. Don\'t skip a leg, don\'t rebook out of order.'},
+   {name:'Duty free is a test',tag:'ALERT',cls:'o',why:'Schiphol duty free sells nicotine products at volume and you will be tired, bored, and 10 hours from home. Walk past it.'}
+ ],
+ craving:{lvl:'HIGH',fill:4,hot:[
+   'The flight home is a classic relapse window. The mission feels finished and your guard drops with two flights still to go.',
+   'Eleven hours in seat 37B with nothing to do.',
+   'Duty free at Schiphol.'
+ ]},
+ intel:{tag:'FINISH',body:'Thirteen days, four countries of transit, and roughly <b>195 pouches you didn\'t use.</b> The trip was always going to be the hard part — an entire routine, dismantled and replaced by a completely different set of days. Landing at SFO without the habit is the actual win, not the streak number.'}
+}
+];
+
+/* Post-trip fallback */
+const POST = {
+ key:'post', n:'AFTER', date:'Home', dow:'', dnum:'',
+ base:'San Francisco', baseNote:'Post-mission',
+ headline:'The streak continues',
+ brief:'The trip was the hard part — twelve days with the entire routine torn out and replaced. What\'s left is just a habit you don\'t have anymore.',
+ timeline:[
+   {t:'ONGOING', w:'Keep the counter running', n:'The number is only useful because restarting it costs something.', key:true},
+   {t:'WATCH', w:'The old triggers are back', n:'Late work shifts, gaming, drinking nights, driving. Home is where the reflex lives. Norway didn\'t have those cues; San Francisco does.'},
+   {t:'KEEP', w:'The countermeasures', n:'TeaZa, mints, cold water, walking. Same kit that got you through eleven flights.'}
+ ],
+ eat:[{name:'Nothing scheduled',tag:'—',cls:'',why:'Trip\'s over. Pick your own restaurants.'}],
+ dos:[{name:'Add a next milestone',tag:'NEXT',cls:'g',why:'Three months, six months, a year. The trip gave the streak a shape; give it another one.'}],
+ craving:{lvl:'MEDIUM',fill:3,hot:[
+   'Home triggers are stronger than travel triggers — the cues are everywhere and the novelty is gone.',
+   'Late-night work-from-home sessions. Your logged #1.'
+ ]},
+ intel:{tag:'DONE',body:'You went to Norway — the country with the highest daily nicotine use in the Nordics, where snus is on every counter — and came back without it. <b>That was the hardest possible version of the test.</b>'}
+};
+
+const EXTRA_INTEL = [
+ {tag:'FOOTBALL',body:'Haaland is from <b>Bryne</b>, population about 12,000, on the flat farmland of Jæren. He came through the Bryne FK academy, went Molde → Salzburg → Dortmund → Man City, and now has more international goals than all but a few dozen players in history — having broken a Norwegian record that had stood since 1934.'},
+ {tag:'LANGUAGE',body:'<b>"Det var helt Texas."</b> Norwegian slang meaning something got completely out of hand. Texas, as an adjective, means chaotic. They are entirely sincere about this and will not explain it.'},
+ {tag:'LANGUAGE',body:'<b>Utepils</b> — literally "outside lager." The specific beer you drink outdoors on the first properly warm day of the year. It has its own word because Norwegians consider the occasion structurally important.'},
+ {tag:'PRICES',body:'A beer in Oslo runs NOK 100–140, call it $10–14. In Lofoten, more. <b>Vipps is the payment app and cards work everywhere</b> — you can genuinely do the whole trip without touching cash.'},
+ {tag:'LAW',body:'<b>Allemannsretten</b> — the right to roam. You may walk, camp and forage on uncultivated land anywhere in Norway, including private property, as long as you stay 150m from any house and leave no trace. It is codified in law and Norwegians treat it as close to a constitutional right.'},
+ {tag:'FOOD',body:'<b>Brunost</b> is caramelised whey, sold in blocks, sliced with a dedicated tool, and eaten on bread at breakfast. It is sweet, the colour of a manila envelope, and it is not cheese in any sense you recognise. Try it once.'},
+ {tag:'DRIVING',body:'Norwegian roads run on <b>AutoPASS</b> — automatic toll gantries with no booths. Your rental should have a tag; if not, the plate gets photographed and the charge arrives later with an admin fee. Lofoten itself has few tolls, but the mainland has plenty.'},
+ {tag:'WEATHER',body:'Lofoten in August is roughly <b>12–17°C and completely unpredictable</b> — the Gulf Stream keeps it far warmer than the latitude deserves, but four seasons in one afternoon is standard. Yr.no is the local forecast everyone actually uses; it is run by the state meteorological institute and it is very good.'},
+ {tag:'FOOTBALL',body:'Norway went <b>8-0 in 2026 World Cup qualifying</b> with 37 goals scored and 5 conceded, including two wins over Italy — who then failed to qualify entirely. At the tournament they beat Côte d\'Ivoire and then Brazil before England knocked them out in the quarter-finals. First appearance since 1998. The country has not shut up about it and will not while you are there.'}
+];
+
+const TASKS = [
+ 'Drink a full glass of cold water. Not sipped — finished.',
+ 'Twenty pushups. Now, wherever you are.',
+ 'Put in a TeaZa. Same lip feel, no nicotine, no reason not to.',
+ 'Walk for four minutes in one direction, then turn around.',
+ 'Put on something loud with headphones and do nothing else for one track.',
+ 'Open Clash and play exactly one match.',
+ 'Check tonight\'s MLB box scores.',
+ 'Text someone a photo from today. Anyone.',
+ 'Look at the next day on this app and read the whole plan.',
+ 'Intense mint or a cinnamon toothpick. Chew until the urge moves on.'
+];
+
+/* ═══════════ STATE ═══════════ */
+let anchor = parseInt(store.get('nord_anchor')) || DEFAULT_ANCHOR;
+let waveEnd = parseInt(store.get('nord_wave')) || 0;
+let waveTask = store.get('nord_task') || '';
+let selected = null, todayKey = null, editing = false, intelIdx = 0;
+
+function localKey(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function findDay(k){ return DAYS.find(d=>d.key===k) || null; }
+
+function resolveToday(){
+  const k = localKey(new Date());
+  if(findDay(k)) return k;
+  if(k > DAYS[DAYS.length-1].key) return 'post';
+  return DAYS[0].key;
+}
+
+/* ═══════════ RAIL ═══════════ */
+function buildRail(){
+  const rail = document.getElementById('rail');
+  rail.innerHTML='';
+  DAYS.forEach(d=>{
+    const c=document.createElement('button');
+    c.className='chip';
+    if(d.key===todayKey) c.classList.add('today');
+    if(d.key<todayKey) c.classList.add('past');
+    if(d.key===selected) c.classList.add('sel');
+    c.innerHTML=`<div class="cd">${d.dow||'—'}</div><div class="cn">${d.dnum||'·'}</div>`;
+    c.onclick=()=>{ selected=d.key; buildRail(); render(); };
+    rail.appendChild(c);
+  });
+  if(todayKey==='post'){
+    const c=document.createElement('button');
+    c.className='chip today'+(selected==='post'?' sel':'');
+    c.innerHTML=`<div class="cd">NOW</div><div class="cn">·</div>`;
+    c.onclick=()=>{ selected='post'; buildRail(); render(); };
+    rail.appendChild(c);
+  }
+  const active = rail.querySelector('.sel');
+  if(active) active.scrollIntoView({block:'nearest',inline:'center',behavior:'auto'});
+}
+
+/* ═══════════ RENDER DAY ═══════════ */
+function render(){
+  const d = selected==='post' ? POST : findDay(selected) || POST;
+
+  document.getElementById('dayNo').textContent = d.n + (d.key===todayKey ? '  ·  TODAY' : '');
+  document.getElementById('dayDate').textContent = d.date;
+  document.getElementById('baseName').textContent = d.base;
+  document.getElementById('baseNote').textContent = d.baseNote;
+  document.getElementById('headline').textContent = d.headline;
+  document.getElementById('brief').textContent = d.brief;
+
+  const hw = document.getElementById('heroWarn');
+  hw.innerHTML = d.key===todayKey ? '' :
+    `<div class="warn">Viewing <b>${d.date}</b> — not today. Tap the highlighted date to jump back.</div>`;
+
+  // timeline
+  const tl=document.getElementById('timeline'); tl.innerHTML='';
+  d.timeline.forEach(r=>{
+    const el=document.createElement('div');
+    el.className='tlrow'+(r.key?' key':'');
+    el.innerHTML=`<div class="tlt">${r.t}</div><div class="tlw">${r.w}</div>${r.n?`<div class="tln">${r.n}</div>`:''}`;
+    tl.appendChild(el);
+  });
+  document.getElementById('runMeta').textContent = d.timeline.length+' moves';
+
+  // eat / do
+  fillPicks('eatList', d.eat);
+  fillPicks('doList', d.dos);
+  document.getElementById('eatMeta').textContent = d.base;
+
+  // craving
+  document.getElementById('cravLvl').textContent = d.craving.lvl;
+  document.getElementById('cravLvl').style.color =
+    d.craving.lvl==='HIGH' ? 'var(--flare)' : d.craving.lvl==='LOW' ? 'var(--aur1)' : '#ffc98a';
+  const g=document.getElementById('gauge'); g.innerHTML='';
+  for(let i=0;i<5;i++){
+    const s=document.createElement('div');
+    s.className='seg'+(i<d.craving.fill ? (d.craving.lvl==='LOW'?' fl':' f') : '');
+    g.appendChild(s);
+  }
+  const hs=document.getElementById('hotspots'); hs.innerHTML='';
+  d.craving.hot.forEach(h=>{
+    const el=document.createElement('div'); el.className='hot';
+    el.innerHTML=`<i>▲</i><div>${h}</div>`; hs.appendChild(el);
+  });
+
+  // intel
+  intelIdx=0;
+  showIntel(d.intel);
+
+  buildMilestones();
+}
+
+function fillPicks(id, arr){
+  const box=document.getElementById(id); box.innerHTML='';
+  arr.forEach(p=>{
+    const el=document.createElement('div'); el.className='pick';
+    el.innerHTML=`<div class="pkh"><div class="pkn">${p.name}</div><div class="pkt ${p.cls||''}">${p.tag}</div></div><div class="pkw">${p.why}</div>`;
+    box.appendChild(el);
+  });
+}
+
+function showIntel(o){
+  document.getElementById('intelTag').textContent = o.tag;
+  document.getElementById('intelBody').innerHTML = o.body;
+}
+function rollIntel(){
+  const d = selected==='post' ? POST : findDay(selected) || POST;
+  const pool = [d.intel, ...EXTRA_INTEL];
+  intelIdx = (intelIdx+1) % pool.length;
+  showIntel(pool[intelIdx]);
+}
+
+/* ═══════════ MILESTONES ═══════════ */
+function buildMilestones(){
+  const now=Date.now(), h=(now-anchor)/3600000;
+  const t = k => new Date(k+'T12:00:00+02:00').getTime();
+  const ms=[
+    {l:'24 hours',            hit:h>=24,  x:'1d'},
+    {l:'48 hours',            hit:h>=48,  x:'2d'},
+    {l:'72 hours',            hit:h>=72,  x:'3d'},
+    {l:'Boarded KL0606 clean',hit:now>=new Date('2026-08-03T13:45:00-07:00').getTime(), x:'AUG 3'},
+    {l:'One week',            hit:h>=168, x:'7d'},
+    {l:'Landed in Lofoten',   hit:now>=t('2026-08-05'), x:'AUG 5'},
+    {l:'Summited Reinebringen',hit:now>=t('2026-08-06'), x:'AUG 6'},
+    {l:'Two weeks',           hit:h>=336, x:'14d'},
+    {l:'Whole trip, zero',    hit:now>=new Date('2026-08-14T11:45:00-07:00').getTime(), x:'AUG 14'},
+    {l:'One month',           hit:h>=720, x:'30d'},
+    {l:'Ninety days',         hit:h>=2160,x:'90d'}
+  ];
+  const box=document.getElementById('msList'); box.innerHTML='';
+  ms.forEach(m=>{
+    const el=document.createElement('div'); el.className='ms'+(m.hit?' hit':'');
+    el.innerHTML=`<div class="msb">${m.hit?'✓':''}</div><div class="msl">${m.l}</div><div class="msx">${m.x}</div>`;
+    box.appendChild(el);
+  });
+  document.getElementById('msMeta').textContent = ms.filter(m=>m.hit).length+' / '+ms.length;
+}
+
+/* ═══════════ ANCHOR EDIT ═══════════ */
+function toggleEdit(){
+  const row=document.getElementById('resetRow');
+  if(editing){ row.innerHTML='<button class="mini" id="editBtn" onclick="toggleEdit()">Edit anchor</button>'; editing=false; return; }
+  editing=true;
+  const d=new Date(anchor);
+  const v=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+  row.innerHTML=`<input type="datetime-local" id="anchorIn" value="${v}">
+    <button class="mini on" onclick="saveAnchor()">Save</button>
+    <button class="mini" onclick="toggleEdit()">Cancel</button>`;
+}
+function saveAnchor(){
+  const v=document.getElementById('anchorIn').value;
+  if(v){ anchor=new Date(v).getTime(); store.set('nord_anchor',anchor); }
+  editing=false; toggleEdit(); tick(); buildMilestones();
+}
+
+/* ═══════════ DEFEND ═══════════ */
+function defend(){
+  const now=Date.now();
+  if(waveEnd>now) return;
+  waveEnd = now + 10*60*1000;
+  waveTask = TASKS[Math.floor(Math.random()*TASKS.length)];
+  store.set('nord_wave',waveEnd); store.set('nord_task',waveTask);
+  tick();
+}
+
+/* ═══════════ TICK ═══════════ */
+function tick(){
+  const now=Date.now(), diff=Math.max(0, now-anchor);
+  const dd=Math.floor(diff/86400000), hh=Math.floor(diff%86400000/3600000),
+        mm=Math.floor(diff%3600000/60000), ss=Math.floor(diff%60000/1000);
+  document.getElementById('cD').textContent=dd;
+  document.getElementById('cH').textContent=String(hh).padStart(2,'0');
+  document.getElementById('cM').textContent=String(mm).padStart(2,'0');
+  document.getElementById('cS').textContent=String(ss).padStart(2,'0');
+  document.getElementById('hdrStreak').textContent = dd+'d '+String(hh).padStart(2,'0')+'h';
+
+  const a=new Date(anchor);
+  document.getElementById('lastZyn').textContent =
+    'Last pouch · '+a.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+
+  const hrs=diff/3600000;
+  document.getElementById('statusWord').textContent =
+    hrs<24?'FIRST DAY':hrs<72?'CRITICAL WINDOW':hrs<336?'HOLDING':'ESTABLISHED';
+
+  // ledger
+  const skipped = (diff/86400000)*BASELINE_PPD;
+  document.getElementById('sSkip').textContent=Math.round(skipped);
+  document.getElementById('sCash').textContent='$'+(skipped*COST).toFixed(0);
+  document.getElementById('sMg').textContent=Math.round(skipped*MG).toLocaleString()+'mg';
+  document.getElementById('sRec').textContent = hrs<72?'CLEARING':hrs<336?'RESETTING':hrs<720?'REBALANCED':'RESET';
+
+  // wave
+  const btn=document.getElementById('defendBtn'), w=document.getElementById('wave');
+  if(waveEnd>now){
+    const r=waveEnd-now, m=String(Math.floor(r/60000)).padStart(2,'0'), s=String(Math.floor(r%60000/1000)).padStart(2,'0');
+    btn.className='btn live'; btn.textContent='HOLDING · '+m+':'+s;
+    w.className='show';
+    document.getElementById('waveHead').textContent='Ride the wave — '+m+':'+s;
+    document.getElementById('waveTask').textContent=waveTask;
+  } else {
+    btn.className='btn'; btn.textContent='Defend the streak';
+    w.className='';
+  }
+}
+
+/* ═══════════ SCROLL STAR ═══════════ */
+const starEl=document.getElementById('star'), trailEl=document.getElementById('trail');
+let raf=null;
+function onScroll(){
+  if(raf) return;
+  raf=requestAnimationFrame(()=>{
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    starEl.style.left=(4+p*92)+'vw';
+    starEl.style.transform=`translateY(${Math.sin(p*Math.PI*2.6)*22}px) rotate(${p*540}deg) scale(${0.85+Math.sin(p*Math.PI)*0.4})`;
+    trailEl.style.transform=`scaleX(${0.04+p*0.92})`;
+    raf=null;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll,{passive:true});
+
+/* ═══════════ BOOT ═══════════ */
+todayKey=resolveToday();
+selected=todayKey;
+buildRail();
+render();
+tick();
+onScroll();
+setInterval(tick,1000);
+setInterval(()=>{
+  const k=resolveToday();
+  if(k!==todayKey){ todayKey=k; selected=k; buildRail(); render(); }
+},60000);
+</script>
+</body>
+</html>
