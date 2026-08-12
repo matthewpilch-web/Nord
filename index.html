@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oslo 13.08">
 <meta name="theme-color" content="#FCFBF7">
-<meta name="description" content="Oslo, Thursday 13 August 2026. Two ships west, old wooden Oslo north, Grünerløkka east, bed by eight. Twelve stops, four transit legs, 4.2 km on foot.">
+<meta name="description" content="Oslo, Thursday 13 August 2026. Two polar ships west, then the whole afternoon in Grünerløkka and the Haus quarter. Nine stops, 3.4 km on foot, home by eight.">
 <title>Oslo — Thu 13 August · the line</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2316181D'/><path d='M22 76 L46 76 L46 40 L78 40' stroke='%23E4002B' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='22' cy='76' r='8' fill='%23FCFBF7'/><circle cx='78' cy='40' r='8' fill='%23FCFBF7'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -321,7 +321,7 @@ footer b{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:var(--i
 <header class="top">
   <span class="route-badge"><b>Line</b><i>13.08</i></span>
   <h1 class="wordmark">Oslo<em>.</em></h1>
-  <div class="strap">Two ships west · old wood north · Løkka east</div>
+  <div class="strap">Two ships west · then Løkka, all afternoon</div>
   <div class="dateline"><span><b>THU 13 AUG 2026</b></span><span>Base — Hobo</span></div>
 </header>
 
@@ -333,8 +333,8 @@ footer b{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:var(--i
 
 <!-- ══ SIGNATURE: THE STRIP DIAGRAM ══ -->
 <div class="card" id="stripCard">
-  <div class="kicker">The whole day, one line <em>12 stops · 4 changes</em></div>
-  <svg id="strip" viewBox="0 0 340 196" role="img" aria-label="Schematic of Thursday: bus 30 west to Bygdøy, bus 30 and 34 north to Gamle Aker, on foot down to Vulkan and Grünerløkka, tram home.">
+  <div class="kicker">The whole day, one line <em>9 stops · 3 changes</em></div>
+  <svg id="strip" viewBox="0 0 340 186" role="img" aria-label="Schematic of Thursday: bus 30 west to Bygdøy and back, tram into Grünerløkka, then everything else on foot along the Akerselva, tram home.">
     <defs>
       <style>
         .sl{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -345,49 +345,46 @@ footer b{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:var(--i
       </style>
     </defs>
 
-    <!-- bus 30 west + back -->
-    <path class="sl" d="M30 34 H150" stroke="#C8102E" stroke-width="6"/>
-    <path class="sl" d="M150 34 C196 34 196 70 150 70" stroke="#C8102E" stroke-width="6"/>
-    <path class="sl" d="M150 70 H30" stroke="#C8102E" stroke-width="6"/>
-    <!-- bus 34 north (corner) -->
-    <path class="sl" d="M30 70 C14 70 14 100 30 100" stroke="#C8102E" stroke-width="6"/>
+    <!-- bus 30 out and back -->
+    <path class="sl" d="M30 32 H152" stroke="#C8102E" stroke-width="6"/>
+    <path class="sl" d="M152 32 C198 32 198 66 152 66" stroke="#C8102E" stroke-width="6"/>
+    <path class="sl" d="M152 66 H30" stroke="#C8102E" stroke-width="6"/>
+    <!-- tram into Løkka -->
+    <path class="sl" d="M30 66 C12 66 12 98 30 98" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
+    <path class="sl" d="M30 98 H86" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
     <!-- foot -->
-    <path class="sl" d="M30 100 H172" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
-    <path class="sl" d="M172 100 C210 100 210 136 172 136" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
-    <path class="sl" d="M172 136 H30" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
+    <path class="sl" d="M86 98 H186" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
+    <path class="sl" d="M186 98 C222 98 222 130 186 130" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
+    <path class="sl" d="M186 130 H30" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
     <!-- tram home -->
-    <path class="sl" d="M30 136 C13 136 13 168 30 168" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
-    <path class="sl" d="M30 168 H140" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
+    <path class="sl" d="M30 130 C12 130 12 160 30 160" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
+    <path class="sl" d="M30 160 H146" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
 
-    <!-- nodes -->
-    <circle class="snode" cx="30" cy="34" r="6.4" stroke="#C8102E"/>
-    <circle class="snode" cx="112" cy="34" r="6.4" stroke="#C8102E"/>
-    <circle class="snode" cx="150" cy="34" r="6.4" stroke="#C8102E"/>
-    <circle class="snode" cx="30" cy="70" r="8.2" stroke="#C8102E" stroke-width="4.4"/>
-    <circle class="snode" cx="30" cy="100" r="8.2" stroke="#2B3A55" stroke-width="4.4"/>
-    <circle class="snode" cx="96" cy="100" r="6.4" stroke="#2B3A55"/>
-    <circle class="snode" cx="140" cy="100" r="6.4" stroke="#2B3A55"/>
-    <circle class="snode" cx="172" cy="100" r="6.4" stroke="#2B3A55"/>
-    <circle class="snode" cx="128" cy="136" r="6.4" stroke="#2B3A55"/>
-    <circle class="snode" cx="76" cy="136" r="6.4" stroke="#2B3A55"/>
-    <circle class="snode" cx="30" cy="136" r="8.2" stroke="#00706A" stroke-width="4.4"/>
-    <circle class="snode" cx="140" cy="168" r="6.4" stroke="#00706A"/>
+    <circle class="snode" cx="30" cy="32" r="6.4" stroke="#C8102E"/>
+    <circle class="snode" cx="114" cy="32" r="6.4" stroke="#C8102E"/>
+    <circle class="snode" cx="152" cy="32" r="6.4" stroke="#C8102E"/>
+    <circle class="snode" cx="30" cy="66" r="8.2" stroke="#C8102E" stroke-width="4.4"/>
+    <circle class="snode" cx="86" cy="98" r="8.2" stroke="#00706A" stroke-width="4.4"/>
+    <circle class="snode" cx="146" cy="98" r="6.4" stroke="#2B3A55"/>
+    <circle class="snode" cx="186" cy="98" r="6.4" stroke="#2B3A55"/>
+    <circle class="snode" cx="140" cy="130" r="6.4" stroke="#2B3A55"/>
+    <circle class="snode" cx="82" cy="130" r="6.4" stroke="#2B3A55"/>
+    <circle class="snode" cx="30" cy="130" r="8.2" stroke="#00706A" stroke-width="4.4"/>
+    <circle class="snode" cx="146" cy="160" r="6.4" stroke="#00706A"/>
 
-    <!-- labels -->
-    <text class="slab" x="42" y="26">HOBO</text><text class="stime" x="42" y="16">08:15</text>
-    <text class="slab" x="99" y="52" text-anchor="middle">FRAM</text>
-    <text class="slab" x="158" y="26">KON-TIKI</text><text class="stime" x="158" y="16">11:05</text>
-    <text class="smode" x="60" y="88" fill="#C8102E">BUS 30 · 34</text>
-    <text class="slab" x="42" y="94">DAMSTREDET</text><text class="stime" x="42" y="118">13:05</text>
-    <text class="slab" x="96" y="92" text-anchor="middle">GRAVES</text>
-    <text class="slab" x="140" y="92" text-anchor="middle">KIRKE</text>
-    <text class="slab" x="186" y="103">TELTHUS-</text><text class="slab" x="186" y="114">BAKKEN</text>
-    <text class="smode" x="60" y="124" fill="#2B3A55">ON FOOT · 4.2 KM</text>
-    <text class="slab" x="128" y="128" text-anchor="middle">MATHALLEN</text>
-    <text class="slab" x="76" y="128" text-anchor="middle">WENDELBOE</text>
-    <text class="slab" x="42" y="160">OLAF RYES + DINNER</text>
-    <text class="smode" x="46" y="184" fill="#00706A">TRAM 11 · 12 · 13</text>
-    <text class="slab" x="152" y="172">HOBO</text><text class="stime" x="152" y="184">19:50</text>
+    <text class="slab" x="42" y="24">HOBO</text><text class="stime" x="42" y="14">08:15</text>
+    <text class="slab" x="101" y="50" text-anchor="middle">FRAM</text>
+    <text class="slab" x="160" y="24">KON-TIKI</text><text class="stime" x="160" y="14">11:05</text>
+    <text class="smode" x="58" y="84" fill="#00706A">TRAM 11 · 12 · 13</text>
+    <text class="slab" x="86" y="90" text-anchor="middle">WENDELBOE</text><text class="stime" x="86" y="116" text-anchor="middle">13:05</text>
+    <text class="slab" x="146" y="90" text-anchor="middle">MATHALLEN</text>
+    <text class="slab" x="200" y="101">DAMSTREDET</text>
+    <text class="smode" x="150" y="120" text-anchor="middle" fill="#2B3A55">ON FOOT · 3.4 KM</text>
+    <text class="slab" x="140" y="122" text-anchor="middle">HAUSKVARTALET</text>
+    <text class="slab" x="82" y="146" text-anchor="middle">OLAF RYES</text>
+    <text class="slab" x="42" y="152">DINNER</text>
+    <text class="smode" x="46" y="176" fill="#00706A">TRAM HOME</text>
+    <text class="slab" x="158" y="164">HOBO</text><text class="stime" x="158" y="176">19:50</text>
   </svg>
   <div class="key">
     <div><span class="swatch kb"></span>Bus 30 &amp; 34</div>
@@ -395,7 +392,7 @@ footer b{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:var(--i
     <div><span class="swatch kt"></span>Tram 11 / 12 / 13</div>
     <div><span class="swatch kr"></span>Flytoget — Friday</div>
   </div>
-  <p class="stripnote">Big rings are changes. Everything before Damstredet is a vehicle; everything after it is your legs, downhill, until the tram home.</p>
+  <p class="stripnote">Big rings are changes. One bus out and back, one tram in, and then the whole afternoon is on foot inside a square kilometre.</p>
 </div>
 
 <!-- ══ HOW TO RIDE ══ -->
@@ -436,7 +433,7 @@ footer b{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:var(--i
   </div>
   <div class="warn">
     <h4>Search stop-to-stop, not address-to-address</h4>
-    <p>The Ruter app routes better if you type the stop names: <b>Bygdøynes</b>, <b>Akersbakken</b>, <b>Telthusbakken</b>, <b>Olaf Ryes plass</b>, <b>Jernbanetorget</b>. Live departures sit in the same screen as the ticket, so buy first and let it tell you which platform.</p>
+    <p>The Ruter app routes better if you type the stop names: <b>Bygdøynes</b>, <b>Jernbanetorget</b>, <b>Olaf Ryes plass</b>, <b>Schous plass</b>. Live departures sit in the same screen as the ticket, so buy first and let it tell you which platform.</p>
   </div>
   <div class="warn rail">
     <h4>Flytoget is a separate world</h4>
@@ -457,9 +454,9 @@ footer b{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:var(--i
 </div>
 
 <div class="glance">
-  <div><div class="g-n">12</div><div class="g-l">Stops</div></div>
-  <div><div class="g-n">4.2</div><div class="g-l">km on foot</div></div>
-  <div><div class="g-n">5</div><div class="g-l">Free stops</div></div>
+  <div><div class="g-n">9</div><div class="g-l">Stops</div></div>
+  <div><div class="g-n">3.4</div><div class="g-l">km on foot</div></div>
+  <div><div class="g-n">4</div><div class="g-l">Free stops</div></div>
   <div><div class="g-n mono">19:50</div><div class="g-l">Back at Hobo</div></div>
 </div>
 
@@ -591,25 +588,25 @@ footer b{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:var(--i
     <h4>Mathallen is shut on Mondays — but not on a Thursday</h4>
     <p>Thursday hours are <b>10:00–20:00</b>, so lunch at three is comfortably inside. Worth knowing because half the internet lists it as closed without saying which day.</p>
   </div>
-  <div class="warn">
-    <h4>Gamle Aker kirke closes at 17:00 and shuts entirely on Mondays and Saturdays</h4>
-    <p>Thursday 10:00–17:00, and you're there at 14:10. It's the earliest hard closing time of the day, which is why the church sits mid-afternoon rather than being saved. If the morning slips badly, the churchyard and the view are free and always open — it's only the interior you'd lose.</p>
+  <div class="warn red">
+    <h4>Fretex shuts at 19:00 and it is the only clock in the afternoon</h4>
+    <p>Everything else after lunch is a street, a courtyard or a riverbank, and none of them close. If the day slides, the vintage shop is what you lose — so if you're behind at five o'clock, do the square before the Haus quarter rather than after.</p>
   </div>
   <div class="warn">
-    <h4>The coffee shops close early</h4>
-    <p>Supreme Roastworks shuts at <b>17:00</b>, Tim Wendelboe at <b>18:00</b>. Wendelboe is the plan because it's on the line and open later; Supreme is 700 m further north and would cost you the shops. If you're running behind, drop the coffee stop rather than the square.</p>
+    <h4>The two most interesting rooms in the Haus quarter open after your bedtime</h4>
+    <p>Kafé Hærverk in the Hausmania courtyard doesn't open until <b>20:00</b>, and Blå's live programme runs late into the night. You're getting the daylight version of both: the graffiti wall, the galleries, and Blå's riverside courtyard with nobody in it. That's the trade for a 03:55 alarm, and the courtyard in the afternoon sun is genuinely the nicer half.</p>
+  </div>
+  <div class="warn red">
+    <h4>Bønder i Byen wants a phone call, and its own website will send you to the wrong city</h4>
+    <p>Small room, Thursday, August. <b>Ring it this morning</b> — and note a reviewer's warning that the booking site steers you to the Kristiansand branch, so confirm you've booked <b>Oslo</b>. If it's full, 200 Gastrobar is spacious enough that reviewers say a table usually isn't necessary, and Villa Paradiso on the square needs no call at all.</p>
   </div>
   <div class="warn">
-    <h4>Le Benjamin needs a table booked and Bønder i Byen probably does too</h4>
-    <p>Both are small and both are good, which in Grünerløkka on a Thursday in August means full. <b>Ring one of them from the Fram Museum steps this morning.</b> Villa Paradiso on the square takes walk-ins and is the fallback that needs no phone call.</p>
+    <h4>Damstredet is now a 700-metre detour for one street</h4>
+    <p>With the church and Telthusbakken cut, it stands on its own: you leave the river at Vulkan, climb about forty metres, look at 160 metres of wooden houses, and come back down to the water. Worth it — it's the last unaltered piece of the old city and the only reason to leave the flat. But if the legs have filed a complaint by three o'clock, drop it and go straight from Mathallen to the Haus quarter. You'd save half an hour and a hill.</p>
   </div>
   <div class="warn">
-    <h4>Damstredet costs you 400 metres of doubling back</h4>
-    <p>You get off at the top of the hill, walk down to it, then come back north through the cemetery. That's deliberate — Damstredet is 160 metres long and it's the prettiest 160 metres in the city. If the legs have filed a complaint, skip it and start at the graves; you lose the best street but save the climb.</p>
-  </div>
-  <div class="warn">
-    <h4>These are private houses, not an exhibit</h4>
-    <p>People live behind every one of those doors on Damstredet and Telthusbakken, and the allotment gardens along the Love Trail are somebody's. Quiet voices, no leaning over fences, and don't photograph through windows. It's the whole reason the streets still feel alive rather than staged.</p>
+    <h4>Two places today are people's homes, not exhibits</h4>
+    <p>Damstredet is a residential street — quiet voices, no photographs through windows. And around thirty people <em>live</em> in the Haus quarter. The courtyard and galleries are open to anyone, the front doors are not. Read the room, and if a space feels private, it is.</p>
   </div>
   <div class="warn">
     <h4>Bring a layer for the museums, not for the weather</h4>
@@ -679,114 +676,83 @@ const STOPS=[
  note:'A neat rhyme with the week you\u2019ve had: both of these ships are here because Norwegians kept sailing wooden boats into places that should have killed them, and kept coming back.',
  stats:[['4.6','Rating'],['4,269','Reviews'],['100 m','From Fram']]},
 
-{n:4,t:'13:05',dur:'20 min',kind:'Free',seg:'north',mode:'bus',interchange:true,free:true,
+{n:4,t:'13:05',dur:'35 min',kind:'Coffee',seg:'lokka',mode:'tram',interchange:true,
+ name:'Tim Wendelboe',q:'Tim Wendelboe, Gr\u00fcners gate 1, Oslo',pid:'ChIJ9SVQVG9uQUYRh2k5AHiREC8',
+ addr:'Gr\u00fcners gate 1 \u00b7 tiny, six seats',lat:59.9233709,lon:10.7556998,
+ hours:'Thu <b>08:30\u201318:00</b>',
+ legTxt:'Bus 30 + tram \u00b7 ~50 min',legMode:'Bus + tram',
+ legNote:'Bus 30 back to <b>Jernbanetorget</b> (about 27 min). Hobo is three minutes from that stop \u2014 <b>drop everything you don\u2019t need</b>, you carry it until eight otherwise. Then tram <b>11, 12 or 13</b> up Thorvald Meyers gate to <b>Olaf Ryes plass</b>, and three minutes on foot. Same ticket, no new purchase.',
+ body:'Coffee first, deliberately, so it lands at one in the afternoon rather than five. Founded by a World Barista Champion, ranked at or near the top of every list of coffee bars on earth for fifteen years, and it is a room with a counter and almost nowhere to sit. Reviewers who expect theatre describe something quieter: very small servings, no prices on the menu, and coffee clean enough that it reorganises what you thought the drink was.',
+ order:'Ask what the filter is today and drink it black. <b>They will happily pour a half, or a decaf, if the caffeine is the issue</b> \u2014 ask, this is exactly the kind of place that takes that seriously. Grab something to eat too; lunch is still an hour away.',
+ note:'Supreme Roastworks has its partisans and some rate it higher \u2014 but it shuts at 17:00, sits 700 m further north, and would pull the whole afternoon off the line. Wendelboe is on the route.',
+ stats:[['4.7','Rating'],['2,634','Reviews'],['18:00','Closes']]},
+
+{n:5,t:'13:50',dur:'75 min',kind:'Lunch',seg:'lokka',mode:'foot',
+ name:'Mathallen',q:'Mathallen Oslo, Vulkan 5, Oslo',pid:'ChIJLSeTf2VuQUYRw9V12gQwpqU',
+ addr:'Vulkan 5 \u00b7 the old foundry on the river',lat:59.9222297,lon:10.7520516,
+ hours:'Thu <b>10:00\u201320:00</b>',
+ legTxt:'9 min \u00b7 650 m',legMode:'On foot',
+ legNote:'South-west, down through Gr\u00fcnerl\u00f8kka and across the Akerselva at Vulkan.',
+ body:'Thirty-odd independent stalls in a converted foundry on the river \u2014 fishmongers, charcuterie, cheese, and a dozen kitchens, roughly 130\u2013190 NOK a plate. A reviewer\u2019s line worth repeating: <strong>not touristy at all, more of a local vibe.</strong> The neighbourhood actually eats here, which is not true of most food halls.',
+ order:'If you want one more properly Norwegian meal before the flight, <b>Helt Vilt</b> inside the hall does reindeer, moose and elk and rates 4.6 from 600-odd people \u2014 book a table on their site or you may not get one. Otherwise split up, buy from three different counters, meet at a table.',
+ note:'Ten past two is a civilised lunch hour here \u2014 the midday crush has cleared and you still have six hours of daylight after it.',
+ stats:[['4.5','Rating'],['10,051','Reviews'],['20:00','Closes']]},
+
+{n:6,t:'15:15',dur:'20 min',kind:'Free',seg:'river',mode:'foot',free:true,
  name:'Damstredet',q:'Damstredet, Oslo',pid:'ChIJQSsc6WRuQUYRbhReAW8dylc',
- addr:'Between Akersveien and Fredensborgveien · 160 m long',lat:59.9200245,lon:10.7476252,
- hours:'A public street · <b>free, always</b> · people live here',
- legTxt:'Bus 30 + bus 34 · ~45 min',legMode:'Two buses',
- legNote:'Bus 30 back to <b>Jernbanetorget</b> (about 27 min). Hobo is three minutes from that stop \u2014 <b>drop anything heavy</b>, you\u2019re carrying it all afternoon otherwise. Then bus 34 north to <b>Akersbakken</b>, at the top of the hill, and walk five minutes downhill to the street. Search Bygd\u00f8ynes → Akersbakken in the app and take whatever it offers.',
- body:'A crooked cobbled lane of wooden houses from the first half of the 1800s, painted in colours nobody would choose today, still lived in. The open-air museum out on Bygd\u00f8y rebuilds streets like this one from salvaged parts. <strong>This one was never disassembled.</strong> It is 160 metres long and it is the reason we came up the hill.',
+ addr:'Between Akersveien and Fredensborgveien \u00b7 160 m long',lat:59.9200245,lon:10.7476252,
+ hours:'A public street \u00b7 <b>free, always</b> \u00b7 people live here',
+ legTxt:'10 min \u00b7 700 m',legMode:'On foot',
+ legNote:'West out of Vulkan and up a short hill. This is the one climb in the afternoon and it is about forty metres of it.',
+ body:'A crooked cobbled lane of wooden houses from the first half of the 1800s, painted in colours nobody would choose today, still lived in. The open-air museum out on Bygd\u00f8y rebuilds streets like this one from salvaged parts. <strong>This one was never taken apart.</strong> It is 160 metres long, it takes twenty minutes including photographs, and it is the only piece of the old wooden city left on the plan.',
  note:'Every door is somebody\u2019s front door. Quiet voices, and no photographs through windows.',
  stats:[['4.5','Rating'],['1800s','Built'],['FREE','Entry']]},
 
-{n:5,t:'13:35',dur:'25 min',kind:'Free',seg:'north',mode:'foot',free:true,
- name:'V\u00e5r Frelsers Gravlund',q:'V\u00e5r Frelsers gravlund, Akersbakken 32, Oslo',pid:'ChIJoaBly3puQUYRVDeWweXTkh4',
- addr:'Akersbakken 32 · enter from the south, leave by the north gate',lat:59.9216455,lon:10.7442256,
- hours:'Open <b>24 hours</b> · free',
- legTxt:'5 min · 350 m',legMode:'On foot',
- legNote:'Back north up Akersveien and in through the lower gate \u2014 the doubling-back you were warned about, and it is 400 metres.',
- body:'Oslo\u2019s old cemetery, and the walk through it is the shortcut to the church. <strong>Edvard Munch and Henrik Ibsen are both buried here</strong>, along with Camilla Collett and Henrik Wergeland, in a corner the city set aside for the people it decided to keep. 4.8 stars from the small number of people who bother, which tells you something.',
- order:'Find Munch first \u2014 he\u2019s the one people come for and the plain black stone catches nobody\u2019s eye. There\u2019s a small rise in the middle with the best view over the whole ground.',
- note:'Munch spent his teens sketching this exact hillside \u2014 the view from the family flat on Fossveien, across the river, was Gamle Aker church and Telthusbakken. You are about to walk into his homework.',
- stats:[['4.8','Rating'],['MUNCH','+ Ibsen'],['FREE','Entry']]},
+{n:7,t:'15:50',dur:'70 min',kind:'The Haus quarter',seg:'river',mode:'foot',free:true,
+ name:'Hauskvartalet',q:'Hausmania, Hausmanns gate 34, Oslo',pid:'ChIJp_IoPmRuQUYRSZRdHOoY5zc',
+ addr:'Hausmanns gate 34, then 300 m upriver to Bl\u00e5',lat:59.9191726,lon:10.7519856,
+ hours:'Hausmania courtyard <b>from 08:00</b> \u00b7 Bl\u00e5 from <b>12:00</b> \u00b7 free to walk in',
+ legTxt:'6 min \u00b7 400 m',legMode:'On foot',
+ legNote:'Back downhill and east to the river.',
+ body:'<strong>This is the closest thing Oslo has to Christiania, and it is the answer to the question you started with.</strong> Artists squatted Hausmanns gate 34 in 1999, ran it collectively, and eventually got the state to rent it to them rather than evict them. Around thirty people still live in the quarter. The house holds roughly 40 studios, 20 band rehearsal rooms, three galleries, four theatre companies, a skate hall, a cinema and a vegan caf\u00e9 \u2014 and the courtyard is one of Oslo\u2019s <strong>legal graffiti walls</strong>, repainted constantly. A reviewer calls it plain intelligent counter-culture and a realness you don\u2019t find elsewhere. It is not Christiania: smaller, no cannabis market, city-owned rather than sovereign. But it is the same idea, it survived, and nobody is charging you to look at it.',
+ order:'Three things, in order. <b>Walk into the Hausmania courtyard</b> and look at the wall \u2014 it will be different from any photograph you\u2019ve seen of it. <b>Put your head into the galleries</b>, which are free and often have somebody in them who made the work. Then <b>walk 300 m upriver to Bl\u00e5</b> and take a drink out into the courtyard hanging over the water \u2014 the beer garden is the payoff, and mid-afternoon it is quiet enough to actually sit.',
+ note:'Vega Scene, the independent cinema on the same block, has a good bar in the lobby and is open from 11:00 \u2014 the wet-weather version of this stop. Kaf\u00e9 H\u00e6rverk in the same courtyard is superb but does not open until 20:00, which is after your bedtime tonight.',
+ stats:[['1999','Squatted'],['~30','Still live here'],['FREE','Entry']]},
 
-{n:6,t:'14:10',dur:'20 min',kind:'Church',seg:'north',mode:'foot',free:true,
- name:'Gamle Aker kirke',q:'Gamle Aker kirke, Akersbakken 26, Oslo',pid:'ChIJ74oDVWVuQUYRI6AnDZRSvd4',
- addr:'Akersbakken 26 · the top of the hill',lat:59.9237715,lon:10.7472223,
- hours:'Thu <b>10:00–17:00</b> · free · shut Mon &amp; Sat',
- legTxt:'3 min · 200 m',legMode:'On foot',
- legNote:'Out of the north gate and it\u2019s in front of you.',
- body:'Built around <strong>1100</strong>, which makes it the oldest standing building in Oslo by several centuries \u2014 older than the fortress, older than the city\u2019s current name, older than the country having a capital. Romanesque, squat, enormously thick columns, and still a working parish church. It was Catholic for four hundred years before the Reformation took it in 1536.',
- note:'Earliest hard closing time on the page at 17:00, and it\u2019s shut on Mondays and Saturdays, so a Thursday afternoon is one of the few windows this whole trip had.',
- stats:[['~1100','Built'],['4.6','Rating'],['17:00','Closes']]},
-
-{n:7,t:'14:40',dur:'20 min',kind:'Free',seg:'north',mode:'foot',free:true,
- name:'Telthusbakken',q:'Telthusbakken, Oslo',pid:'ChIJvd6gWWVuQUYR3uC6G50-Rmc',
- addr:'Akersbakken down to Maridalsveien · 260 m, all downhill',lat:59.9233024,lon:10.7480898,
- hours:'A public street · <b>free, always</b>',
- legTxt:'3 min · 200 m',legMode:'On foot',
- legNote:'Fifty metres from the church door to the top of the hill. From here it is downhill to dinner.',
- body:'Steep, pedestrian, and the best 260 metres in Oslo. Low wooden houses along one side; on the other, <strong>the city\u2019s most central allotment gardens</strong>, Egeberg\u00f8kka, running the full length. The path between them is called <em>Kj\u00e6rlighetsstien</em> \u2014 the Love Trail \u2014 and you will understand why about thirty seconds in.',
- order:'Walk it slowly and downhill. Look for the blue enamel plate on the white house at the top: it marks where a military canvas store stood in 1755, which is where the street got its name \u2014 Tent House Hill.',
- note:'This was once the road connecting poor east Oslo to rich west Oslo. People with no rights were allowed to build on the hill precisely because it was too steep to be useful for anything else. They are now the most photographed houses in the city.',
- stats:[['260 m','Long'],['1755','Named'],['FREE','Entry']]},
-
-{n:8,t:'15:05',dur:'70 min',kind:'Lunch',seg:'river',mode:'foot',
- name:'Mathallen',q:'Mathallen Oslo, Vulkan 5, Oslo',pid:'ChIJLSeTf2VuQUYRw9V12gQwpqU',
- addr:'Vulkan 5 · the bottom of Telthusbakken',lat:59.9222297,lon:10.7520516,
- hours:'Thu <b>10:00–20:00</b>',
- legTxt:'4 min · 300 m',legMode:'On foot',
- legNote:'Telthusbakken runs straight out into Maridalsveien and the food hall is right there. You do not have to look for it.',
- body:'You come down the hill and land in it. Thirty-odd independent stalls in a converted foundry on the Akerselva \u2014 fishmongers, charcuterie, cheese, and a dozen kitchens, roughly 130–190 NOK a plate. A reviewer\u2019s line worth repeating: <strong>not touristy at all, more of a local vibe.</strong> The neighbourhood eats here.',
- order:'If you want one more properly Norwegian meal before the flight, <b>Helt Vilt</b> inside the hall does reindeer, moose and elk and rates 4.6 from 600-odd people. Otherwise split up, buy from three different counters, and meet at a table.',
- note:'Three o\u2019clock is a late lunch and that is on purpose \u2014 it clears the midday crush and it means dinner at half six doesn\u2019t feel absurd.',
- stats:[['4.5','Rating'],['10,051','Reviews'],['20:00','Closes']]},
-
-{n:9,t:'16:15',dur:'20 min',kind:'Free',seg:'river',mode:'foot',free:true,
- name:'The Akerselva at Bl\u00e5',q:'BL\u00c5, Brenneriveien 9C, Oslo',pid:'ChIJSf8IMWRuQUYRjmHoBRtLi4M',
- addr:'Brenneriveien 9C · the footbridge over the river',lat:59.9200628,lon:10.752875,
- hours:'Bar open from <b>12:00</b> · the riverbank is free',
- legTxt:'5 min · 350 m',legMode:'On foot',
- legNote:'Downstream along the water, past the old mill buildings.',
- body:'The seam of the city. For a century the Akerselva was the line between working east and moneyed west, and the whole valley was mills and foundries \u2014 the ruins are still standing, converted. <strong>Bl\u00e5 is the courtyard club everyone means when they say Oslo has a scene</strong>: live jazz on Sundays, a beer garden hanging over the water, graffiti on every surface of the yard. At four in the afternoon it\u2019s just a nice place to stand by a river.',
- note:'The crossing here is the moment the day changes register \u2014 200-year-old wooden houses on one bank, and the loudest twenty blocks in Norway on the other.',
- stats:[['4.4','Rating'],['2,112','Reviews'],['FREE','To stand here']]},
-
-{n:10,t:'16:45',dur:'30 min',kind:'Coffee',seg:'river',mode:'foot',
- name:'Tim Wendelboe',q:'Tim Wendelboe, Gr\u00fcners gate 1, Oslo',pid:'ChIJ9SVQVG9uQUYRh2k5AHiREC8',
- addr:'Gr\u00fcners gate 1 · tiny, six seats',lat:59.9233709,lon:10.7556998,
- hours:'Thu <b>08:30–18:00</b>',
- legTxt:'7 min · 550 m',legMode:'On foot',
- legNote:'Across the river and up into Gr\u00fcnerl\u00f8kka proper.',
- body:'Founded by a World Barista Champion, ranked at or near the top of every list of coffee bars on earth for the better part of fifteen years, and it is a room with a counter and almost nowhere to sit. Reviewers who came in expecting theatre describe something quieter: very small servings, no prices on the menu, and coffee so clean it reorganises what you thought the drink was.',
- order:'Ask what the filter is today and drink it black. The cappuccino has its devotees, but the whole point of this place is the single-origin filter and the staff will happily talk you through it.',
- note:'Supreme Roastworks is the other candidate and some people prefer it \u2014 but it shuts at 17:00 and sits 700 m further north, which would cost you the square. Wendelboe is on the line.',
- stats:[['4.7','Rating'],['2,634','Reviews'],['18:00','Closes']]},
-
-{n:11,t:'17:25',dur:'45 min',kind:'Shops',seg:'river',mode:'foot',
+{n:8,t:'17:10',dur:'60 min',kind:'Shops',seg:'river',mode:'foot',
  name:'Olaf Ryes plass',q:'Olaf Ryes plass, Gr\u00fcnerl\u00f8kka, Oslo',
- addr:'The square, plus Thorvald Meyers gate either side',lat:59.9233,lon:10.7578,
- hours:'Square always open · <b>Fretex Arkivet to 19:00</b>',
- legTxt:'3 min · 250 m',legMode:'On foot',
- legNote:'One block east and you\u2019re on the square.',
+ addr:'The square, plus Thorvald Meyers gate and Markveien either side',lat:59.9233,lon:10.7578,
+ hours:'Square always open \u00b7 <b>Fretex Arkivet to 19:00</b>',
+ legTxt:'10 min \u00b7 750 m',legMode:'On foot',
+ legNote:'North along the Akerselva and up into Gr\u00fcnerl\u00f8kka proper. Follow the water, not the road \u2014 there is a footpath the whole way.',
  body:'The living room of the neighbourhood \u2014 a leafy square ringed by 19th-century blocks, and on a warm August evening every bench is taken. This is the browse, not the buy: Thorvald Meyers gate and Markveien run either side of it lined with vintage rails, record shops and small design boutiques. Nothing here is a flagship, which is the entire appeal after yesterday.',
- order:'<b>Fretex Arkivet</b> at Olaf Ryes plass 3 is the one worth the door \u2014 reviewers call it bigger and better curated than the rest of L\u00f8kka\u2019s vintage, though you\u2019ll have to look past some chain-store filler. Shuts at 19:00.',
- note:'Munch called this neighbourhood his creative haven, which reads as a plaque line until you\u2019ve walked up from the river and seen the light on the buildings.',
+ order:'<b>Fretex Arkivet</b> at Olaf Ryes plass 3 is the one worth the door \u2014 reviewers call it bigger and better curated than the rest of L\u00f8kka\u2019s vintage, though you\u2019ll look past some chain-store filler. Shuts at 19:00, so it is the one thing here on a clock.',
+ note:'Munch called this neighbourhood his creative haven, which reads as a plaque line until you\u2019ve come up from the river and seen the evening light on the buildings.',
  stats:[['19:00','Shops shut'],['VINTAGE','The format'],['FREE','The square']]},
 
-{n:12,t:'18:15',dur:'75 min',kind:'Dinner',seg:'river',mode:'foot',
- name:'Dinner — three ways',q:'B\u00f8nder i Byen Gr\u00fcnerl\u00f8kka, Seilduksgata 15, Oslo',pid:'ChIJ37FJIEdvQUYRfID7gtdWe-E',
+{n:9,t:'18:20',dur:'75 min',kind:'Dinner',seg:'river',mode:'foot',
+ name:'Dinner \u2014 three ways',q:'B\u00f8nder i Byen Gr\u00fcnerl\u00f8kka, Seilduksgata 15, Oslo',pid:'ChIJ37FJIEdvQUYRfID7gtdWe-E',
  addr:'Default: Seilduksgata 15',lat:59.925428,lon:10.7587242,
- hours:'All three within five minutes of the square',
- legTxt:'4 min · 300 m',legMode:'On foot',
+ hours:'All three within eight minutes of the square',
+ legTxt:'5 min \u00b7 400 m',legMode:'On foot',
  legNote:'North-east off the square.',
- body:'My call is <strong>B\u00f8nder i Byen</strong> \u2014 farm-to-table Norwegian, open straight through so there\u2019s no seating-slot pressure on a night you want to end early, and bread baked in-house that reviewers keep buying a loaf of on the way out. Ring it this morning anyway.',
+ body:'My call is <strong>B\u00f8nder i Byen</strong> \u2014 farm-to-table Norwegian, open straight through so there is no seating-slot pressure on a night you want to end early, and bread baked in-house that reviewers keep buying a loaf of on the way out. <strong>Ring it this morning.</strong>',
  menu:[
-  {name:'B\u00f8nder i Byen',pick:true,meta:'Farm-to-table Norwegian · 4.6 \u2605 456 · \u00a3\u00a3 · Thu 11:00–22:00',
+  {name:'B\u00f8nder i Byen',pick:true,meta:'Farm-to-table Norwegian \u00b7 4.6 \u2605 456 \u00b7 \u00a3\u00a3 \u00b7 Thu 11:00\u201322:00',
    q:'B\u00f8nder i Byen Gr\u00fcnerl\u00f8kka, Seilduksgata 15, Oslo',pid:'ChIJ37FJIEdvQUYRfID7gtdWe-E',
-   why:'<b>Book this one.</b> Norwegian ingredients cooked plainly and well, at a moderate price by Oslo standards, in a relaxed room with the windows open in summer. Reviewers name the chicken salad and the house bread unprompted. Six minutes from the square, and the right last supper after a week of the country\u2019s coastline.'},
-  {name:'Le Benjamin',meta:'French bistro · 4.7 \u2605 888 · \u00a3\u00a3\u00a3\u00a3 · opens 16:00, last seating well before 21:30',
-   q:'Le Benjamin bar & bistro, S\u00f8ndre gate 6, Oslo',pid:'ChIJFwDK4GZuQUYRh78N3NETWWQ',
-   why:'The best-rated restaurant on this page and the one locals name first. Langoustine, raw marinated skrei, an excellent tartare, and a bar you can sit at and be part of the room. The catch is blunt: <b>reviewers say you must have a reservation</b>, and it\u2019s ten minutes back south. Only take this if you call before noon.'},
-  {name:'Villa Paradiso',meta:'Neapolitan pizza · 4.2 \u2605 2,837 · \u00a3\u00a3 · Thu to 22:30',
+   why:'<b>Book this one.</b> Norwegian ingredients cooked plainly and well, moderate by Oslo standards, in a relaxed room with the windows open in summer. Reviewers name the chicken salad and the house bread unprompted. Six minutes from the square, and the right last supper after a week of the country\u2019s coastline. One warning from a review: their website can push you to the Kristiansand branch \u2014 make sure you book <b>Oslo</b>.'},
+  {name:'200 Gastrobar',meta:'Gastrobar \u00b7 4.8 \u2605 189 \u00b7 \u00a3\u00a3 \u00b7 Thu 16:00 to late \u00b7 walk-in',
+   q:'200 Gastrobar, Sofienberggata 17, Oslo',pid:'ChIJc0hmnglvQUYR8w_qj9a52R4',
+   why:'The highest-rated room on this page and the one that does not need a phone call \u2014 <b>reviewers say it is spacious enough that a reservation usually isn\u2019t necessary.</b> Corner site with big windows onto Sofienbergparken, soul and funk on the stereo, dogs on the floor, and cooking well above what the room lets on. Ten minutes east of the square. Take this if the call to B\u00f8nder i Byen doesn\u2019t land.'},
+  {name:'Villa Paradiso',meta:'Neapolitan pizza \u00b7 4.2 \u2605 2,837 \u00b7 \u00a3\u00a3 \u00b7 Thu to 22:30',
    q:'Villa Paradiso Gr\u00fcnerl\u00f8kka, Olaf Ryes plass 8, Oslo',pid:'ChIJBdEVpGhuQUYRJpvUC3sbzcw',
-   why:'The no-phone-call option, and it is directly on the square you\u2019re already standing in. Wood-fired pizza, ingredients brought in from Italy, tables outside. Reviews split between people who call it the best Italian in Norway and people who found the portions small for the money \u2014 both are probably right. Take it if you\u2019d rather not think.'}]}
+   why:'The zero-thought option, directly on the square you are already standing in. Wood-fired pizza, most of the ingredients brought in from Italy, tables outside. Reviews split between people who call it the best Italian in Norway and people who found the portions small for the money \u2014 both are probably right. Take it if nobody wants to walk any further.'}]}
 ];
 const HOME={q:'Hobo Hotel Oslo, Dronningens gate 23, Oslo',pid:'ChIJTaeQNQFvQUYRym9DNMSCRK4'};
 const SEGS={
- west:['bus','Line 30 — west','Hobo → Bygd\u00f8ynes · 08:15–12:00'],
- north:['bus','Bus 34 — the hill','Akersbakken → Telthusbakken · 13:05–15:00'],
- river:['foot','On foot — the river','Vulkan → Gr\u00fcnerl\u00f8kka · 15:05 until you\u2019re done']};
+ west:['bus','Line 30 — west','Hobo → Bygd\u00f8ynes · 08:15–12:10'],
+ lokka:['tram','Tram — into L\u00f8kka','Coffee, then lunch · 13:05–15:05'],
+ river:['foot','On foot — the river','Damstredet → dinner · 15:15 until you\u2019re done']};
 
 function dirUrl(a,b,mode){const p=new URLSearchParams();p.set('api','1');
  p.set('origin',a.q);if(a.pid)p.set('origin_place_id',a.pid);
@@ -844,9 +810,9 @@ function buildTimeline(){
   wrap.appendChild(c);});
 
  const leg=document.createElement('div');leg.className='leg m-tram';
- leg.innerHTML='<div class="leg-in"><a href="'+dirUrl(STOPS[11],HOME,'transit')+'" target="_blank" rel="noopener">'
+ leg.innerHTML='<div class="leg-in"><a href="'+dirUrl(STOPS[STOPS.length-1],HOME,'transit')+'" target="_blank" rel="noopener">'
   +I_TRAM+'Tram · ~15 min</a><span class="leg-mode">11 / 12 / 13</span></div>'
-  +'<div class="leg-note">Any of the three from <b>Schous plass</b> or <b>Olaf Ryes plass</b> down Thorvald Meyers gate to <b>Jernbanetorget</b>, then three minutes on foot to the door. Same 24-hour ticket you bought at breakfast \u2014 no need to buy anything again.</div>';
+  +'<div class="leg-note">Any of the three from <b>Schous plass</b> or <b>Olaf Ryes plass</b> straight down Thorvald Meyers gate to <b>Jernbanetorget</b>, then three minutes on foot to the door. Still the same 24-hour ticket you activated at breakfast.</div>';
  wrap.appendChild(leg);
 
  const fin=document.createElement('article');fin.className='stop n-tram';fin.id='stop-fin';
@@ -855,7 +821,7 @@ function buildTimeline(){
   +'<h3 class="s-name">Hobo</h3><div class="s-addr">Dronningens gate 23–25</div>'
   +'<div class="s-hours">Alarms at <b>03:55</b></div></div></div>'
   +'<p class="s-body">Bags packed tonight, not at four in the morning. Three things before you sleep: <strong>ask the desk for an express check-out</strong> (their window doesn\u2019t open until 06:00 and you leave at 04:25), <strong>check tomorrow\u2019s first Flytoget in the app</strong>, and put the tax-free forms and both passports somewhere you can reach without opening a bag.</p>'
-  +'<p class="s-note">You landed here on the 11th at nine at night and you leave before dawn on the 14th. Two days. You did the fjord, the fortress, the shops, two polar ships, the oldest building in the city and the neighbourhood everyone actually lives in. That\u2019s a good haul for two days.</p>'
+  +'<p class="s-note">You landed here on the 11th at nine at night and you leave before dawn on the 14th. Two days. You did the fjord, the shops, the Opera roof, two polar ships, the last wooden street in the old city and the quarter people squatted and kept. That\u2019s a good haul for two days.</p>'
   +'<div class="s-acts"><a class="act ghost" href="'+pinUrl(HOME)+'" target="_blank" rel="noopener">'+I_PIN+' Open in Maps</a></div>';
  wrap.appendChild(fin);
 }
@@ -897,7 +863,7 @@ function select(n,scroll){
  const s=STOPS.find(x=>x.n===n),i=STOPS.indexOf(s);
  document.querySelectorAll('.mk').forEach(e=>e.classList.toggle('on',+e.dataset.n===n));
  document.querySelectorAll('.stop').forEach(c=>c.classList.toggle('on',c.id==='stop-'+n));
- document.getElementById('barLab').textContent='Stop '+n+' of 12 \u00b7 '+s.t+' \u00b7 '+(s.legMode||'On foot');
+ document.getElementById('barLab').textContent='Stop '+n+' of 9 \u00b7 '+s.t+' \u00b7 '+(s.legMode||'On foot');
  document.getElementById('barName').textContent=s.name;
  document.getElementById('barGo').href=i>0?dirUrl(STOPS[i-1],s,s.mode):pinUrl(s);
  document.getElementById('mapHint').textContent=s.name;
