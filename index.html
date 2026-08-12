@@ -4,293 +4,312 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Oslo 12.08">
-<meta name="theme-color" content="#EEF3F8">
-<meta name="description" content="Oslo, Wednesday 12 August 2026. Fjord in the morning, shops after lunch, dinner on the water. 9.5 km, fourteen stops, one direction.">
-<title>Oslo — Wed 12 August</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23073757'/><path d='M20 74 L44 74 L44 30 C44 50 60 62 82 68' stroke='white' stroke-width='7' fill='none' stroke-linecap='round'/></svg>">
+<meta name="apple-mobile-web-app-title" content="Oslo 13.08">
+<meta name="theme-color" content="#FCFBF7">
+<meta name="description" content="Oslo, Thursday 13 August 2026. Two ships west, old wooden Oslo north, Grünerløkka east, bed by eight. Twelve stops, four transit legs, 4.2 km on foot.">
+<title>Oslo — Thu 13 August · the line</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2316181D'/><path d='M22 76 L46 76 L46 40 L78 40' stroke='%23E4002B' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='22' cy='76' r='8' fill='%23FCFBF7'/><circle cx='78' cy='40' r='8' fill='%23FCFBF7'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-/* Palette: blue / amber only. Never red-green.
-   Every distinction is carried by a text label and a shape as well as colour. */
+/* ═══════════════════════════════════════════════════
+   OSLO · 13.08 · THE LINE
+   Colour = mode. Never colour alone: every leg also
+   carries a written mode label, a glyph, and its own
+   dash pattern. Works in greyscale, works colourblind.
+   ═══════════════════════════════════════════════════ */
 :root{
-  --snow:#EDF2F7; --paper:#FFFFFF; --ice:#DCE7F1;
-  --ink:#0A1826;    /* 17.5:1 on white */
-  --ink-2:#374E62;  /* 9.0:1 */
-  --ink-3:#526A7E;  /* 6.0:1 */
-  --blue:#0A5AA0;   /* 7.0:1  Matthew / primary */
-  --deep:#073757;   /* 12.5:1 */
-  --amber:#8A4F00;  /* 7.1:1  Olivia / secondary */
-  --amberfill:#FCF0DC; --bluefill:#E3EDF8;
-  --line:rgba(10,24,38,.15); --line2:rgba(10,24,38,.07);
-  --sh:0 1px 3px rgba(7,55,87,.07),0 10px 28px rgba(7,55,87,.07);
+  --paper:#FCFBF7; --card:#FFFFFF; --wash:#F2F0E9;
+  --ink:#16181D;   /* 16.8:1 on card */
+  --ink-2:#464C58; /* 8.4:1 */
+  --ink-3:#6E7686; /* 4.7:1 */
+  --bus:#C8102E;    /* line 30 / 34 — Oslo buses */
+  --foot:#2B3A55;   /* on foot */
+  --tram:#00706A;   /* trams 11 12 13 */
+  --rail:#5B3F8C;   /* Flytoget — Friday */
+  --busfill:#FBECEE; --footfill:#EDF0F5; --tramfill:#E4F1F0; --railfill:#EFEAF6;
+  --rule:rgba(22,24,29,.14); --rule2:rgba(22,24,29,.07);
+  --lift:0 1px 2px rgba(22,24,29,.05),0 10px 26px rgba(22,24,29,.06);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;background:var(--snow);-webkit-text-size-adjust:100%}
-body{font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,sans-serif;
- background:var(--snow);color:var(--ink);max-width:560px;margin:0 auto;
- padding:0 15px calc(104px + env(safe-area-inset-bottom));
- -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
-body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(115% 44% at 84% -10%,rgba(10,90,160,.14),transparent 64%),
-            radial-gradient(88% 36% at 4% -4%,rgba(138,79,0,.08),transparent 66%)}
+html{scroll-behavior:smooth;background:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:'Barlow',-apple-system,BlinkMacSystemFont,sans-serif;
+ background:var(--paper);color:var(--ink);max-width:560px;margin:0 auto;
+ padding:0 14px calc(112px + env(safe-area-inset-bottom));
+ -webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:5px}
+:focus-visible{outline:3px solid var(--bus);outline-offset:2px;border-radius:4px}
 
-/* ── HEADER ── */
-.top{position:relative;padding:calc(30px + env(safe-area-inset-top)) 0 0;overflow:hidden}
-#skyline{position:absolute;left:-5%;right:-5%;bottom:-1px;width:110%;height:118px;pointer-events:none}
-.eyebrow{position:relative;font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 118,'wght' 800;
- font-size:.6rem;letter-spacing:.28em;color:var(--blue);text-transform:uppercase;
- display:flex;align-items:center;gap:10px}
-.eyebrow::after{content:'';flex:1;height:2px;background:var(--blue);opacity:.3}
-.wordmark{position:relative;font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 124,'wght' 900;
- font-size:clamp(4rem,20vw,5.8rem);line-height:.78;letter-spacing:-.045em;margin:14px 0 0;
- text-transform:uppercase;color:var(--deep)}
-.wordmark span{color:var(--blue)}
-.dateline{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:10px;
- margin-top:15px;padding:13px 0 84px;border-top:2px solid var(--line);
- font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 108,'wght' 700;
- font-size:.67rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.dateline b{color:var(--ink);font-variation-settings:'wdth' 108,'wght' 900}
-.live{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
- border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-top:-58px;
- position:relative;z-index:2;box-shadow:var(--sh)}
-.live div{background:var(--paper);padding:12px 8px;text-align:center}
-.live .lab{font-size:.52rem;letter-spacing:.19em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
-.live .val{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 100,'wght' 800;
- font-size:1.05rem;margin-top:5px;letter-spacing:-.015em;color:var(--deep)}
+.mono{font-family:'Roboto Mono',ui-monospace,monospace}
 
-/* ── CARD ── */
-.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:17px;
- margin-top:13px;box-shadow:var(--sh)}
-.kicker{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112,'wght' 800;
- font-size:.6rem;letter-spacing:.21em;text-transform:uppercase;color:var(--ink-3);
+/* ── MASTHEAD ───────────────────────────── */
+.top{padding:calc(26px + env(safe-area-inset-top)) 0 0}
+.route-badge{display:inline-flex;align-items:center;gap:0;border-radius:6px;overflow:hidden;
+ border:2px solid var(--ink);background:var(--ink)}
+.route-badge b{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.72rem;
+ letter-spacing:.14em;text-transform:uppercase;color:var(--paper);padding:4px 9px}
+.route-badge i{font-style:normal;font-family:'Roboto Mono',monospace;font-weight:700;font-size:.72rem;
+ background:var(--paper);color:var(--ink);padding:4px 9px}
+.wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:800;
+ font-size:clamp(4.2rem,21vw,6rem);line-height:.8;letter-spacing:-.02em;margin:12px 0 0;
+ text-transform:uppercase;color:var(--ink)}
+.wordmark em{font-style:normal;color:var(--bus)}
+.strap{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.02rem;
+ letter-spacing:.02em;color:var(--ink-2);margin-top:8px;text-transform:uppercase}
+.dateline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+ margin-top:13px;padding-top:11px;border-top:2px solid var(--ink);
+ font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--ink-3)}
+.dateline b{color:var(--ink);font-weight:700}
+
+.live{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);
+ border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:13px;box-shadow:var(--lift)}
+.live div{background:var(--card);padding:11px 6px;text-align:center}
+.live .lab{font-family:'Roboto Mono',monospace;font-size:.51rem;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--ink-3)}
+.live .val{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.14rem;
+ margin-top:4px;color:var(--ink)}
+
+/* ── CARD ───────────────────────────────── */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;
+ margin-top:12px;box-shadow:var(--lift)}
+.kicker{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.72rem;
+ letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
  display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
-.kicker em{font-style:normal;color:var(--blue);text-align:right}
+.kicker em{font-style:normal;color:var(--bus);text-align:right;font-family:'Roboto Mono',monospace;
+ font-size:.63rem;letter-spacing:.03em;font-weight:500}
 
-/* ── MAP ── */
+/* ── SIGNATURE: THE STRIP DIAGRAM ───────── */
+#stripCard{padding:15px 13px 13px}
+#strip{width:100%;height:196px;display:block}
+.stripnote{font-size:.72rem;color:var(--ink-3);text-align:center;margin-top:8px;line-height:1.5}
+
+/* ── MODE KEY ───────────────────────────── */
+.key{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.key div{display:flex;align-items:center;gap:8px;font-size:.73rem;font-weight:600;color:var(--ink-2);
+ border:1.5px solid var(--rule);border-radius:8px;padding:7px 9px}
+.key .swatch{flex:0 0 auto;width:26px;height:0;border-top-width:4px;border-top-style:solid;border-radius:2px}
+.key .kb{border-top-color:var(--bus);border-top-style:solid}
+.key .kf{border-top-color:var(--foot);border-top-style:dotted;border-top-width:5px}
+.key .kt{border-top-color:var(--tram);border-top-style:dashed}
+.key .kr{border-top-color:var(--rail);border-top-style:double;border-top-width:6px}
+
+/* ── MAP ────────────────────────────────── */
 #mapCard{padding:15px 13px 13px}
-#map{height:400px;border-radius:12px;background:var(--ice);z-index:1}
-.leaflet-container{font-family:'Instrument Sans',sans-serif;background:var(--ice)}
+#map{height:380px;border-radius:10px;background:var(--wash);z-index:1}
+.leaflet-container{font-family:'Barlow',sans-serif;background:var(--wash)}
 .leaflet-control-attribution{background:rgba(255,255,255,.9)!important;color:var(--ink-3)!important;font-size:9px!important}
-.leaflet-control-attribution a{color:var(--blue)!important}
-.leaflet-bar a{background:#fff!important;color:var(--deep)!important;border-color:var(--line)!important}
-.leaflet-bar a:hover{background:var(--bluefill)!important}
-.leaflet-popup-content-wrapper{background:#fff;color:var(--ink);border-radius:11px;
- border:1px solid var(--line);box-shadow:0 8px 24px rgba(7,55,87,.2)}
-.leaflet-popup-content{margin:12px 14px;font-size:.8rem;line-height:1.45}
-.pop-n{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 108,'wght' 800;
- font-size:.55rem;letter-spacing:.17em;text-transform:uppercase;color:var(--blue)}
-.pop-t{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 100,'wght' 800;
- font-size:1.02rem;letter-spacing:-.02em;margin:3px 0 9px;line-height:1.15;color:var(--deep)}
-.pop-a{display:inline-flex;align-items:center;gap:5px;background:var(--blue);color:#fff;border-radius:8px;
+.leaflet-control-attribution a{color:var(--bus)!important}
+.leaflet-bar a{background:#fff!important;color:var(--ink)!important;border-color:var(--rule)!important}
+.leaflet-popup-content-wrapper{background:#fff;color:var(--ink);border-radius:9px;
+ border:1px solid var(--rule);box-shadow:0 8px 22px rgba(22,24,29,.2)}
+.leaflet-popup-content{margin:11px 13px;font-size:.79rem;line-height:1.45}
+.pop-n{font-family:'Roboto Mono',monospace;font-size:.58rem;letter-spacing:.08em;
+ text-transform:uppercase;color:var(--bus)}
+.pop-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.08rem;
+ margin:3px 0 9px;line-height:1.12;color:var(--ink)}
+.pop-a{display:inline-flex;align-items:center;gap:5px;background:var(--ink);color:#fff;border-radius:7px;
  padding:7px 11px;font-size:.7rem;font-weight:700;text-decoration:none;margin-right:5px}
-.pop-b{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);color:var(--ink-2);
- border-radius:8px;padding:7px 11px;font-size:.7rem;font-weight:700;text-decoration:none}
-/* marker shapes differ per track, not just colour */
-.mk{display:flex!important;align-items:center;justify-content:center;width:30px;height:30px;
- border-radius:50%;background:var(--deep);color:#fff;border:2.5px solid #fff;
- box-shadow:0 2px 7px rgba(7,55,87,.45);font-family:'Archivo',sans-serif;
- font-variation-settings:'wdth' 88,'wght' 800;font-size:14px;line-height:1;transition:transform .18s}
-.mk.m{background:var(--blue)}
-.mk.o{background:var(--amber);border-radius:7px}
-.mk.s{background:linear-gradient(90deg,var(--blue) 0 50%,var(--amber) 50% 100%);
- border-radius:6px;transform:rotate(45deg)}
-.mk.s span{transform:rotate(-45deg);display:block}
-.mk.on{transform:scale(1.3);box-shadow:0 0 0 5px rgba(10,90,160,.3),0 2px 7px rgba(7,55,87,.45)}
-.mk.s.on{transform:rotate(45deg) scale(1.3)}
+.pop-b{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--rule);color:var(--ink-2);
+ border-radius:7px;padding:7px 11px;font-size:.7rem;font-weight:700;text-decoration:none}
+.mk{display:flex!important;align-items:center;justify-content:center;width:27px;height:27px;
+ border-radius:50%;background:var(--card);color:var(--ink);border:3.5px solid var(--foot);
+ box-shadow:0 2px 6px rgba(22,24,29,.3);font-family:'Roboto Mono',monospace;
+ font-weight:700;font-size:12px;line-height:1;transition:transform .18s}
+.mk.b{border-color:var(--bus)} .mk.t{border-color:var(--tram)}
+.mk.on{transform:scale(1.32);box-shadow:0 0 0 5px rgba(200,16,46,.22),0 2px 7px rgba(22,24,29,.35)}
 .maprow{display:flex;gap:7px;margin-top:11px}
-.mbtn{flex:1;background:var(--paper);border:1.5px solid var(--line);color:var(--ink-2);border-radius:9px;
- padding:10px;font-family:'Instrument Sans',sans-serif;font-size:.7rem;font-weight:700;cursor:pointer;transition:.18s}
-.mbtn:hover{border-color:var(--blue);color:var(--blue);background:var(--bluefill)}
-#mapFail{display:none;padding:26px 16px;text-align:center;color:var(--ink-2);font-size:.82rem;line-height:1.6}
-#mapFail a{color:var(--blue);font-weight:700}
-.mleg{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:10px;
- font-size:.63rem;color:var(--ink-3);font-weight:600}
-.mleg i{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin-right:5px}
-.mleg i.a{background:var(--deep);border-radius:50%}
-.mleg i.b{background:var(--blue);border-radius:50%}
-.mleg i.c{background:var(--amber);border-radius:3px}
-.mleg i.d{background:linear-gradient(90deg,var(--blue) 0 50%,var(--amber) 50% 100%);transform:rotate(45deg)}
+.mbtn{flex:1;background:var(--card);border:1.5px solid var(--rule);color:var(--ink-2);border-radius:8px;
+ padding:10px;font-family:'Barlow',sans-serif;font-size:.72rem;font-weight:700;cursor:pointer;transition:.18s}
+.mbtn:hover{border-color:var(--bus);color:var(--bus);background:var(--busfill)}
+#mapFail{display:none;padding:24px 14px;text-align:center;color:var(--ink-2);font-size:.82rem;line-height:1.6}
+#mapFail a{color:var(--bus);font-weight:700}
 
-/* ── GLANCE ── */
-.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
- border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-top:13px}
-.glance div{background:var(--paper);padding:13px 3px;text-align:center}
-.glance .g-n{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 96,'wght' 900;
- font-size:1.32rem;line-height:1;letter-spacing:-.03em;color:var(--deep)}
-.glance .g-l{font-size:.47rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
- margin-top:6px;font-weight:700}
+/* ── GLANCE ─────────────────────────────── */
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);
+ border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:12px}
+.glance div{background:var(--card);padding:12px 3px;text-align:center}
+.glance .g-n{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.4rem;
+ line-height:1;color:var(--ink)}
+.glance .g-l{font-family:'Roboto Mono',monospace;font-size:.46rem;letter-spacing:.1em;
+ text-transform:uppercase;color:var(--ink-3);margin-top:6px}
 
-/* ── SEGMENT (ski-jump divider) ── */
-.seg{margin:34px 0 3px}
-.seg-r{display:flex;align-items:center;gap:11px}
-.seg-n{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 122,'wght' 900;
- font-size:1.46rem;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;color:var(--deep)}
-.seg-n i{font-style:normal;color:var(--blue)}
-.seg-j{flex:1;height:20px;min-width:34px}
-.seg-t{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 108,'wght' 700;
- font-size:.58rem;letter-spacing:.15em;color:var(--ink-3);white-space:nowrap;text-transform:uppercase}
+/* ── SEGMENT HEADER ─────────────────────── */
+.seg{margin:32px 0 0;display:flex;align-items:center;gap:11px}
+.seg-chip{flex:0 0 auto;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.78rem;
+ letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--foot);
+ padding:5px 11px;border-radius:5px}
+.seg.s-bus .seg-chip{background:var(--bus)} .seg.s-tram .seg-chip{background:var(--tram)}
+.seg-n{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;
+ letter-spacing:.01em;text-transform:uppercase;color:var(--ink);line-height:1.05;flex:1}
+.seg-t{font-family:'Roboto Mono',monospace;font-size:.58rem;letter-spacing:.03em;
+ color:var(--ink-3);white-space:nowrap;text-align:right}
 
-/* ── LEG ── */
-.leg{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:13px;padding-left:20px;position:relative}
-.seg + .leg::before{display:none}
-.leg::before{content:'';position:absolute;left:20px;top:-13px;height:13px;width:2px;
- background:repeating-linear-gradient(180deg,var(--line) 0 3px,transparent 3px 7px)}
-.leg a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:var(--paper);
- border:1.5px solid var(--line);border-radius:99px;padding:7px 14px 7px 11px;font-size:.71rem;
+/* ── THE LINE (left gutter) ─────────────── */
+.leg{position:relative;padding:14px 0 14px 34px;margin-left:2px}
+.leg::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:5px;border-radius:3px}
+.leg.m-bus::before{background:var(--bus)}
+.leg.m-foot::before{background:repeating-linear-gradient(180deg,var(--foot) 0 5px,transparent 5px 11px)}
+.leg.m-tram::before{background:repeating-linear-gradient(180deg,var(--tram) 0 12px,transparent 12px 19px)}
+.leg-in{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.leg a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:var(--card);
+ border:1.5px solid var(--rule);border-radius:99px;padding:7px 13px 7px 10px;font-size:.72rem;
  font-weight:700;color:var(--ink-2);transition:.18s}
-.leg a:hover,.leg a:active{border-color:var(--blue);color:var(--blue);background:var(--bluefill)}
-.leg svg{width:13px;height:13px;stroke:var(--blue);fill:none;stroke-width:2.2;
- stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.leg span{font-size:.67rem;color:var(--ink-3)}
+.leg a:hover,.leg a:active{border-color:var(--ink);color:var(--ink)}
+.leg svg{width:14px;height:14px;flex:0 0 auto}
+.m-bus .leg svg{stroke:var(--bus)} .m-foot .leg svg{stroke:var(--foot)} .m-tram .leg svg{stroke:var(--tram)}
+.leg svg{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.leg-mode{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.09em;
+ text-transform:uppercase;font-weight:700;padding:3px 7px;border-radius:4px}
+.m-bus .leg-mode{background:var(--busfill);color:var(--bus)}
+.m-foot .leg-mode{background:var(--footfill);color:var(--foot)}
+.m-tram .leg-mode{background:var(--tramfill);color:var(--tram)}
+.leg-note{font-size:.75rem;color:var(--ink-3);line-height:1.5;margin-top:7px;width:100%}
+.leg-note b{color:var(--ink-2);font-weight:700}
 
-/* ── STOP ── */
-.stop{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:17px;
- padding:16px;margin-top:13px;box-shadow:var(--sh);scroll-margin-top:14px;transition:.25s}
-.stop.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue),var(--sh)}
-.stop.tM{border-left:5px solid var(--blue)}
-.stop.tO{border-left:5px solid var(--amber)}
-.stop.tS{border-left:5px solid transparent;
- border-image:linear-gradient(180deg,var(--blue) 0 50%,var(--amber) 50% 100%) 1}
-.s-head{display:flex;gap:13px;align-items:flex-start}
-.s-num{flex:0 0 auto;width:47px;height:54px;border-radius:9px;background:var(--deep);color:#fff;
- display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;
- font-variation-settings:'wdth' 80,'wght' 900;font-size:1.9rem;letter-spacing:-.05em;line-height:1;
- clip-path:polygon(0 0,100% 0,100% 83%,50% 100%,0 83%)}
-.stop.tM .s-num{background:var(--blue)}
-.stop.tO .s-num{background:var(--amber)}
-.stop.tS .s-num{background:linear-gradient(180deg,var(--blue) 0 50%,var(--amber) 50% 100%)}
+/* ── STOP ───────────────────────────────── */
+.stop{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:14px;
+ padding:15px 15px 15px 17px;margin-left:2px;box-shadow:var(--lift);scroll-margin-top:12px;transition:.22s}
+.stop.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink),var(--lift)}
+.stop::before{content:'';position:absolute;left:-14px;top:29px;width:15px;height:15px;border-radius:50%;
+ background:var(--card);border:4px solid var(--foot);z-index:3}
+.stop.n-bus::before{border-color:var(--bus)} .stop.n-tram::before{border-color:var(--tram)}
+.stop.interchange::before{width:19px;height:19px;left:-16px;border-width:5px}
+.s-top{display:flex;gap:12px;align-items:flex-start}
+.s-time{flex:0 0 auto;text-align:center}
+.s-time .hh{font-family:'Roboto Mono',monospace;font-weight:700;font-size:1.02rem;
+ letter-spacing:-.02em;color:var(--ink);display:block;line-height:1}
+.s-time .dur{font-family:'Roboto Mono',monospace;font-size:.53rem;color:var(--ink-3);
+ display:block;margin-top:5px;letter-spacing:.03em}
 .s-meta{flex:1;min-width:0}
-.s-time{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112,'wght' 800;
- font-size:.61rem;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase;
- display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.s-name{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 100,'wght' 800;
- font-size:1.35rem;line-height:1.1;letter-spacing:-.028em;margin-top:5px;color:var(--deep)}
-.s-addr{font-size:.75rem;color:var(--ink-2);margin-top:5px;line-height:1.45}
-.s-hours{font-size:.69rem;color:var(--ink-3);margin-top:3px}
+.s-kind{font-family:'Roboto Mono',monospace;font-size:.55rem;letter-spacing:.13em;
+ text-transform:uppercase;color:var(--ink-3);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.s-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.42rem;
+ line-height:1.06;margin-top:5px;color:var(--ink)}
+.s-addr{font-size:.76rem;color:var(--ink-2);margin-top:5px;line-height:1.45}
+.s-hours{font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--ink-3);margin-top:4px}
 .s-hours b{color:var(--ink);font-weight:700}
-.tag{display:inline-flex;align-items:center;gap:4px;font-family:'Archivo',sans-serif;
- font-variation-settings:'wdth' 108,'wght' 800;font-size:.5rem;letter-spacing:.12em;
- text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--bluefill);
- color:var(--blue);border:1px solid rgba(10,90,160,.3)}
-.tag.o{background:var(--amberfill);color:var(--amber);border-color:rgba(138,79,0,.32);border-radius:9px}
-.tag.n{background:#F1F5F9;color:var(--ink-3);border-color:var(--line)}
-.tag.s{background:#F1F5F9;color:var(--deep);border-color:var(--line);border-radius:2px}
-.tag.free{background:#EAF4EC;color:#14603A;border-color:rgba(20,96,58,.3)}
-.s-body{font-size:.88rem;line-height:1.63;color:var(--ink-2);margin-top:13px}
+.tag{display:inline-flex;align-items:center;font-family:'Roboto Mono',monospace;font-weight:700;
+ font-size:.51rem;letter-spacing:.09em;text-transform:uppercase;padding:3px 7px;border-radius:3px;
+ background:var(--wash);color:var(--ink-2);border:1px solid var(--rule)}
+.tag.free{background:#E7F1EA;color:#155E38;border-color:rgba(21,94,56,.3)}
+.tag.pay{background:var(--busfill);color:var(--bus);border-color:rgba(200,16,46,.28)}
+.s-body{font-size:.87rem;line-height:1.62;color:var(--ink-2);margin-top:12px}
 .s-body strong{color:var(--ink);font-weight:700}
-.s-order{margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--bluefill);
- border-left:3px solid var(--blue)}
-.stop.tO .s-order{background:var(--amberfill);border-left-color:var(--amber)}
-.s-order .o-l{font-size:.5rem;letter-spacing:.19em;text-transform:uppercase;color:var(--blue);
- font-weight:800;margin-bottom:5px}
-.stop.tO .s-order .o-l{color:var(--amber)}
-.s-order p{font-size:.84rem;line-height:1.55;color:var(--ink)}
-.s-note{margin-top:11px;font-family:'Newsreader',serif;font-style:italic;font-size:.92rem;
- line-height:1.55;color:var(--ink-2);padding-left:12px;border-left:2px solid var(--line)}
-.split{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
-.split>div{border:1.5px solid var(--line);border-radius:11px;padding:12px 13px}
-.split .sM{border-left:4px solid var(--blue);background:var(--bluefill)}
-.split .sO{border-left:4px solid var(--amber);background:var(--amberfill)}
-.split h5{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 108,'wght' 800;
- font-size:.57rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
-.split .sO h5{color:var(--amber)}
-.split p{font-size:.83rem;line-height:1.55;color:var(--ink);margin-top:5px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
- border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
-.stats div{background:#F7FAFC;padding:8px 4px;text-align:center}
-.stats .sv{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 92,'wght' 900;
- font-size:1.05rem;line-height:1;color:var(--deep)}
-.stats .sl{font-size:.44rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
- margin-top:4px;font-weight:700}
-.s-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.s-order{margin-top:11px;padding:10px 12px;border-radius:8px;background:var(--wash);
+ border-left:3px solid var(--ink)}
+.s-order .o-l{font-family:'Roboto Mono',monospace;font-size:.51rem;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:5px}
+.s-order p{font-size:.83rem;line-height:1.55;color:var(--ink)}
+.s-note{margin-top:11px;font-size:.82rem;line-height:1.55;color:var(--ink-2);
+ padding-left:11px;border-left:2px solid var(--rule)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);
+ border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:11px}
+.stats div{background:#FAF9F5;padding:8px 4px;text-align:center}
+.stats .sv{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.02rem;line-height:1;color:var(--ink)}
+.stats .sl{font-family:'Roboto Mono',monospace;font-size:.44rem;letter-spacing:.09em;
+ text-transform:uppercase;color:var(--ink-3);margin-top:4px}
+.s-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
 .act{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:99px;
- padding:10px 16px;font-size:.72rem;font-weight:700;border:1.5px solid transparent;transition:.15s}
+ padding:9px 15px;font-size:.72rem;font-weight:700;border:1.5px solid transparent;transition:.15s}
 .act:active{transform:scale(.96)}
-.act.primary{background:var(--blue);color:#fff}
-.act.primary:hover{background:var(--deep)}
-.act.ghost{border-color:var(--line);color:var(--ink-2);background:var(--paper)}
-.act.ghost:hover{border-color:var(--ink-2);color:var(--ink)}
-.act svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;
- stroke-linecap:round;stroke-linejoin:round}
+.act.primary{background:var(--ink);color:#fff}
+.act.ticket{background:var(--bus);color:#fff}
+.act.ghost{border-color:var(--rule);color:var(--ink-2);background:var(--card)}
+.act.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.act svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
-/* ── MENU OPTIONS ── */
-.opt{padding:14px 0;border-top:1px solid var(--line2)}
-.opt:first-child{border-top:none;padding-top:4px}
-.opt h4{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 100,'wght' 800;
- font-size:1.02rem;letter-spacing:-.02em;color:var(--deep);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.opt .pick{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 108,'wght' 800;
- font-size:.47rem;letter-spacing:.13em;text-transform:uppercase;background:var(--blue);color:#fff;
- padding:4px 8px;border-radius:4px}
-.opt .meta{font-size:.63rem;color:var(--ink-3);font-weight:600;margin-top:4px}
-.opt .why{font-size:.85rem;line-height:1.6;color:var(--ink-2);margin-top:7px}
+/* ── OPTIONS ────────────────────────────── */
+.opt{padding:14px 0;border-top:1px solid var(--rule2)}
+.opt:first-child{border-top:none;padding-top:3px}
+.opt h4{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.06rem;
+ color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.opt .pick{font-family:'Roboto Mono',monospace;font-weight:700;font-size:.48rem;letter-spacing:.11em;
+ text-transform:uppercase;background:var(--ink);color:#fff;padding:4px 8px;border-radius:3px}
+.opt .meta{font-family:'Roboto Mono',monospace;font-size:.6rem;color:var(--ink-3);margin-top:5px;line-height:1.5}
+.opt .why{font-size:.84rem;line-height:1.6;color:var(--ink-2);margin-top:7px}
 .opt .why b{color:var(--ink);font-weight:700}
 .opt a.mini{display:inline-flex;align-items:center;gap:5px;margin-top:9px;text-decoration:none;
- border:1.5px solid var(--line);border-radius:99px;padding:7px 13px;font-size:.69rem;font-weight:700;
- color:var(--blue);background:var(--paper)}
-.opt a.mini:hover{background:var(--bluefill);border-color:var(--blue)}
-.opt a.mini svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;
- stroke-linecap:round;stroke-linejoin:round}
+ border:1.5px solid var(--rule);border-radius:99px;padding:7px 12px;font-size:.69rem;font-weight:700;
+ color:var(--ink);background:var(--card)}
+.opt a.mini svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
-/* ── PROSE ── */
-.h2{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 122,'wght' 900;
- font-size:1.75rem;letter-spacing:-.035em;text-transform:uppercase;margin:40px 0 0;line-height:.98;color:var(--deep)}
-.h2 span{color:var(--blue)}
-.sub{font-family:'Newsreader',serif;font-style:italic;font-size:.98rem;color:var(--ink-2);
- margin-top:9px;line-height:1.5}
-.buy{padding-top:15px;border-top:1px solid var(--line2);margin-top:15px}
-.buy:first-child{border-top:none;padding-top:0;margin-top:0}
-.buy h3{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 100,'wght' 800;
- font-size:1.08rem;letter-spacing:-.025em;color:var(--deep);display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-.buy .price{font-size:.61rem;color:var(--ink-3);font-weight:700;letter-spacing:.04em}
-.buy p{font-size:.86rem;line-height:1.6;color:var(--ink-2);margin-top:8px}
-.buy ul{margin-top:9px;list-style:none}
-.buy li{font-size:.85rem;line-height:1.57;color:var(--ink-2);padding-left:18px;position:relative;margin-top:7px}
-.buy li::before{content:'';position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:1px;background:var(--blue)}
-.buy li b{color:var(--ink);font-weight:700}
-.warn{border-left:4px solid var(--blue);padding-left:14px;margin-top:17px}
+/* ── PROSE / SECTIONS ───────────────────── */
+.h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.85rem;
+ letter-spacing:-.005em;text-transform:uppercase;margin:38px 0 0;line-height:1;color:var(--ink)}
+.h2 span{color:var(--bus)}
+.sub{font-size:.9rem;color:var(--ink-2);margin-top:8px;line-height:1.55}
+.fare{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+ padding:11px 0;border-top:1px solid var(--rule2)}
+.fare:first-child{border-top:none;padding-top:2px}
+.fare .fl{flex:1}
+.fare .fn{font-weight:700;font-size:.88rem;color:var(--ink)}
+.fare .fd{font-size:.76rem;color:var(--ink-3);margin-top:3px;line-height:1.5}
+.fare .fp{flex:0 0 auto;font-family:'Roboto Mono',monospace;font-weight:700;font-size:.86rem;
+ color:var(--ink);text-align:right;white-space:nowrap}
+.fare .fp small{display:block;font-size:.55rem;color:var(--ink-3);font-weight:400;margin-top:3px;letter-spacing:.05em}
+.warn{border-left:4px solid var(--foot);padding-left:13px;margin-top:16px}
 .warn:first-child{margin-top:0}
-.warn h4{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 108,'wght' 800;
- font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.warn h4{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.82rem;
+ letter-spacing:.06em;text-transform:uppercase;color:var(--foot)}
 .warn p{font-size:.85rem;line-height:1.6;color:var(--ink-2);margin-top:6px}
-.warn.amber{border-left-color:var(--amber)}
-.warn.amber h4{color:var(--amber)}
+.warn.red{border-left-color:var(--bus)} .warn.red h4{color:var(--bus)}
+.warn.rail{border-left-color:var(--rail)} .warn.rail h4{color:var(--rail)}
 
-footer{text-align:center;padding:38px 0 8px;color:var(--ink-3);font-size:.67rem;line-height:1.75}
-footer b{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 122,'wght' 900;
- color:var(--deep);font-size:.88rem;letter-spacing:.08em;display:block;margin-bottom:7px}
+/* ── DEPARTURE BOARD (Friday) ───────────── */
+.board{background:var(--ink);border-radius:14px;padding:16px 15px;margin-top:12px;color:#fff;
+ box-shadow:var(--lift)}
+.board .bk{font-family:'Roboto Mono',monospace;font-size:.58rem;letter-spacing:.18em;
+ text-transform:uppercase;color:#9AA3B4;display:flex;justify-content:space-between;gap:10px}
+.brow{display:grid;grid-template-columns:64px 1fr auto;gap:11px;align-items:baseline;
+ padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+.brow:nth-of-type(1){border-top:none}
+.brow .bt{font-family:'Roboto Mono',monospace;font-weight:700;font-size:1.05rem;color:#fff}
+.brow .bn{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.06rem;
+ text-transform:uppercase;color:#fff;line-height:1.1}
+.brow .bd{font-size:.76rem;color:#B6BDCA;margin-top:4px;line-height:1.5}
+.brow .bd b{color:#fff;font-weight:700}
+.brow .bs{font-family:'Roboto Mono',monospace;font-size:.55rem;letter-spacing:.1em;
+ text-transform:uppercase;color:#0F1115;background:#E8C547;padding:4px 7px;border-radius:3px;white-space:nowrap}
+.brow .bs.chk{background:#7FD1A6} .brow .bs.go{background:#fff}
+.board .bfoot{margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);
+ font-size:.79rem;line-height:1.6;color:#C3C9D4}
+.board .bfoot b{color:#fff}
+.board a.bbtn{display:inline-flex;align-items:center;gap:6px;margin-top:11px;background:#fff;color:var(--ink);
+ border-radius:99px;padding:9px 15px;font-size:.72rem;font-weight:700;text-decoration:none}
+.board a.bbtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round}
 
-/* ── STICKY BAR + SKIER PISTE ── */
+footer{text-align:center;padding:34px 0 8px;color:var(--ink-3);font-size:.68rem;line-height:1.75}
+footer b{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:var(--ink);
+ font-size:1rem;letter-spacing:.05em;display:block;margin-bottom:7px;text-transform:uppercase}
+
+/* ── STICKY BAR ─────────────────────────── */
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:900;
- padding:0 15px calc(11px + env(safe-area-inset-bottom));pointer-events:none}
-#barInner{max-width:530px;margin:0 auto;pointer-events:auto;background:rgba(255,255,255,.97);
- backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1.5px solid var(--line);
- border-radius:16px;padding:8px 9px 10px 14px;box-shadow:0 -4px 26px rgba(7,55,87,.16)}
+ padding:0 14px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+#barInner{max-width:532px;margin:0 auto;pointer-events:auto;background:rgba(252,251,247,.97);
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1.5px solid var(--rule);
+ border-radius:14px;padding:8px 9px 10px 13px;box-shadow:0 -4px 24px rgba(22,24,29,.14)}
 #barTop{display:flex;align-items:center;gap:11px}
 #barTxt{flex:1;min-width:0}
-#barLab{font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
-#barName{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 100,'wght' 800;
- font-size:.96rem;letter-spacing:-.02em;margin-top:2px;color:var(--deep);
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#barGo{flex:0 0 auto;background:var(--blue);color:#fff;border-radius:11px;padding:12px 17px;
- font-size:.74rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+#barLab{font-family:'Roboto Mono',monospace;font-size:.5rem;letter-spacing:.12em;
+ text-transform:uppercase;color:var(--ink-3)}
+#barName{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.02rem;
+ margin-top:2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#barGo{flex:0 0 auto;background:var(--ink);color:#fff;border-radius:10px;padding:11px 15px;
+ font-size:.73rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 #barGo:active{transform:scale(.96)}
-#barGo svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-/* the piste */
-#piste{position:relative;height:15px;margin:9px 2px 0}
-#pisteLine{position:absolute;left:0;right:0;top:11px;height:3px;border-radius:2px;
- background:repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 9px)}
-#pisteDone{position:absolute;left:0;top:11px;height:3px;border-radius:2px;background:var(--blue);width:0;
- transition:width .45s cubic-bezier(.4,1.3,.5,1)}
-#skier{position:absolute;top:-1px;left:0;width:19px;height:19px;margin-left:-9px;
- transition:left .45s cubic-bezier(.4,1.3,.5,1)}
-#skier path,#skier circle{stroke:var(--deep);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#skier circle{fill:var(--deep)}
+#barGo svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#track{position:relative;height:13px;margin:9px 3px 0}
+#trackLine{position:absolute;left:0;right:0;top:9px;height:3px;border-radius:2px;
+ background:repeating-linear-gradient(90deg,var(--rule) 0 5px,transparent 5px 9px)}
+#trackDone{position:absolute;left:0;top:9px;height:3px;border-radius:2px;background:var(--bus);width:0;
+ transition:width .42s cubic-bezier(.4,1.2,.5,1)}
+#car{position:absolute;top:0;left:0;width:17px;height:17px;margin-left:-8px;
+ transition:left .42s cubic-bezier(.4,1.2,.5,1)}
+#car rect,#car path,#car circle{stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linejoin:round}
+#car circle{fill:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}
@@ -300,408 +319,545 @@ footer b{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 122,'wg
 <body>
 
 <header class="top">
-  <!-- Holmenkollen ski jump on the left, Opera House roof on the right, fjord between -->
-  <svg id="skyline" viewBox="0 0 400 118" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0A5AA0" stop-opacity=".14"/>
-      <stop offset="100%" stop-color="#0A5AA0" stop-opacity="0"/></linearGradient></defs>
-    <path d="M0 118 L0 100 L118 100 L196 34 L240 34 L268 62 L308 62 L352 100 L400 100 L400 118 Z" fill="url(#fg)"/>
-    <path d="M18 100 L18 14 L40 14" fill="none" stroke="#073757" stroke-opacity=".5" stroke-width="2"/>
-    <path d="M40 14 C 40 54 62 78 108 92 L 140 100" fill="none" stroke="#073757" stroke-opacity=".5"
-      stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M118 100 L196 34 L240 34 L268 62 L308 62 L352 100" fill="none"
-      stroke="#0A5AA0" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M196 34 L196 100 M240 34 L240 100 M268 62 L268 100 M308 62 L308 100"
-      stroke="#0A5AA0" stroke-opacity=".15" stroke-width="1.2"/>
-    <path d="M0 100 L400 100" stroke="#0A1826" stroke-opacity=".16" stroke-width="1.4"/>
-  </svg>
-  <div class="eyebrow">Matchday · Fjord, then shops</div>
-  <h1 class="wordmark">Oslo<span>.</span></h1>
-  <div class="dateline"><span><b>Wed 12 Aug 2026</b></span><span>Base — Hobo</span></div>
+  <span class="route-badge"><b>Line</b><i>13.08</i></span>
+  <h1 class="wordmark">Oslo<em>.</em></h1>
+  <div class="strap">Two ships west · old wood north · Løkka east</div>
+  <div class="dateline"><span><b>THU 13 AUG 2026</b></span><span>Base — Hobo</span></div>
 </header>
 
 <div class="live">
-  <div><div class="lab">Oslo now</div><div class="val" id="vClock">—</div></div>
+  <div><div class="lab">Oslo now</div><div class="val mono" id="vClock">—</div></div>
   <div><div class="lab">Forecast</div><div class="val" id="vTemp">—</div></div>
-  <div><div class="lab">Sunset</div><div class="val" id="vSun">—</div></div>
+  <div><div class="lab">Sunset</div><div class="val mono" id="vSun">—</div></div>
 </div>
 
+<!-- ══ SIGNATURE: THE STRIP DIAGRAM ══ -->
+<div class="card" id="stripCard">
+  <div class="kicker">The whole day, one line <em>12 stops · 4 changes</em></div>
+  <svg id="strip" viewBox="0 0 340 196" role="img" aria-label="Schematic of Thursday: bus 30 west to Bygdøy, bus 30 and 34 north to Gamle Aker, on foot down to Vulkan and Grünerløkka, tram home.">
+    <defs>
+      <style>
+        .sl{fill:none;stroke-linecap:round;stroke-linejoin:round}
+        .snode{fill:#FFFFFF;stroke-width:3.4}
+        .slab{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:10.5px;fill:#16181D;letter-spacing:.02em}
+        .stime{font-family:'Roboto Mono',monospace;font-size:8px;fill:#6E7686}
+        .smode{font-family:'Roboto Mono',monospace;font-size:7.6px;font-weight:700;letter-spacing:.08em}
+      </style>
+    </defs>
+
+    <!-- bus 30 west + back -->
+    <path class="sl" d="M30 34 H150" stroke="#C8102E" stroke-width="6"/>
+    <path class="sl" d="M150 34 C196 34 196 70 150 70" stroke="#C8102E" stroke-width="6"/>
+    <path class="sl" d="M150 70 H30" stroke="#C8102E" stroke-width="6"/>
+    <!-- bus 34 north (corner) -->
+    <path class="sl" d="M30 70 C14 70 14 100 30 100" stroke="#C8102E" stroke-width="6"/>
+    <!-- foot -->
+    <path class="sl" d="M30 100 H172" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
+    <path class="sl" d="M172 100 C210 100 210 136 172 136" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
+    <path class="sl" d="M172 136 H30" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
+    <!-- tram home -->
+    <path class="sl" d="M30 136 C13 136 13 168 30 168" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
+    <path class="sl" d="M30 168 H140" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
+
+    <!-- nodes -->
+    <circle class="snode" cx="30" cy="34" r="6.4" stroke="#C8102E"/>
+    <circle class="snode" cx="112" cy="34" r="6.4" stroke="#C8102E"/>
+    <circle class="snode" cx="150" cy="34" r="6.4" stroke="#C8102E"/>
+    <circle class="snode" cx="30" cy="70" r="8.2" stroke="#C8102E" stroke-width="4.4"/>
+    <circle class="snode" cx="30" cy="100" r="8.2" stroke="#2B3A55" stroke-width="4.4"/>
+    <circle class="snode" cx="96" cy="100" r="6.4" stroke="#2B3A55"/>
+    <circle class="snode" cx="140" cy="100" r="6.4" stroke="#2B3A55"/>
+    <circle class="snode" cx="172" cy="100" r="6.4" stroke="#2B3A55"/>
+    <circle class="snode" cx="128" cy="136" r="6.4" stroke="#2B3A55"/>
+    <circle class="snode" cx="76" cy="136" r="6.4" stroke="#2B3A55"/>
+    <circle class="snode" cx="30" cy="136" r="8.2" stroke="#00706A" stroke-width="4.4"/>
+    <circle class="snode" cx="140" cy="168" r="6.4" stroke="#00706A"/>
+
+    <!-- labels -->
+    <text class="slab" x="42" y="26">HOBO</text><text class="stime" x="42" y="16">08:15</text>
+    <text class="slab" x="99" y="52" text-anchor="middle">FRAM</text>
+    <text class="slab" x="158" y="26">KON-TIKI</text><text class="stime" x="158" y="16">11:05</text>
+    <text class="smode" x="60" y="88" fill="#C8102E">BUS 30 · 34</text>
+    <text class="slab" x="42" y="94">DAMSTREDET</text><text class="stime" x="42" y="118">13:05</text>
+    <text class="slab" x="96" y="92" text-anchor="middle">GRAVES</text>
+    <text class="slab" x="140" y="92" text-anchor="middle">KIRKE</text>
+    <text class="slab" x="186" y="103">TELTHUS-</text><text class="slab" x="186" y="114">BAKKEN</text>
+    <text class="smode" x="60" y="124" fill="#2B3A55">ON FOOT · 4.2 KM</text>
+    <text class="slab" x="128" y="128" text-anchor="middle">MATHALLEN</text>
+    <text class="slab" x="76" y="128" text-anchor="middle">WENDELBOE</text>
+    <text class="slab" x="42" y="160">OLAF RYES + DINNER</text>
+    <text class="smode" x="46" y="184" fill="#00706A">TRAM 11 · 12 · 13</text>
+    <text class="slab" x="152" y="172">HOBO</text><text class="stime" x="152" y="184">19:50</text>
+  </svg>
+  <div class="key">
+    <div><span class="swatch kb"></span>Bus 30 &amp; 34</div>
+    <div><span class="swatch kf"></span>On foot</div>
+    <div><span class="swatch kt"></span>Tram 11 / 12 / 13</div>
+    <div><span class="swatch kr"></span>Flytoget — Friday</div>
+  </div>
+  <p class="stripnote">Big rings are changes. Everything before Damstredet is a vehicle; everything after it is your legs, downhill, until the tram home.</p>
+</div>
+
+<!-- ══ HOW TO RIDE ══ -->
+<h2 class="h2">How this <span>works</span></h2>
+<p class="sub">Yesterday was one long walk. Today you buy one ticket at breakfast and it covers every vehicle you touch until midnight.</p>
+
+<div class="card">
+  <div class="fare">
+    <div class="fl"><div class="fn">Ruter 24-hour ticket, Zone 1</div>
+      <div class="fd">Buy it once, in the <b>Ruter app</b>, and activate it before you board the first bus. Covers bus, tram, T-bane and the Ruter island ferries. Zone 1 is the whole of today. Break-even is three rides; you'll make at least five.</div></div>
+    <div class="fp">~137<small>NOK EACH</small></div>
+  </div>
+  <div class="fare">
+    <div class="fl"><div class="fn">Single ticket, if you'd rather</div>
+      <div class="fd">Valid 60 minutes including transfers. Two singles each already costs more than the day pass.</div></div>
+    <div class="fp">~46<small>NOK</small></div>
+  </div>
+  <div class="fare">
+    <div class="fl"><div class="fn">There is no on-board sale</div>
+      <div class="fd">Not on the bus, not on the tram, not on the T-bane. Buy and activate <b>before</b> you step on. Inspectors work the 30 and the fine runs 950–1150 NOK.</div></div>
+    <div class="fp">—</div>
+  </div>
+  <div class="s-acts">
+    <a class="act ticket" href="https://ruter.no/en/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 012-2h14a2 2 0 012 2v2a3 3 0 000 6v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a3 3 0 000-6z"/><path d="M15 5v14"/></svg>
+      Ruter tickets &amp; app</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="warn red">
+    <h4>The trap: the Bygdøy ferry is not Ruter</h4>
+    <p>The little boat from Rådhusbrygge 3 is run privately. <strong>Your Ruter ticket does not work on it</strong> — it's around 70 NOK each way bought at the pier, 75 on board, and it only sails every 20 minutes. Bus 30 is Ruter, runs every 10 minutes, and gets there just as fast. A Kon-Tiki reviewer put it best: they gave up on the ferry and took the bus. Take the bus.</p>
+  </div>
+  <div class="warn">
+    <h4>Bus 30 is the spine of the morning</h4>
+    <p>It runs Jernbanetorget — City Hall — Solli plass — Bygdøynes, and Bygdøynes is the stop shared by both museums. Three minutes from Hobo's front door to the stop, one seat, no change.</p>
+  </div>
+  <div class="warn">
+    <h4>Search stop-to-stop, not address-to-address</h4>
+    <p>The Ruter app routes better if you type the stop names: <b>Bygdøynes</b>, <b>Akersbakken</b>, <b>Telthusbakken</b>, <b>Olaf Ryes plass</b>, <b>Jernbanetorget</b>. Live departures sit in the same screen as the ticket, so buy first and let it tell you which platform.</p>
+  </div>
+  <div class="warn rail">
+    <h4>Flytoget is a separate world</h4>
+    <p>Tomorrow morning's airport train takes none of this. Its own ticket, its own app, its own gates. That section is at the bottom of this page.</p>
+  </div>
+</div>
+
+<!-- ══ MAP ══ -->
 <div class="card" id="mapCard">
-  <div class="kicker">The route <em id="mapHint">Tap a pin</em></div>
+  <div class="kicker">The route <em id="mapHint">Tap a stop</em></div>
   <div id="map"></div>
-  <div id="mapFail">Map tiles didn't load — you're probably offline.<br>
+  <div id="mapFail">Map tiles didn't load — you're offline.<br>
     <a id="failLink" href="#" target="_blank" rel="noopener">Open the whole route in Google Maps →</a></div>
   <div class="maprow">
-    <button class="mbtn" id="btnFit" type="button">Fit whole route</button>
+    <button class="mbtn" id="btnFit" type="button">Fit whole line</button>
     <button class="mbtn" id="btnNow" type="button">Jump to now</button>
-  </div>
-  <div class="mleg">
-    <span><i class="a"></i>Together</span><span><i class="b"></i>Matthew</span>
-    <span><i class="c"></i>Olivia</span><span><i class="d"></i>Split up</span>
   </div>
 </div>
 
 <div class="glance">
-  <div><div class="g-n">14</div><div class="g-l">Stops</div></div>
-  <div><div class="g-n">9.5</div><div class="g-l">km on foot</div></div>
-  <div><div class="g-n">6</div><div class="g-l">Free stops</div></div>
-  <div><div class="g-n">08:15</div><div class="g-l">Kick-off</div></div>
+  <div><div class="g-n">12</div><div class="g-l">Stops</div></div>
+  <div><div class="g-n">4.2</div><div class="g-l">km on foot</div></div>
+  <div><div class="g-n">5</div><div class="g-l">Free stops</div></div>
+  <div><div class="g-n mono">19:50</div><div class="g-l">Back at Hobo</div></div>
 </div>
 
 <div id="timeline"></div>
 
-<!-- ══ TEAM SHEET ══ -->
-<h2 class="h2">Team <span>sheet</span></h2>
-<p class="sub">Four shops, one block, after lunch. Two of them are worth the whole trip's budget.</p>
+<!-- ══ TICKETS ══ -->
+<h2 class="h2">Every <span>ticket</span></h2>
+<p class="sub">Four things cost money today. Nothing needs booking ahead, but two are worth buying as a pair.</p>
 <div class="card">
-  <div class="buy">
-    <h3>Norwegian Rain / T-Michael <span class="price">stop 11 · Matthew · the striker</span></h3>
-    <p>Bergen house. Alexander Helle designs, T-Michael tailors. Raincoats built from Japanese technical fabric but cut like a topcoat, so the thing reads as tailoring rather than gear. Best answer on the list to "one nice jacket," and it shares a front door with Olivia's stop.</p>
-    <ul>
-      <li><b>A single-breasted tailored raincoat.</b> Wears over a suit and nobody clocks it as a rain shell.</li>
-      <li><b>The Raincho.</b> Signature poncho cut — try it, but the coat is the buy.</li>
-      <li>Four figures in kroner, comfortably. This is the piece the VAT refund exists for.</li>
-      <li>Best-reviewed shop on this list for service. Tell them what you'd wear it over and let them fit you. You have 55 minutes here, which is deliberate.</li>
-    </ul>
+  <div class="fare">
+    <div class="fl"><div class="fn">Fram + Kon-Tiki, joint ticket</div>
+      <div class="fd"><b>Buy this at the Fram desk, not separately.</b> Sold as one adult ticket for both museums; bought apart they're 180 each. Saves 35 NOK a head and one queue. Ask for it by name — it isn't on the wall.</div></div>
+    <div class="fp">325<small>NOK EACH</small></div>
   </div>
-  <div class="buy">
-    <h3>Tom Wood <span class="price">stop 9 · Matthew · the accessory</span></h3>
-    <p>Founded in Oslo in 2013 by Mona Jensen, built on modern versions of historical signet rings. Sterling silver and solid gold, nothing branded on the outside. Your belt-or-watch budget, redirected somewhere better.</p>
-    <ul>
-      <li><b>A signet ring.</b> The founding product. Reads as inherited rather than bought.</li>
-      <li><b>The Oslo Ring</b> — this flagship only. Nowhere else on earth, including their own website.</li>
-      <li><b>Free engraving in store.</b> Ask for it — you can't get it online.</li>
-      <li>Reviews flag patchy service. Walk up and ask rather than waiting to be noticed.</li>
-    </ul>
+  <div class="fare">
+    <div class="fl"><div class="fn">Fram Museum alone</div>
+      <div class="fd">If Kon-Tiki gets cut. Open every day 09:30–18:00 in summer. No advance booking needed.</div></div>
+    <div class="fp">180<small>NOK</small></div>
   </div>
-  <div class="buy">
-    <h3>Norway Designs <span class="price">stop 7 · Olivia · the discovery</span></h3>
-    <p>Lille Grensen 7. Scandinavian design under one roof — jewellery, hand-woven textiles, glass, ceramics. Not a fashion shop, which is the point: it's the browse where you find the thing you weren't looking for.</p>
-    <ul>
-      <li><b>Jewellery by Norwegian makers</b> is the strongest category and the easiest thing to fly home with.</li>
-      <li>Reviewers note prices are high because most of it is genuinely made in Scandinavia rather than imported.</li>
-      <li>4.5★. One review calls it the most beautiful shop in Oslo; another shrugs at it as standard Scandi. Both are probably fair.</li>
-    </ul>
+  <div class="fare">
+    <div class="fl"><div class="fn">Kon-Tiki Museum alone</div>
+      <div class="fd">Same hours, 100 metres away. Students 70 NOK with a valid card — worth asking.</div></div>
+    <div class="fp">180<small>NOK</small></div>
   </div>
-  <div class="buy">
-    <h3>Holzweiler <span class="price">stop 8 · together · the easy win</span></h3>
-    <p>Oslo family brand. Started in 2012 selling hand-knit scarves by the metre, now coats, jackets and knitwear — <b>all unisex</b>, so this is the one shop you do together instead of splitting.</p>
-    <ul>
-      <li><b>A scarf.</b> Founding product, signature, packs flat, gets worn. Lowest-risk buy of the day.</li>
-      <li><b>An overshirt or light wool coat</b> after that — outerwear is the strength.</li>
-    </ul>
+  <div class="fare">
+    <div class="fl"><div class="fn">Ruter 24-hour, Zone 1</div>
+      <div class="fd">Everything that moves you today, plus the tram home tonight.</div></div>
+    <div class="fp">~137<small>NOK</small></div>
   </div>
-  <div class="buy">
-    <h3>On the bench</h3>
-    <ul>
-      <li><b>Holzweiler Platz</b>, Operagata 61D — cut from the route as redundant once you've done the flagship. Three minutes from stop 11 if Envelope disappoints, open to 18:00.</li>
-      <li><b>Livid Oslo</b>, Prinsens gate 3B — Norwegian raw and selvedge denim plus a strong vintage rail. Four minutes from Tom Wood.</li>
-      <li><b>Fiskeriet Youngstorget</b> — best-value seafood in the centre if Kaffistova is full. Eight minutes east of the lunch stop.</li>
-      <li><b>On watches:</b> there is no Norwegian watch worth flying home with. Anything here is grey-market Swiss you'd buy cheaper in Zurich. Put it into the coat.</li>
-    </ul>
+  <div class="s-acts">
+    <a class="act ticket" href="https://booking.duell.no/komiteen-til-bevarelse-polarskipet-fram-frammuseet/inngangsbilletter" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 012-2h14a2 2 0 012 2v2a3 3 0 000 6v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a3 3 0 000-6z"/></svg>Fram tickets</a>
+    <a class="act ghost" href="https://www.kon-tiki.no/en/visit" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 012-2h14a2 2 0 012 2v2a3 3 0 000 6v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a3 3 0 000-6z"/></svg>Kon-Tiki</a>
+    <a class="act ghost" href="https://frammuseum.no/the-museum/the_museum-opening_hours___prices/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>Prices, checked</a>
   </div>
 </div>
 
-<!-- ══ VAT ══ -->
-<h2 class="h2">The <span>VAT</span> play</h2>
-<p class="sub">Norway charges 25%. You can get most of it back — the trap is Friday's 06:30 flight.</p>
+<!-- ══ THE VIKING QUESTION ══ -->
+<h2 class="h2">On the <span>Vikings</span></h2>
+<p class="sub">You asked whether Bygdøy's Viking stop was redundant after Lofotr. It's worse than redundant — it isn't there.</p>
 <div class="card">
-  <div class="warn">
-    <h4>Why the refund desk sits at stop 10</h4>
-    <p>Global Blue runs a Downtown Refund Office on the <b>5th floor of Steen &amp; Strøm</b>. Forms plus passport, money straight to your card, on the spot. It's placed after Norway Designs, Holzweiler and Tom Wood so three of the four forms are already in hand — leaving <b>one</b> for the airport instead of four.</p>
+  <div class="warn red">
+    <h4>The ships are in a locked building</h4>
+    <p>The Viking Ship Museum shut its doors on <b>1 October 2021</b> and has not opened since. It returns as the Museum of the Viking Age in a building three times the size, currently targeted for <b>late 2027</b>. Oseberg, Gokstad and Tune were physically moved into the new halls this spring — the Tune ship completed the set in February — but nothing is on public display. Guidebooks and search results still describe a museum you can walk into. You can't.</p>
   </div>
   <div class="warn">
-    <h4>You still have to validate at the airport</h4>
-    <p>There is no 24-hour kiosk. Avinor is explicit that ticket, passport and goods get checked before the verification stamp, at the counter landside <b>before security</b>. The <b>Global Blue desk opens 05:00</b>; Planet's opens 06:00. With a 04:30 arrival and a 06:30 flight, a Planet form is money you never collect — so ask which provider a shop uses <em>before</em> you pay.</p>
-  </div>
-  <div class="warn amber">
-    <h4>The numbers</h4>
-    <p>Minimum <b>NOK 315</b> per shop per day. Refund up to <b>19%</b> of what you paid. Passport at every till. Keep the goods reachable, not buried in a checked bag.</p>
-  </div>
-  <div class="warn amber">
-    <h4>Verify both of these yourself</h4>
-    <p>A recent review claims the Steen &amp; Strøm counter was non-functional and staff wouldn't help — treat it as a bonus, not the plan. And confirm the 05:00 airport opening on Thursday night before deciding how much to spend.</p>
+    <h4>So your instinct was right, twice over</h4>
+    <p>Lofotr gave you the reconstructed chieftain's longhouse and the boat on the water, which is arguably the better version anyway. Oslo's consolation prizes are the Oseberg gold and the burial sledges at the Historical Museum downtown — genuinely world-class, and about NOK 140 — but it's a Viking day, and today isn't a Viking day. Skipped.</p>
   </div>
 </div>
 
-<!-- ══ HOLES ══ -->
+<!-- ══ FRIDAY ══ -->
+<h2 class="h2">Friday, <span>06:30</span></h2>
+<p class="sub">You asked whether 04:30 at Gardermoen is too early. Roughly, yes — but only because the old plan didn't know about the refund desk. Here's the whole chain.</p>
+
+<div class="board">
+  <div class="bk"><span>Fri 14 Aug · Departures</span><span>OSL → AMS → SFO</span></div>
+  <div class="brow">
+    <div class="bt">Tonight</div>
+    <div><div class="bn">Settle up at the desk</div>
+      <div class="bd">Hobo's check-out window opens at <b>06:00</b> and you'll be gone by 04:25. Ask reception tonight for an express check-out — pay the bill, keep the key card, walk out. Two minutes now, no scene at four in the morning.</div></div>
+    <div class="bs">Do it</div>
+  </div>
+  <div class="brow">
+    <div class="bt">Tonight</div>
+    <div><div class="bn">Check the first train</div>
+      <div class="bd">Flytoget's normal first departure from Oslo S is <b>04:40</b>. Some summers they've added 04:00 and 04:20 services. Open the Flytoget app tonight and look at tomorrow — one screen, and it decides your alarm.</div></div>
+    <div class="bs">Verify</div>
+  </div>
+  <div class="brow">
+    <div class="bt">03:55</div>
+    <div><div class="bn">Two alarms</div>
+      <div class="bd">Both phones, five minutes apart. Bags packed before bed, not at 04:00.</div></div>
+    <div class="bs chk">Set</div>
+  </div>
+  <div class="brow">
+    <div class="bt">04:30</div>
+    <div><div class="bn">Walk to Oslo S</div>
+      <div class="bd">Dronningens gate to the station concourse is about <b>7 minutes</b> on foot. Flytoget platforms are signed from inside the station.</div></div>
+    <div class="bs chk">7 min</div>
+  </div>
+  <div class="brow">
+    <div class="bt">04:40</div>
+    <div><div class="bn">Flytoget → Gardermoen</div>
+      <div class="bd">19 minutes, lands you at <b>04:59</b>. About 240 NOK each. Buy in the app or tap through the gates. Vy's L12 is roughly half the price and a few minutes slower — but at this hour Flytoget's schedule is the reliable one.</div></div>
+    <div class="bs go">04:59</div>
+  </div>
+  <div class="brow">
+    <div class="bt">05:00</div>
+    <div><div class="bn">Tax-free desk, landside</div>
+      <div class="bd">This is the reason to be early and the only reason. <b>Global Blue opens 05:00; Planet opens 06:00.</b> Both sit before security. A Planet form on a 06:30 flight is money you never collect.</div></div>
+    <div class="bs">The one</div>
+  </div>
+  <div class="brow">
+    <div class="bt">05:25</div>
+    <div><div class="bn">Bag drop — KL1196</div>
+      <div class="bd">Hold baggage typically closes <b>45 minutes</b> before departure at Gardermoen, so 05:45 is the wall. You're right that the drop itself takes seconds; the wall is what matters. One bag each, 23 kg, 158 cm.</div></div>
+    <div class="bs chk">05:45 cut</div>
+  </div>
+  <div class="brow">
+    <div class="bt">05:35</div>
+    <div><div class="bn">Security — and no passport control</div>
+      <div class="bd">Oslo and Amsterdam are both Schengen, so there's <b>no border check on the way out</b>. Security only. The 06:00–07:00 bank is the busiest hour of the OSL day, which is the other reason not to shave this too fine.</div></div>
+    <div class="bs">Peak</div>
+  </div>
+  <div class="brow">
+    <div class="bt">06:30</div>
+    <div><div class="bn">KL1196 → Amsterdam</div>
+      <div class="bd">Lands Schiphol 08:20. Then <b>KL0605 at 09:50</b> to San Francisco, arriving 11:45 the same calendar day.</div></div>
+    <div class="bs go">Wheels up</div>
+  </div>
+  <div class="bfoot">
+    <b>The short answer.</b> If you have tax-free forms in hand, 04:59 at the airport is exactly right — you arrive as the Global Blue counter unlocks and you're through with 40 minutes to spare. If you have no forms, take the 05:00 train instead, land at 05:19, and sleep twenty minutes longer. Either way the old 04:00-departure plan was about half an hour heavier than it needed to be.
+    <br><br>
+    <b>One trick worth using.</b> Flytoget's <i>Flytag</i> lets you print your bag tag on board the train. Tag the bag at 04:50, walk past the tagging queue, drop and go.
+    <a class="bbtn" href="https://flytoget.no/en/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M4 17h16M6 17V8a2 2 0 012-2h8a2 2 0 012 2v9M9 17v2M15 17v2M7 10h10"/></svg>
+      Flytoget — times &amp; tickets</a>
+  </div>
+</div>
+
+<!-- ══ WHERE THIS BREAKS ══ -->
 <h2 class="h2">Where this <span>breaks</span></h2>
-<p class="sub">The things that will actually go wrong, and what to do instead.</p>
+<p class="sub">The honest list. Most of today has slack in it; these are the places it doesn't.</p>
 <div class="card">
-  <div class="warn">
-    <h4>The whole afternoon is built backwards from 18:00</h4>
-    <p>Norwegian Rain shuts at 18:00 and it's the most important shop of the day, so it gets 55 minutes and everything else is trimmed to protect it. Tom Wood also shuts at 18:00. Norway Designs, Holzweiler and Steen &amp; Strøm run to 19:00 — those are the three to cut minutes from if you slip.</p>
+  <div class="warn red">
+    <h4>Mathallen is shut on Mondays — but not on a Thursday</h4>
+    <p>Thursday hours are <b>10:00–20:00</b>, so lunch at three is comfortably inside. Worth knowing because half the internet lists it as closed without saying which day.</p>
   </div>
   <div class="warn">
-    <h4>City Hall closes at 16:00, not later</h4>
-    <p>Earliest hard deadline of the day, which is why it sits at 12:30 rather than being saved for the afternoon. It also means it can't slide — if the morning runs long, drop City Hall rather than compressing the swim.</p>
-  </div>
-  <div class="warn amber">
-    <h4>You'll miss the Changing of the Guard</h4>
-    <p>It's at 13:30 daily at the Palace, and you're there at 10:25. Waiting three hours for it would cost you the entire shopping block. Skip it — the park and the building are the point, and it's free either way.</p>
-  </div>
-  <div class="warn amber">
-    <h4>Envelope1976 doesn't publish hours</h4>
-    <p>It shares the Operagata 75C address with Norwegian Rain, which runs 10:00–18:00, so assume the same. Only four Google reviews, two complaining about garment quality. If it's shut or thin, Holzweiler Platz is three minutes away, and Steen &amp; Strøm at stop 10 already covered the designer racks.</p>
+    <h4>Gamle Aker kirke closes at 17:00 and shuts entirely on Mondays and Saturdays</h4>
+    <p>Thursday 10:00–17:00, and you're there at 14:10. It's the earliest hard closing time of the day, which is why the church sits mid-afternoon rather than being saved. If the morning slips badly, the churchyard and the view are free and always open — it's only the interior you'd lose.</p>
   </div>
   <div class="warn">
-    <h4>Swimming is optional and the water is cold</h4>
-    <p>Mid-August is as warm as the Oslofjord gets, which still isn't warm. There are showers and drinking water at Tjuvholmen, plus stairs and a trampoline. If nobody's getting in, the sculpture park and the walk out are worth the stop on their own — and you'd bank twenty minutes.</p>
+    <h4>The coffee shops close early</h4>
+    <p>Supreme Roastworks shuts at <b>17:00</b>, Tim Wendelboe at <b>18:00</b>. Wendelboe is the plan because it's on the line and open later; Supreme is 700 m further north and would cost you the shops. If you're running behind, drop the coffee stop rather than the square.</p>
   </div>
   <div class="warn">
-    <h4>Book Vaaghals this morning</h4>
-    <p>A Wednesday in August is not quiet and it's the only real risk in the evening. Do it over breakfast. If they can't take you, Katla and Vippa are both live below — but both are a walk in the wrong direction.</p>
-  </div>
-  <div class="warn amber">
-    <h4>Thursday takes the history</h4>
-    <p>Akershus, Vigeland, Bygdøy and the Fram all move to the 13th. Nothing on this page needs them, and Akershus sits right beside the Aker Brygge ferry you'll take across. We'll build that one tomorrow night off whatever you don't hit today.</p>
+    <h4>Le Benjamin needs a table booked and Bønder i Byen probably does too</h4>
+    <p>Both are small and both are good, which in Grünerløkka on a Thursday in August means full. <b>Ring one of them from the Fram Museum steps this morning.</b> Villa Paradiso on the square takes walk-ins and is the fallback that needs no phone call.</p>
   </div>
   <div class="warn">
-    <h4>Payment and signal</h4>
-    <p>Contactless Visa works everywhere, including the waffle cart. You won't need cash. The map here needs a connection — fine in central Oslo — but every Google Maps link works from a cached offline map.</p>
+    <h4>Damstredet costs you 400 metres of doubling back</h4>
+    <p>You get off at the top of the hill, walk down to it, then come back north through the cemetery. That's deliberate — Damstredet is 160 metres long and it's the prettiest 160 metres in the city. If the legs have filed a complaint, skip it and start at the graves; you lose the best street but save the climb.</p>
+  </div>
+  <div class="warn">
+    <h4>These are private houses, not an exhibit</h4>
+    <p>People live behind every one of those doors on Damstredet and Telthusbakken, and the allotment gardens along the Love Trail are somebody's. Quiet voices, no leaning over fences, and don't photograph through windows. It's the whole reason the streets still feel alive rather than staged.</p>
+  </div>
+  <div class="warn">
+    <h4>Bring a layer for the museums, not for the weather</h4>
+    <p>The Fram has no air conditioning and reviewers consistently flag it as hot inside on summer days. Wear something you can take off, and do the Gjøa half — through the underground tunnel — before you overheat in the main hall.</p>
+  </div>
+  <div class="warn">
+    <h4>If you shopped again today, the forms matter more than the goods</h4>
+    <p>Minimum 315 NOK per shop per day to qualify, passport at every till, and ask which provider the shop uses <b>before</b> you pay. A Global Blue form gets refunded at 05:00 tomorrow. A Planet form does not.</p>
   </div>
 </div>
 
 <footer>
-  <b>Ha en fin dag</b>
-  Fourteen stops · 9.5 km · one turn, at the water<br>
-  Every leg verified to close: arrival + time on site + walk = the next slot<br>
-  Hours checked against each venue's own listing, 11 Aug 2026
+  <b>Siste dag</b>
+  Twelve stops · one bus line out and back · everything after lunch is downhill<br>
+  Every leg checked to close: arrival + time on site + travel = the next slot<br>
+  Hours and fares verified against each venue's own listing, 12 Aug 2026
 </footer>
 
 <div id="bar"><div id="barInner">
   <div id="barTop">
     <div id="barTxt"><div id="barLab">Next up</div><div id="barName">—</div></div>
     <a id="barGo" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Walk</a>
+      <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Go</a>
   </div>
-  <div id="piste">
-    <div id="pisteLine"></div><div id="pisteDone"></div>
-    <svg id="skier" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="15" cy="4.2" r="1.9" stroke="none"/>
-      <path d="M13.6 8.2 L17.4 10.4 L15.6 13.4"/>
-      <path d="M13.6 8.2 L9.8 10.6 L11.2 13.6"/>
-      <path d="M18.2 7.4 L18.2 14.4"/>
-      <path d="M4 18.4 L20.4 14.6"/>
+  <div id="track">
+    <div id="trackLine"></div><div id="trackDone"></div>
+    <svg id="car" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="4" y="5" width="16" height="12" rx="3"/>
+      <path d="M4 12h16"/>
+      <path d="M7 20l2-3M17 20l-2-3"/>
+      <circle cx="8.5" cy="14.5" r="1.1" stroke="none"/>
+      <circle cx="15.5" cy="14.5" r="1.1" stroke="none"/>
     </svg>
   </div>
 </div></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-/* track: B together · M Matthew · O Olivia · S split up */
+/* mode: bus | foot | tram — carried by the leg INTO each stop */
 const STOPS=[
-{n:1,t:'08:15',dur:'50 min',kind:'Breakfast',seg:'first',track:'B',
+{n:1,t:'08:15',dur:'45 min',kind:'Breakfast',seg:'west',mode:'foot',
  name:'Hobo Bar',q:'Hobo Hotel Oslo, Dronningens gate 23, Oslo',pid:'ChIJTaeQNQFvQUYRym9DNMSCRK4',
  addr:'Dronningens gate 23–25 · ground floor',lat:59.9114,lon:10.7471,
  hours:'Breakfast Mon–Fri <b>07:00–10:00</b>',
- body:'A portioned Norwegian tray rather than a scrape-the-buffet situation — bread, cheese, cured fish, eggs. Eat properly; the next three hours are all outdoors and mostly uphill or along water.',
- note:'Book Vaaghals for tonight while you\u2019re sitting here. Two minutes, and it removes the only real risk in the evening.'},
+ body:'Eat properly. Lunch today is at three o\u2019clock in a food hall two kilometres north of here, which is a long way off if you skip this. Reviewers single out the enclosed courtyard and the spread of breads, cured fish and cheese \u2014 build the second plate.',
+ note:'Two jobs over coffee: buy and activate the Ruter 24-hour ticket, and ring a table for tonight. Both take under five minutes and both remove a problem later.',
+ tag:'free'},
 
-{n:2,t:'09:20',dur:'50 min',kind:'Coffee + waffle',seg:'first',track:'B',
- name:'Fuglen',q:'Fuglen, Universitetsgata 2, Oslo',pid:'ChIJc8XN8nxuQUYRVgqbPUEYzLE',
- addr:'Universitetsgata 2',lat:59.9171,lon:10.7399,
- hours:'Wed <b>07:30–00:00</b>',legTxt:'14 min · 1.0 km',legNote:'north-west through the centre',
- body:'This is the stop that let us delete the whole northern trip. Fuglen opened in 1963, still runs on its original vintage Scandinavian furniture, roasts its own beans, and exports the entire concept to Tokyo. Coffee bar by day, cocktail bar by night. <strong>It also serves a brown-cheese waffle</strong> — which is why the waffle lives here rather than 2.5 km away in Grünerløkka.',
- order:'The double-shot cappuccino or the filter, plus the brunost waffle to share. Reviewers consistently say the plain latte reads milky — go stronger.',
- note:'A waffle in Norway is kos: a snack with coffee, never a meal. That\u2019s why it sits here at 09:20 and not next to lunch.',
- stats:[['4.5','Rating'],['1,928','Reviews'],['1963','Since']]},
+{n:2,t:'09:25',dur:'95 min',kind:'Museum',seg:'west',mode:'bus',interchange:true,
+ name:'The Fram Museum',q:'The Fram Museum, Bygd\u00f8ynesveien 39, Oslo',pid:'ChIJMcBwszpsQUYReqPeWg4Oe4A',
+ addr:'Bygd\u00f8ynesveien 39 · Bygd\u00f8ynes',lat:59.9033813,lon:10.699729,
+ hours:'Daily <b>09:30–18:00</b> · 180 NOK, or 325 for both ships',
+ legTxt:'Bus 30 · 26 min',legMode:'Line 30',
+ legNote:'<b>Walk 3 min to Jernbanetorget</b>, then bus 30 towards Bygd\u00f8y \u2014 every 10 minutes, one seat, no change. Get off at <b>Bygd\u00f8ynes</b>, the last stop, and both museums are in front of you.',
+ body:'The strongest wooden ship ever built, indoors, with walkways at three levels so you climb aboard and go down through the cabins and the engine room. Nansen had the hull rounded so the polar ice would <strong>squeeze the ship upward instead of crushing it</strong>, then deliberately froze it in for three years to drift with the current. It later took Amundsen to Antarctica. Further north and further south than any vessel in history.',
+ order:'Buy the joint Fram + Kon-Tiki ticket here at the desk \u2014 325 NOK covers both and it isn\u2019t advertised. Then take the underground tunnel to the Gj\u00f8a building first, before the main hall gets warm.',
+ stats:[['4.7','Rating'],['15,482','Reviews'],['09:30','Opens']]},
 
-{n:3,t:'10:25',dur:'30 min',kind:'Free',seg:'first',track:'B',free:true,
- name:'Royal Palace & Slottsparken',q:'The Royal Palace, Slottsplassen 1, Oslo',
- addr:'Slottsplassen 1 · park open, palace not',lat:59.9169,lon:10.7276,
- hours:'Park <b>always open</b> · free',legTxt:'12 min · 900 m',
- body:'The park is the point, not the building. Slottsparken is unfenced and open to anyone — you walk straight up to the front of a working royal residence, which is a very Norwegian arrangement. Cut through diagonally and come out the south-west corner heading downhill toward the water.',
- note:'Changing of the Guard is 13:30 daily. You\u2019re three hours early and waiting for it would cost you the shopping block. Let it go.'},
+{n:3,t:'11:05',dur:'55 min',kind:'Museum',seg:'west',mode:'foot',
+ name:'Kon-Tiki Museum',q:'Kon-Tiki Museum, Bygd\u00f8ynesveien 36, Oslo',pid:'ChIJu4wrvDpsQUYRgF8XWfTcwBU',
+ addr:'Bygd\u00f8ynesveien 36 · next door',lat:59.9035075,lon:10.6979806,
+ hours:'Daily <b>09:30–18:00</b> · on your joint ticket',
+ legTxt:'2 min · 100 m',legMode:'On foot',
+ legNote:'Literally the next building. Ninety-nine metres.',
+ body:'The other half of the same idea: a balsa raft that crossed 8,000 km of Pacific in 1947 because Thor Heyerdahl wanted to prove it could be done, and the reed boat <em>Ra II</em> that crossed the Atlantic in 1970 for the same reason. Underneath the raft there\u2019s a submerged installation with a ten-metre whale shark, and a thirty-metre replica of an Easter Island family cave.',
+ order:'The Oscar-winning 1950 documentary screens on a loop \u2014 catch it early in the visit and the rest of the rooms land harder. Fifty-five minutes is the honest amount of time this needs.',
+ note:'A neat rhyme with the week you\u2019ve had: both of these ships are here because Norwegians kept sailing wooden boats into places that should have killed them, and kept coming back.',
+ stats:[['4.6','Rating'],['4,269','Reviews'],['100 m','From Fram']]},
 
-{n:4,t:'11:20',dur:'50 min',kind:'Free · swim',seg:'first',track:'B',free:true,
- name:'Tjuvholmen Badeplass',q:'Tjuvholmen Badeplass, Kavringen brygge 4, Oslo',pid:'ChIJM_Fn1ilsQUYRV9RH0PQgYUE',
- addr:'Kavringen brygge 4 · the far tip of Tjuvholmen',lat:59.9060,lon:10.7195,
- hours:'Open · free · <b>west-most point of the day</b>',legTxt:'23 min · 1.7 km',legNote:'downhill through the park to the fjord',
- body:'The turning point. You swim in the actual Oslofjord in the middle of the capital — stairs into the water, a trampoline, and the Tjuvholmen sculpture park plus Renzo Piano\u2019s Astrup Fearnley building two minutes back up the boardwalk. Locals swim here year-round; one reviewer logs a March dip at minus-nought-point-nine.',
- order:'Swim, then dry off in the sculpture park. Mid-August is as warm as this water gets, which is still not warm.',
- note:'Everything from here runs east. This is the only direction change in the whole day.',
- stats:[['4.5','Rating'],['1,044','Reviews'],['FREE','Entry']]},
+{n:4,t:'13:05',dur:'20 min',kind:'Free',seg:'north',mode:'bus',interchange:true,free:true,
+ name:'Damstredet',q:'Damstredet, Oslo',pid:'ChIJQSsc6WRuQUYRbhReAW8dylc',
+ addr:'Between Akersveien and Fredensborgveien · 160 m long',lat:59.9200245,lon:10.7476252,
+ hours:'A public street · <b>free, always</b> · people live here',
+ legTxt:'Bus 30 + bus 34 · ~45 min',legMode:'Two buses',
+ legNote:'Bus 30 back to <b>Jernbanetorget</b> (about 27 min). Hobo is three minutes from that stop \u2014 <b>drop anything heavy</b>, you\u2019re carrying it all afternoon otherwise. Then bus 34 north to <b>Akersbakken</b>, at the top of the hill, and walk five minutes downhill to the street. Search Bygd\u00f8ynes → Akersbakken in the app and take whatever it offers.',
+ body:'A crooked cobbled lane of wooden houses from the first half of the 1800s, painted in colours nobody would choose today, still lived in. The open-air museum out on Bygd\u00f8y rebuilds streets like this one from salvaged parts. <strong>This one was never disassembled.</strong> It is 160 metres long and it is the reason we came up the hill.',
+ note:'Every door is somebody\u2019s front door. Quiet voices, and no photographs through windows.',
+ stats:[['4.5','Rating'],['1800s','Built'],['FREE','Entry']]},
 
-{n:5,t:'12:30',dur:'30 min',kind:'Free',seg:'first',track:'B',free:true,
- name:'Oslo City Hall',q:'Oslo City Hall, Rådhusplassen 1, Oslo',pid:'ChIJpaMsOYduQUYRvIhIclNW9lI',
- addr:'Rådhusplassen 1',lat:59.9123,lon:10.7339,
- hours:'Daily <b>09:00–16:00</b> · free entry',legTxt:'18 min · 1.4 km',legNote:'back east along the harbour promenade',
- body:'Free, and most people walk straight past it. This is where the <strong>Nobel Peace Prize is awarded every December</strong>, and the interior is wall-to-wall enormous murals of Norwegian history — the main hall is far bigger inside than the outside suggests. Security check at the main entrance, then you wander both floors unescorted.',
- note:'Earliest hard closing time of the day at 16:00, which is why it sits here and not later. If the morning has slipped, this is the stop to drop.',
- stats:[['4.6','Rating'],['2,402','Reviews'],['16:00','Closes']]},
+{n:5,t:'13:35',dur:'25 min',kind:'Free',seg:'north',mode:'foot',free:true,
+ name:'V\u00e5r Frelsers Gravlund',q:'V\u00e5r Frelsers gravlund, Akersbakken 32, Oslo',pid:'ChIJoaBly3puQUYRVDeWweXTkh4',
+ addr:'Akersbakken 32 · enter from the south, leave by the north gate',lat:59.9216455,lon:10.7442256,
+ hours:'Open <b>24 hours</b> · free',
+ legTxt:'5 min · 350 m',legMode:'On foot',
+ legNote:'Back north up Akersveien and in through the lower gate \u2014 the doubling-back you were warned about, and it is 400 metres.',
+ body:'Oslo\u2019s old cemetery, and the walk through it is the shortcut to the church. <strong>Edvard Munch and Henrik Ibsen are both buried here</strong>, along with Camilla Collett and Henrik Wergeland, in a corner the city set aside for the people it decided to keep. 4.8 stars from the small number of people who bother, which tells you something.',
+ order:'Find Munch first \u2014 he\u2019s the one people come for and the plain black stone catches nobody\u2019s eye. There\u2019s a small rise in the middle with the best view over the whole ground.',
+ note:'Munch spent his teens sketching this exact hillside \u2014 the view from the family flat on Fossveien, across the river, was Gamle Aker church and Telthusbakken. You are about to walk into his homework.',
+ stats:[['4.8','Rating'],['MUNCH','+ Ibsen'],['FREE','Entry']]},
 
-{n:6,t:'13:10',dur:'65 min',kind:'Lunch',seg:'half',track:'B',
- name:'Lunch — three ways',q:'Kaffistova, Kristian IVs gate 2, Oslo',pid:'ChIJu0EzFn1uQUYR0CGpgU29iAY',
- addr:'Default: Kristian IVs gate 2',lat:59.9148,lon:10.7402,
- hours:'All three sit on the line between the fjord and the shops',
- legTxt:'8 min · 600 m',
- body:'My call is <strong>Kaffistova</strong>. You\u2019ve had a week of Lofoten seafood and no traditional Norwegian cooking, the shopping block after this is only 2.5 km on foot so a heavier lunch costs you nothing, and it sits directly on the route with the first shop three minutes away.',
+{n:6,t:'14:10',dur:'20 min',kind:'Church',seg:'north',mode:'foot',free:true,
+ name:'Gamle Aker kirke',q:'Gamle Aker kirke, Akersbakken 26, Oslo',pid:'ChIJ74oDVWVuQUYRI6AnDZRSvd4',
+ addr:'Akersbakken 26 · the top of the hill',lat:59.9237715,lon:10.7472223,
+ hours:'Thu <b>10:00–17:00</b> · free · shut Mon &amp; Sat',
+ legTxt:'3 min · 200 m',legMode:'On foot',
+ legNote:'Out of the north gate and it\u2019s in front of you.',
+ body:'Built around <strong>1100</strong>, which makes it the oldest standing building in Oslo by several centuries \u2014 older than the fortress, older than the city\u2019s current name, older than the country having a capital. Romanesque, squat, enormously thick columns, and still a working parish church. It was Catholic for four hundred years before the Reformation took it in 1536.',
+ note:'Earliest hard closing time on the page at 17:00, and it\u2019s shut on Mondays and Saturdays, so a Thursday afternoon is one of the few windows this whole trip had.',
+ stats:[['~1100','Built'],['4.6','Rating'],['17:00','Closes']]},
+
+{n:7,t:'14:40',dur:'20 min',kind:'Free',seg:'north',mode:'foot',free:true,
+ name:'Telthusbakken',q:'Telthusbakken, Oslo',pid:'ChIJvd6gWWVuQUYR3uC6G50-Rmc',
+ addr:'Akersbakken down to Maridalsveien · 260 m, all downhill',lat:59.9233024,lon:10.7480898,
+ hours:'A public street · <b>free, always</b>',
+ legTxt:'3 min · 200 m',legMode:'On foot',
+ legNote:'Fifty metres from the church door to the top of the hill. From here it is downhill to dinner.',
+ body:'Steep, pedestrian, and the best 260 metres in Oslo. Low wooden houses along one side; on the other, <strong>the city\u2019s most central allotment gardens</strong>, Egeberg\u00f8kka, running the full length. The path between them is called <em>Kj\u00e6rlighetsstien</em> \u2014 the Love Trail \u2014 and you will understand why about thirty seconds in.',
+ order:'Walk it slowly and downhill. Look for the blue enamel plate on the white house at the top: it marks where a military canvas store stood in 1755, which is where the street got its name \u2014 Tent House Hill.',
+ note:'This was once the road connecting poor east Oslo to rich west Oslo. People with no rights were allowed to build on the hill precisely because it was too steep to be useful for anything else. They are now the most photographed houses in the city.',
+ stats:[['260 m','Long'],['1755','Named'],['FREE','Entry']]},
+
+{n:8,t:'15:05',dur:'70 min',kind:'Lunch',seg:'river',mode:'foot',
+ name:'Mathallen',q:'Mathallen Oslo, Vulkan 5, Oslo',pid:'ChIJLSeTf2VuQUYRw9V12gQwpqU',
+ addr:'Vulkan 5 · the bottom of Telthusbakken',lat:59.9222297,lon:10.7520516,
+ hours:'Thu <b>10:00–20:00</b>',
+ legTxt:'4 min · 300 m',legMode:'On foot',
+ legNote:'Telthusbakken runs straight out into Maridalsveien and the food hall is right there. You do not have to look for it.',
+ body:'You come down the hill and land in it. Thirty-odd independent stalls in a converted foundry on the Akerselva \u2014 fishmongers, charcuterie, cheese, and a dozen kitchens, roughly 130–190 NOK a plate. A reviewer\u2019s line worth repeating: <strong>not touristy at all, more of a local vibe.</strong> The neighbourhood eats here.',
+ order:'If you want one more properly Norwegian meal before the flight, <b>Helt Vilt</b> inside the hall does reindeer, moose and elk and rates 4.6 from 600-odd people. Otherwise split up, buy from three different counters, and meet at a table.',
+ note:'Three o\u2019clock is a late lunch and that is on purpose \u2014 it clears the midday crush and it means dinner at half six doesn\u2019t feel absurd.',
+ stats:[['4.5','Rating'],['10,051','Reviews'],['20:00','Closes']]},
+
+{n:9,t:'16:15',dur:'20 min',kind:'Free',seg:'river',mode:'foot',free:true,
+ name:'The Akerselva at Bl\u00e5',q:'BL\u00c5, Brenneriveien 9C, Oslo',pid:'ChIJSf8IMWRuQUYRjmHoBRtLi4M',
+ addr:'Brenneriveien 9C · the footbridge over the river',lat:59.9200628,lon:10.752875,
+ hours:'Bar open from <b>12:00</b> · the riverbank is free',
+ legTxt:'5 min · 350 m',legMode:'On foot',
+ legNote:'Downstream along the water, past the old mill buildings.',
+ body:'The seam of the city. For a century the Akerselva was the line between working east and moneyed west, and the whole valley was mills and foundries \u2014 the ruins are still standing, converted. <strong>Bl\u00e5 is the courtyard club everyone means when they say Oslo has a scene</strong>: live jazz on Sundays, a beer garden hanging over the water, graffiti on every surface of the yard. At four in the afternoon it\u2019s just a nice place to stand by a river.',
+ note:'The crossing here is the moment the day changes register \u2014 200-year-old wooden houses on one bank, and the loudest twenty blocks in Norway on the other.',
+ stats:[['4.4','Rating'],['2,112','Reviews'],['FREE','To stand here']]},
+
+{n:10,t:'16:45',dur:'30 min',kind:'Coffee',seg:'river',mode:'foot',
+ name:'Tim Wendelboe',q:'Tim Wendelboe, Gr\u00fcners gate 1, Oslo',pid:'ChIJ9SVQVG9uQUYRh2k5AHiREC8',
+ addr:'Gr\u00fcners gate 1 · tiny, six seats',lat:59.9233709,lon:10.7556998,
+ hours:'Thu <b>08:30–18:00</b>',
+ legTxt:'7 min · 550 m',legMode:'On foot',
+ legNote:'Across the river and up into Gr\u00fcnerl\u00f8kka proper.',
+ body:'Founded by a World Barista Champion, ranked at or near the top of every list of coffee bars on earth for the better part of fifteen years, and it is a room with a counter and almost nowhere to sit. Reviewers who came in expecting theatre describe something quieter: very small servings, no prices on the menu, and coffee so clean it reorganises what you thought the drink was.',
+ order:'Ask what the filter is today and drink it black. The cappuccino has its devotees, but the whole point of this place is the single-origin filter and the staff will happily talk you through it.',
+ note:'Supreme Roastworks is the other candidate and some people prefer it \u2014 but it shuts at 17:00 and sits 700 m further north, which would cost you the square. Wendelboe is on the line.',
+ stats:[['4.7','Rating'],['2,634','Reviews'],['18:00','Closes']]},
+
+{n:11,t:'17:25',dur:'45 min',kind:'Shops',seg:'river',mode:'foot',
+ name:'Olaf Ryes plass',q:'Olaf Ryes plass, Gr\u00fcnerl\u00f8kka, Oslo',
+ addr:'The square, plus Thorvald Meyers gate either side',lat:59.9233,lon:10.7578,
+ hours:'Square always open · <b>Fretex Arkivet to 19:00</b>',
+ legTxt:'3 min · 250 m',legMode:'On foot',
+ legNote:'One block east and you\u2019re on the square.',
+ body:'The living room of the neighbourhood \u2014 a leafy square ringed by 19th-century blocks, and on a warm August evening every bench is taken. This is the browse, not the buy: Thorvald Meyers gate and Markveien run either side of it lined with vintage rails, record shops and small design boutiques. Nothing here is a flagship, which is the entire appeal after yesterday.',
+ order:'<b>Fretex Arkivet</b> at Olaf Ryes plass 3 is the one worth the door \u2014 reviewers call it bigger and better curated than the rest of L\u00f8kka\u2019s vintage, though you\u2019ll have to look past some chain-store filler. Shuts at 19:00.',
+ note:'Munch called this neighbourhood his creative haven, which reads as a plaque line until you\u2019ve walked up from the river and seen the light on the buildings.',
+ stats:[['19:00','Shops shut'],['VINTAGE','The format'],['FREE','The square']]},
+
+{n:12,t:'18:15',dur:'75 min',kind:'Dinner',seg:'river',mode:'foot',
+ name:'Dinner — three ways',q:'B\u00f8nder i Byen Gr\u00fcnerl\u00f8kka, Seilduksgata 15, Oslo',pid:'ChIJ37FJIEdvQUYRfID7gtdWe-E',
+ addr:'Default: Seilduksgata 15',lat:59.925428,lon:10.7587242,
+ hours:'All three within five minutes of the square',
+ legTxt:'4 min · 300 m',legMode:'On foot',
+ legNote:'North-east off the square.',
+ body:'My call is <strong>B\u00f8nder i Byen</strong> \u2014 farm-to-table Norwegian, open straight through so there\u2019s no seating-slot pressure on a night you want to end early, and bread baked in-house that reviewers keep buying a loaf of on the way out. Ring it this morning anyway.',
  menu:[
-  {name:'Kaffistova',pick:true,meta:'Traditional Norwegian · 4.0 ★ 1,541 · Kristian IVs gate 2 · to 22:00',
-   q:'Kaffistova, Kristian IVs gate 2, Oslo',pid:'ChIJu0EzFn1uQUYR0CGpgU29iAY',
-   why:'<b>Take this one.</b> Norwegian home cooking done properly — <b>kjøttkaker</b> (the meatballs), fish soup, arctic char, caramel cake. Reviewers have walked in on live folk-music rehearsals. It\u2019s the one genuinely traditional meal available on this trip and it\u2019s three minutes from the first shop.'},
-  {name:'Hitchhiker',meta:'Asian small plates · 4.2 ★ 261 · Øvre Slottsgate 3 · to 21:00',
-   q:'Hitchhiker, Øvre Slottsgate 3, Oslo',pid:'ChIJoe7MQWRuQUYR8SEb_1w9vkY',
-   why:'Inside Sentralen, a converted 1899 savings bank with the hall still intact. Bold Asian street-food plates, mini or maxi set menu. Take it if you want the room to be the event, or if a week of fish has been enough fish. Two minutes from Tom Wood.'},
-  {name:'Fiskeriet Youngstorget',meta:'Seafood · 4.4 ★ 3,376 · Youngstorget 2b · NOK 180–220',
-   q:'Fiskeriet Youngstorget, Youngstorget 2b, Oslo',pid:'ChIJcyZ0NmJuQUYRwFeRww7iAxs',
-   why:'Half fishmonger, half restaurant. Best-value proper seafood in the centre — roughly half the Aker Brygge price for better fish, and the shrimp sandwich is the order. The only catch is it\u2019s eight minutes east, so you double back slightly to reach the shops.'}]},
-
-{n:7,t:'14:20',dur:'30 min',kind:'Shopping',seg:'second',track:'O',
- name:'Norway Designs',q:'Norway Designs, Lille Grensen 7, Oslo',pid:'ChIJzRhSCX5uQUYRw-ihyeFyiLQ',
- addr:'Lille Grensen 7',lat:59.9138,lon:10.7410,
- hours:'Wed <b>10:00–19:00</b>',legTxt:'3 min · 200 m',
- body:'Scandinavian design under one roof — jewellery, hand-woven textiles, glass, ceramics, cards. Not a fashion shop, which is exactly why it opens the block: it\u2019s the browse where you find the thing you weren\u2019t looking for, and it warms you up before the two that matter.',
- order:'Jewellery by Norwegian makers is the category to work. Textiles and glass second.',
- stats:[['4.5','Rating'],['186','Reviews'],['19:00','Closes']]},
-
-{n:8,t:'14:55',dur:'35 min',kind:'Shopping',seg:'second',track:'B',
- name:'Holzweiler',q:'Holzweiler Flagship Store, Akersgata 16, Oslo',pid:'ChIJc2CnJxBvQUYRVdX5l5CW7ho',
- addr:'Akersgata 16 · flagship',lat:59.9120,lon:10.7405,
- hours:'Wed <b>10:00–19:00</b>',legTxt:'4 min · 300 m',
- body:'Oslo family brand. Started in 2012 selling hand-knit scarves by the metre, now coats, jackets and knitwear — <strong>all unisex</strong>, so this is the one shop today you do together rather than splitting up.',
- order:'A scarf. Founding product, still the signature, packs flat and actually gets worn. Overshirts and light wool coats after that.',
- stats:[['4.4','Rating'],['UNISEX','Both of you'],['19:00','Closes']]},
-
-{n:9,t:'15:35',dur:'35 min',kind:'Shopping',seg:'second',track:'M',
- name:'Tom Wood',q:'Tom Wood Store, Øvre Slottsgate 8, Oslo',pid:'ChIJ1ese44duQUYRDcldigWMOQo',
- addr:'Øvre Slottsgate 8 · flagship',lat:59.9120,lon:10.7421,
- hours:'Wed <b>11:00–18:00</b>',legTxt:'3 min · 150 m',
- body:'Norwegian jewellery house built on modern versions of historical signet rings. Sterling silver and solid gold, nothing branded on the outside. <strong>Free engraving in this store only</strong>, and an Oslo Ring sold nowhere else on earth including their own website.',
- order:'A signet ring, engraved. Or the flagship-exclusive Oslo Ring. Ask for the Global Blue form — you collect that refund two streets away in forty minutes.',
- stats:[['4.3','Rating'],['ONLY HERE','Oslo Ring'],['18:00','Closes']]},
-
-{n:10,t:'16:15',dur:'25 min',kind:'Refund',seg:'second',track:'B',
- name:'Steen & Strøm',q:'Steen & Strøm Department Store, Nedre Slottsgate 8, Oslo',pid:'ChIJUawQHahvQUYRQ9h4nU0RsGg',
- addr:'Nedre Slottsgate 8 · desk on the <strong>5th floor</strong>',lat:59.9120,lon:10.7430,
- hours:'Wed <b>10:00–19:00</b>',legTxt:'2 min · 100 m',
- body:'The errand. Take the block\u2019s tax-free forms to the Global Blue Downtown Refund Office on the fifth floor and the money lands on your card on the spot. If there\u2019s time left over it\u2019s also Oslo\u2019s luxury department store — reviewers single out the Zadig &amp; Voltaire, Sandro and Maje mini-boutiques.',
- note:'Passport out. One recent review says this counter was non-functional — if so, nothing is lost, the forms still work at the airport.'},
-
-{n:11,t:'17:00',dur:'55 min',kind:'Split up',seg:'second',track:'S',
- name:'Operagata 75C',q:'Norwegian Rain T-Michael, Operagata 75C, Oslo',pid:'ChIJpSIrRohuQUYRbJwM6ruICBk',
- addr:'One street number, two shops, one hour',lat:59.9065,lon:10.7588,
- hours:'Norwegian Rain Wed <b>10:00–18:00</b> · Envelope1976 unlisted',
- legTxt:'18 min · 1.5 km',legNote:'east through Kvadraturen to the water',
- body:'The most important stop of the afternoon, and the reason everything before it was trimmed. Split here, take the full hour, meet outside at 17:55.',
- split:[
-  ['M','Matthew → Norwegian Rain / T-Michael','Bergen house. Japanese technical fabric cut like tailoring. Ask for the single-breasted tailored raincoat and the tax-free form before you pay. Best service reviews of any shop on this list — use them.'],
-  ['O','Olivia → Envelope1976','The Norwegian womenswear label founded by Celine Aagaard, at the same street number. See the note — if it disappoints, Holzweiler Platz is three minutes away at Operagata 61D, open to 18:00.']],
- note:'Envelope publishes no hours and has four Google reviews, two of them complaining about garment quality. Norwegian Rain next door runs to 18:00, so assume the same and check the door.',
- stats:[['4.8','Rain rating'],['SAME DOOR','Two shops'],['18:00','Hard stop']]},
-
-{n:12,t:'18:05',dur:'40 min',kind:'Free',seg:'extra',track:'B',free:true,
- name:'Opera House roof',q:'Oslo Opera House',pid:'ChIJFfcho4tuQUYREdaiosanthw',
- addr:'Kirsten Flagstads plass 1, Bjørvika',lat:59.9075,lon:10.7531,
- hours:'Roof open <b>always</b> · free, no ticket',legTxt:'6 min · 450 m',
- body:'Snøhetta designed the roof as a public plaza — you walk up the white marble slope from street level with no ticket and no barrier, all the way to the top. Bags down, feet up, nothing to buy, and the light at six in the evening is the good light.',
- note:'Watch your feet on the climb; there are steps hidden in the slope that are genuinely hard to see. Sunglasses help — the marble throws a lot of light.'},
-
-{n:13,t:'18:50',dur:'20 min',kind:'Free',seg:'extra',track:'B',free:true,
- name:'Deichman Bjørvika',q:'Deichman Bjørvika, Anne-Cath. Vestlys plass 1, Oslo',pid:'ChIJ3Upe0otuQUYRPmZi59H76H0',
- addr:'Anne-Cath. Vestlys plass 1 · beside the Opera',lat:59.9087,lon:10.7526,
- hours:'Wed <b>08:00–22:00</b> · free',legTxt:'3 min · 200 m',
- body:'The public library, and one of the best-rated buildings in the city at 4.7 from nearly 3,000 people. Five floors of light wells, cantilevered slabs and an art installation on every level. Free, no restrictions, and open until ten. Twenty minutes is enough to be properly impressed.',
- note:'Perfect slot between the roof and the table — and if it\u2019s raining, this is where the evening moves to.',
- stats:[['4.7','Rating'],['2,989','Reviews'],['22:00','Closes']]},
-
-{n:14,t:'19:20',dur:'Full time',kind:'Dinner',seg:'extra',track:'B',
- name:'Dinner — three ways',q:'Vaaghals, Dronning Eufemias gate 8, Oslo',pid:'ChIJvb0h34puQUYRWV0Emq6t8MI',
- addr:'Default: Dronning Eufemias gate 8',lat:59.9084,lon:10.7567,
- hours:'Book the first one at breakfast',legTxt:'4 min · 300 m',
- body:'My call is <strong>Vaaghals</strong> — best rated of the three, four minutes from the library door, and a tasting menu is the right shape for the last big night before a dawn flight.',
- menu:[
-  {name:'Vaaghals',pick:true,meta:'Modern Norwegian · 4.6 ★ 1,568 · ££££ · Wed to 23:30',
-   q:'Vaaghals, Dronning Eufemias gate 8, Oslo',pid:'ChIJvb0h34puQUYRWV0Emq6t8MI',
-   why:'<b>Book this one.</b> Open kitchen you can sit in front of, five- and eight-course tasting menus, and a four-week aged ham reviewers keep naming unprompted. Four minutes from where you\u2019re standing. Ask for a seat facing the pass — the tables are arranged so only one side gets the view.'},
-  {name:'Katla',meta:'Nordic × Asian · 4.4 ★ 543 · ££££ · opens 17:00',
-   q:'Katla, Universitetsgata 12, Oslo',pid:'ChIJ14-S6T1vQUYRea2IV0MFpdU',
-   why:'The most interesting food in the city. No menu — the kitchen decides, Nordic ingredients through an Asian lens, cocktails that get named as often as the plates. The catch: it\u2019s <b>1.9 km inland</b>, about 25 minutes back the way you came, on a day built around the water.'},
-  {name:'Vippa',meta:'Food hall · 4.3 ★ 3,686 · ££ · Wed to 23:00',
-   q:'Vippa, Akershusstranda 25, Oslo',pid:'ChIJG7VUzI9uQUYRWbezdRNgXZg',
-   why:'The casual one. A warehouse of independent stalls on the water at Vippetangen — Greek, Chinese, Middle Eastern, smash burgers, beer on tap, still and sparkling water free. Take it if the coat ate the budget. Reviews split hard between "great vibes" and "overpriced barn." 1.7 km south-west.'}]}
+  {name:'B\u00f8nder i Byen',pick:true,meta:'Farm-to-table Norwegian · 4.6 \u2605 456 · \u00a3\u00a3 · Thu 11:00–22:00',
+   q:'B\u00f8nder i Byen Gr\u00fcnerl\u00f8kka, Seilduksgata 15, Oslo',pid:'ChIJ37FJIEdvQUYRfID7gtdWe-E',
+   why:'<b>Book this one.</b> Norwegian ingredients cooked plainly and well, at a moderate price by Oslo standards, in a relaxed room with the windows open in summer. Reviewers name the chicken salad and the house bread unprompted. Six minutes from the square, and the right last supper after a week of the country\u2019s coastline.'},
+  {name:'Le Benjamin',meta:'French bistro · 4.7 \u2605 888 · \u00a3\u00a3\u00a3\u00a3 · opens 16:00, last seating well before 21:30',
+   q:'Le Benjamin bar & bistro, S\u00f8ndre gate 6, Oslo',pid:'ChIJFwDK4GZuQUYRh78N3NETWWQ',
+   why:'The best-rated restaurant on this page and the one locals name first. Langoustine, raw marinated skrei, an excellent tartare, and a bar you can sit at and be part of the room. The catch is blunt: <b>reviewers say you must have a reservation</b>, and it\u2019s ten minutes back south. Only take this if you call before noon.'},
+  {name:'Villa Paradiso',meta:'Neapolitan pizza · 4.2 \u2605 2,837 · \u00a3\u00a3 · Thu to 22:30',
+   q:'Villa Paradiso Gr\u00fcnerl\u00f8kka, Olaf Ryes plass 8, Oslo',pid:'ChIJBdEVpGhuQUYRJpvUC3sbzcw',
+   why:'The no-phone-call option, and it is directly on the square you\u2019re already standing in. Wood-fired pizza, ingredients brought in from Italy, tables outside. Reviews split between people who call it the best Italian in Norway and people who found the portions small for the money \u2014 both are probably right. Take it if you\u2019d rather not think.'}]}
 ];
 const HOME={q:'Hobo Hotel Oslo, Dronningens gate 23, Oslo',pid:'ChIJTaeQNQFvQUYRym9DNMSCRK4'};
-const SEGS={first:['First half','Hobo → the fjord · 08:15–13:00'],
- half:['Half time','Kvadraturen · 13:10–14:15'],
- second:['Second half','The shopping block · 14:20–17:55'],
- extra:['Extra time','Bjørvika · 18:05 until you\u2019re done']};
-const TRACK={B:['Together','n'],M:['Matthew',''],O:['Olivia','o'],S:['Split up','s']};
+const SEGS={
+ west:['bus','Line 30 — west','Hobo → Bygd\u00f8ynes · 08:15–12:00'],
+ north:['bus','Bus 34 — the hill','Akersbakken → Telthusbakken · 13:05–15:00'],
+ river:['foot','On foot — the river','Vulkan → Gr\u00fcnerl\u00f8kka · 15:05 until you\u2019re done']};
 
-function dirUrl(a,b){const p=new URLSearchParams();p.set('api','1');
+function dirUrl(a,b,mode){const p=new URLSearchParams();p.set('api','1');
  p.set('origin',a.q);if(a.pid)p.set('origin_place_id',a.pid);
  p.set('destination',b.q);if(b.pid)p.set('destination_place_id',b.pid);
- p.set('travelmode','walking');return 'https://www.google.com/maps/dir/?'+p.toString();}
+ p.set('travelmode',mode==='foot'?'walking':'transit');
+ return 'https://www.google.com/maps/dir/?'+p.toString();}
 function pinUrl(s){const p=new URLSearchParams();p.set('api','1');p.set('query',s.q);
  if(s.pid)p.set('query_place_id',s.pid);return 'https://www.google.com/maps/search/?'+p.toString();}
 function fullRouteUrl(){const p=new URLSearchParams();p.set('api','1');
  p.set('origin',STOPS[0].q);p.set('destination',STOPS[STOPS.length-1].q);
  p.set('waypoints',STOPS.slice(1,-1).map(s=>s.q).join('|'));
- p.set('travelmode','walking');return 'https://www.google.com/maps/dir/?'+p.toString();}
+ p.set('travelmode','transit');return 'https://www.google.com/maps/dir/?'+p.toString();}
 
-const I_WALK='<svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M11 21l1.5-6-3-2.5V8l4-1.5 3 3 3 1"/><path d="M9.5 12.5L7 16l-2 5"/></svg>';
+const I_BUS='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 11h16M7 20l1.5-4M17 20l-1.5-4"/><circle cx="8" cy="13.5" r=".6"/><circle cx="16" cy="13.5" r=".6"/></svg>';
+const I_FOOT='<svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M11 21l1.5-6-3-2.5V8l4-1.5 3 3 3 1"/><path d="M9.5 12.5L7 16l-2 5"/></svg>';
+const I_TRAM='<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M12 3V1M8 20l1.5-3M16 20l-1.5-3"/></svg>';
 const I_PIN='<svg viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="11" r="2.5"/></svg>';
-const JUMP='<svg class="seg-j" viewBox="0 0 60 20" preserveAspectRatio="none" aria-hidden="true">'
- +'<path d="M2 4 L10 4 L10 8 C10 14 24 17 40 18 L58 18" fill="none" stroke="rgba(10,24,38,.2)" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const MODEI={bus:I_BUS,foot:I_FOOT,tram:I_TRAM};
 
 function buildTimeline(){
  const wrap=document.getElementById('timeline');let seg=null;
  STOPS.forEach((s,i)=>{
-  if(s.seg!==seg){seg=s.seg;const w=SEGS[seg][0].split(' ');
-   const h=document.createElement('div');h.className='seg';
-   h.innerHTML='<div class="seg-r"><div class="seg-n">'+w[0]+' <i>'+w.slice(1).join(' ')+'</i></div>'
-     +JUMP+'<div class="seg-t">'+SEGS[seg][1]+'</div></div>';
+  if(s.seg!==seg){seg=s.seg;const S=SEGS[seg];
+   const h=document.createElement('div');h.className='seg s-'+S[0];
+   h.innerHTML='<span class="seg-chip">'+(S[0]==='bus'?'Bus':S[0]==='tram'?'Tram':'Walk')+'</span>'
+     +'<div class="seg-n">'+S[1]+'</div><div class="seg-t">'+S[2]+'</div>';
    wrap.appendChild(h);}
-  if(i>0){const leg=document.createElement('div');leg.className='leg';
-   leg.innerHTML='<a href="'+dirUrl(STOPS[i-1],s)+'" target="_blank" rel="noopener">'+I_WALK+s.legTxt+'</a>'
-     +(s.legNote?'<span>'+s.legNote+'</span>':'');
+  if(i>0){const leg=document.createElement('div');leg.className='leg m-'+s.mode;
+   leg.innerHTML='<div class="leg-in"><a href="'+dirUrl(STOPS[i-1],s,s.mode)+'" target="_blank" rel="noopener">'
+     +MODEI[s.mode]+s.legTxt+'</a><span class="leg-mode">'+s.legMode+'</span></div>'
+     +(s.legNote?'<div class="leg-note">'+s.legNote+'</div>':'');
    wrap.appendChild(leg);}
-  const tr=TRACK[s.track];
   const c=document.createElement('article');
-  c.className='stop'+(s.track!=='B'?' t'+s.track:'');c.id='stop-'+s.n;
+  c.className='stop n-'+s.mode+(s.interchange?' interchange':'');c.id='stop-'+s.n;
   let menu='';
   if(s.menu)menu=s.menu.map(m=>'<div class="opt"><h4>'+m.name
     +(m.pick?'<span class="pick">Take this</span>':'')+'</h4><div class="meta">'+m.meta+'</div>'
     +'<p class="why">'+m.why+'</p><a class="mini" href="'+pinUrl(m)+'" target="_blank" rel="noopener">'
     +I_PIN+' Open in Maps</a></div>').join('');
-  let split='';
-  if(s.split)split='<div class="split">'+s.split.map(x=>'<div class="s'+x[0]+'"><h5>'+x[1]+'</h5><p>'+x[2]+'</p></div>').join('')+'</div>';
   let stats='';
   if(s.stats)stats='<div class="stats">'+s.stats.map(x=>'<div><div class="sv">'+x[0]+'</div><div class="sl">'+x[1]+'</div></div>').join('')+'</div>';
-  c.innerHTML='<div class="s-head"><div class="s-num">'+s.n+'</div><div class="s-meta">'
-   +'<div class="s-time">'+s.t+' · '+s.dur+' · '+s.kind
-   +' <span class="tag '+tr[1]+'">'+tr[0]+'</span>'+(s.free?'<span class="tag free">Free</span>':'')+'</div>'
+  c.innerHTML='<div class="s-top"><div class="s-time"><span class="hh">'+s.t+'</span><span class="dur">'+s.dur+'</span></div>'
+   +'<div class="s-meta"><div class="s-kind">'+s.kind
+   +(s.free?'<span class="tag free">Free</span>':'')
+   +(s.n===2||s.n===3?'<span class="tag pay">Ticket</span>':'')+'</div>'
    +'<h3 class="s-name">'+s.name+'</h3><div class="s-addr">'+s.addr+'</div>'
    +'<div class="s-hours">'+s.hours+'</div></div></div>'
-   +'<p class="s-body">'+s.body+'</p>'+split
-   +(s.order?'<div class="s-order"><div class="o-l">What to get</div><p>'+s.order+'</p></div>':'')
+   +'<p class="s-body">'+s.body+'</p>'
+   +(s.order?'<div class="s-order"><div class="o-l">What to do here</div><p>'+s.order+'</p></div>':'')
    +stats+menu+(s.note?'<p class="s-note">'+s.note+'</p>':'')
    +'<div class="s-acts">'
-   +(i>0?'<a class="act primary" href="'+dirUrl(STOPS[i-1],s)+'" target="_blank" rel="noopener">'+I_WALK+' Route from '+STOPS[i-1].n+'</a>':'')
+   +(i>0?'<a class="act primary" href="'+dirUrl(STOPS[i-1],s,s.mode)+'" target="_blank" rel="noopener">'
+     +MODEI[s.mode]+' Route from '+STOPS[i-1].n+'</a>':'')
    +'<a class="act ghost" href="'+pinUrl(s)+'" target="_blank" rel="noopener">'+I_PIN+' Open in Maps</a></div>';
   wrap.appendChild(c);});
 
- const leg=document.createElement('div');leg.className='leg';
- leg.innerHTML='<a href="'+dirUrl(STOPS[13],HOME)+'" target="_blank" rel="noopener">'+I_WALK+'12 min · 850 m</a><span>back to Hobo</span>';
+ const leg=document.createElement('div');leg.className='leg m-tram';
+ leg.innerHTML='<div class="leg-in"><a href="'+dirUrl(STOPS[11],HOME,'transit')+'" target="_blank" rel="noopener">'
+  +I_TRAM+'Tram · ~15 min</a><span class="leg-mode">11 / 12 / 13</span></div>'
+  +'<div class="leg-note">Any of the three from <b>Schous plass</b> or <b>Olaf Ryes plass</b> down Thorvald Meyers gate to <b>Jernbanetorget</b>, then three minutes on foot to the door. Same 24-hour ticket you bought at breakfast \u2014 no need to buy anything again.</div>';
  wrap.appendChild(leg);
 
- const fa=document.createElement('article');fa.className='stop';fa.id='stop-fa';
- fa.innerHTML='<div class="s-head"><div class="s-num" style="background:#526A7E">★</div><div class="s-meta">'
-  +'<div class="s-time">Anytime 10:00–22:00 · Free agent <span class="tag n">Together</span></div>'
-  +'<h3 class="s-name">Vaffelvogna</h3>'
-  +'<div class="s-addr">Karl Johans gate 8 — <strong>fifty metres from your hotel door</strong></div>'
-  +'<div class="s-hours">Daily <b>10:00–22:00</b> · about NOK 89</div></div></div>'
-  +'<p class="s-body">On whether Haralds is really the best waffle: it\u2019s very good, but it was founded by a Swede who started selling out of his bedroom window, it\u2019s a modern favourite rather than an institution, and it\u2019s 2.5 km north. <strong>Vaffelvogna rates higher at 4.8 and is a cart</strong> — the traditional Norwegian format — and it sits directly outside Hobo.</p>'
-  +'<div class="s-order"><div class="o-l">What to get</div><p>The classic: brunost, raspberry jam, sour cream. Or ask for No. 5 — butter and brown cheese. Reviewers call it pricey for the size, which is true of everything in this city.</p></div>'
-  +'<div class="stats"><div><div class="sv">4.8</div><div class="sl">Rating</div></div>'
-  +'<div><div class="sv">373</div><div class="sl">Reviews</div></div>'
-  +'<div><div class="sv">50 m</div><div class="sl">From bed</div></div></div>'
-  +'<p class="s-note">Grab it walking home from dinner. Open until ten, and you pass the cart to reach your room.</p>'
-  +'<div class="s-acts"><a class="act ghost" href="'
-  +pinUrl({q:'Vaffelvogna, Karl Johans gate 8, Oslo',pid:'ChIJe02rnHtvQUYRofhlojWEgJQ'})
-  +'" target="_blank" rel="noopener">'+I_PIN+' Open in Maps</a></div>';
- wrap.appendChild(fa);
+ const fin=document.createElement('article');fin.className='stop n-tram';fin.id='stop-fin';
+ fin.innerHTML='<div class="s-top"><div class="s-time"><span class="hh">19:50</span><span class="dur">Done</span></div>'
+  +'<div class="s-meta"><div class="s-kind">Home <span class="tag">Last night</span></div>'
+  +'<h3 class="s-name">Hobo</h3><div class="s-addr">Dronningens gate 23–25</div>'
+  +'<div class="s-hours">Alarms at <b>03:55</b></div></div></div>'
+  +'<p class="s-body">Bags packed tonight, not at four in the morning. Three things before you sleep: <strong>ask the desk for an express check-out</strong> (their window doesn\u2019t open until 06:00 and you leave at 04:25), <strong>check tomorrow\u2019s first Flytoget in the app</strong>, and put the tax-free forms and both passports somewhere you can reach without opening a bag.</p>'
+  +'<p class="s-note">You landed here on the 11th at nine at night and you leave before dawn on the 14th. Two days. You did the fjord, the fortress, the shops, two polar ships, the oldest building in the city and the neighbourhood everyone actually lives in. That\u2019s a good haul for two days.</p>'
+  +'<div class="s-acts"><a class="act ghost" href="'+pinUrl(HOME)+'" target="_blank" rel="noopener">'+I_PIN+' Open in Maps</a></div>';
+ wrap.appendChild(fin);
 }
 
 let map=null,markers={},bounds=null;
@@ -712,21 +868,28 @@ function buildMap(){
  map=L.map('map',{scrollWheelZoom:false});
  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
   {subdomains:'abcd',maxZoom:20,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
- const pts=STOPS.map(s=>[s.lat,s.lon]);
- L.polyline(pts,{color:'#FFFFFF',weight:7,opacity:.95}).addTo(map);
- L.polyline(pts,{color:'#073757',weight:2.8,opacity:.9,dashArray:'7 6'}).addTo(map);
+ const COL={bus:'#C8102E',foot:'#2B3A55',tram:'#00706A'};
+ const DASH={bus:null,foot:'2 9',tram:'14 8'};
+ for(let i=1;i<STOPS.length;i++){
+  const a=STOPS[i-1],b=STOPS[i],m=b.mode;
+  L.polyline([[a.lat,a.lon],[b.lat,b.lon]],{color:'#FFFFFF',weight:8,opacity:.95}).addTo(map);
+  L.polyline([[a.lat,a.lon],[b.lat,b.lon]],
+   {color:COL[m],weight:4,opacity:.92,dashArray:DASH[m],lineCap:'round'}).addTo(map);}
+ const last=STOPS[STOPS.length-1];
+ L.polyline([[last.lat,last.lon],[59.9114,10.7471]],{color:'#FFFFFF',weight:8,opacity:.95}).addTo(map);
+ L.polyline([[last.lat,last.lon],[59.9114,10.7471]],
+  {color:COL.tram,weight:4,opacity:.92,dashArray:'14 8',lineCap:'round'}).addTo(map);
  STOPS.forEach((s,i)=>{
-  const cls=s.track==='M'?'m':s.track==='O'?'o':s.track==='S'?'s':'';
-  const inner=s.track==='S'?'<span>'+s.n+'</span>':s.n;
-  const icon=L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],
-   html:'<div class="mk '+cls+'" data-n="'+s.n+'">'+inner+'</div>'});
-  const m=L.marker([s.lat,s.lon],{icon:icon,title:s.n+'. '+s.name}).addTo(map);
-  m.bindPopup('<div class="pop-n">Stop '+s.n+' · '+s.t+' · '+TRACK[s.track][0]+'</div>'
+  const cls=s.mode==='bus'?'b':s.mode==='tram'?'t':'';
+  const icon=L.divIcon({className:'',iconSize:[27,27],iconAnchor:[13,13],
+   html:'<div class="mk '+cls+'" data-n="'+s.n+'">'+s.n+'</div>'});
+  const mk=L.marker([s.lat,s.lon],{icon:icon,title:s.n+'. '+s.name}).addTo(map);
+  mk.bindPopup('<div class="pop-n">Stop '+s.n+' \u00b7 '+s.t+' \u00b7 '+(s.legMode||'Start')+'</div>'
    +'<div class="pop-t">'+s.name+'</div>'
-   +(i>0?'<a class="pop-a" href="'+dirUrl(STOPS[i-1],s)+'" target="_blank" rel="noopener">Walk here</a>':'')
-   +'<a class="pop-b" href="#stop-'+s.n+'">Details</a>',{maxWidth:255});
-  m.on('click',()=>select(s.n,false));markers[s.n]=m;});
- bounds=L.latLngBounds(pts);map.fitBounds(bounds,{padding:[34,34]});
+   +(i>0?'<a class="pop-a" href="'+dirUrl(STOPS[i-1],s,s.mode)+'" target="_blank" rel="noopener">Route here</a>':'')
+   +'<a class="pop-b" href="#stop-'+s.n+'">Details</a>',{maxWidth:250});
+  mk.on('click',()=>select(s.n,false));markers[s.n]=mk;});
+ bounds=L.latLngBounds(STOPS.map(s=>[s.lat,s.lon]));map.fitBounds(bounds,{padding:[32,32]});
  map.on('click',()=>map.scrollWheelZoom.enable());
 }
 
@@ -734,18 +897,18 @@ function select(n,scroll){
  const s=STOPS.find(x=>x.n===n),i=STOPS.indexOf(s);
  document.querySelectorAll('.mk').forEach(e=>e.classList.toggle('on',+e.dataset.n===n));
  document.querySelectorAll('.stop').forEach(c=>c.classList.toggle('on',c.id==='stop-'+n));
- document.getElementById('barLab').textContent='Stop '+n+' of 14 · '+s.t+' · '+TRACK[s.track][0];
+ document.getElementById('barLab').textContent='Stop '+n+' of 12 \u00b7 '+s.t+' \u00b7 '+(s.legMode||'On foot');
  document.getElementById('barName').textContent=s.name;
- document.getElementById('barGo').href=i>0?dirUrl(STOPS[i-1],s):pinUrl(s);
+ document.getElementById('barGo').href=i>0?dirUrl(STOPS[i-1],s,s.mode):pinUrl(s);
  document.getElementById('mapHint').textContent=s.name;
  const pct=(i/(STOPS.length-1))*100;
- document.getElementById('pisteDone').style.width=pct+'%';
- document.getElementById('skier').style.left=pct+'%';
+ document.getElementById('trackDone').style.width=pct+'%';
+ document.getElementById('car').style.left=pct+'%';
  if(scroll){const el=document.getElementById('stop-'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
 }
 function nowStop(){const d=new Date();
  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
- if(day!=='2026-08-12')return 1;
+ if(day!=='2026-08-13')return 1;
  const hm=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
  let p=1;STOPS.forEach(s=>{if(s.t<=hm)p=s.n;});return p;}
 function tick(){document.getElementById('vClock').textContent=
@@ -753,17 +916,17 @@ function tick(){document.getElementById('vClock').textContent=
 async function weather(){
  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=59.9114&longitude=10.7471'
   +'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset'
-  +'&timezone=Europe%2FOslo&start_date=2026-08-12&end_date=2026-08-12');
+  +'&timezone=Europe%2FOslo&start_date=2026-08-13&end_date=2026-08-13');
   if(!r.ok)throw 0;const d=(await r.json()).daily;
   const rain=d.precipitation_probability_max?d.precipitation_probability_max[0]:null;
-  document.getElementById('vTemp').textContent=Math.round(d.temperature_2m_max[0])+'° / '
-   +Math.round(d.temperature_2m_min[0])+'°'+(rain!=null&&rain>=30?'  ☂'+rain+'%':'');
+  document.getElementById('vTemp').textContent=Math.round(d.temperature_2m_max[0])+'\u00b0 / '
+   +Math.round(d.temperature_2m_min[0])+'\u00b0'+(rain!=null&&rain>=30?'  \u2602'+rain+'%':'');
   document.getElementById('vSun').textContent=d.sunset[0].slice(11,16);
- }catch(e){document.getElementById('vTemp').textContent='—';
-  document.getElementById('vSun').textContent='~21:05';}}
+ }catch(e){document.getElementById('vTemp').textContent='\u2014';
+  document.getElementById('vSun').textContent='~21:00';}}
 
 buildTimeline();buildMap();
-document.getElementById('btnFit').addEventListener('click',()=>{if(map&&bounds)map.fitBounds(bounds,{padding:[34,34]});});
+document.getElementById('btnFit').addEventListener('click',()=>{if(map&&bounds)map.fitBounds(bounds,{padding:[32,32]});});
 document.getElementById('btnNow').addEventListener('click',()=>{const n=nowStop();select(n,true);
  if(map&&markers[n]){map.setView(markers[n].getLatLng(),16);markers[n].openPopup();}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#stop-"]');if(!a)return;
