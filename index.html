@@ -4,901 +4,771 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Oslo 13.08">
-<meta name="theme-color" content="#FCFBF7">
-<meta name="description" content="Oslo, Thursday 13 August 2026. Two polar ships west, then the whole afternoon in Grünerløkka and the Haus quarter. Nine stops, 3.4 km on foot, home by eight.">
-<title>Oslo — Thu 13 August · the line</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2316181D'/><path d='M22 76 L46 76 L46 40 L78 40' stroke='%23E4002B' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='22' cy='76' r='8' fill='%23FCFBF7'/><circle cx='78' cy='40' r='8' fill='%23FCFBF7'/></svg>">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NICLESS">
+<meta name="theme-color" content="#EFEDE6">
+<title>NICLESS</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='none' stroke='%2314140F' stroke-width='9'/><circle cx='50' cy='50' r='16' fill='%23E0322D'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Martian+Mono:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════════════════════════════════════════
-   OSLO · 13.08 · THE LINE
-   Colour = mode. Never colour alone: every leg also
-   carries a written mode label, a glyph, and its own
-   dash pattern. Works in greyscale, works colourblind.
-   ═══════════════════════════════════════════════════ */
 :root{
-  --paper:#FCFBF7; --card:#FFFFFF; --wash:#F2F0E9;
-  --ink:#16181D;   /* 16.8:1 on card */
-  --ink-2:#464C58; /* 8.4:1 */
-  --ink-3:#6E7686; /* 4.7:1 */
-  --bus:#C8102E;    /* line 30 / 34 — Oslo buses */
-  --foot:#2B3A55;   /* on foot */
-  --tram:#00706A;   /* trams 11 12 13 */
-  --rail:#5B3F8C;   /* Flytoget — Friday */
-  --busfill:#FBECEE; --footfill:#EDF0F5; --tramfill:#E4F1F0; --railfill:#EFEAF6;
-  --rule:rgba(22,24,29,.14); --rule2:rgba(22,24,29,.07);
-  --lift:0 1px 2px rgba(22,24,29,.05),0 10px 26px rgba(22,24,29,.06);
+  --tin:#EFEDE6; --lid:#FBFAF6; --ink:#14140F; --ink-2:#6E6E63; --ink-3:#A3A197;
+  --rule:#D6D3C7; --rule-2:#C2BEAF;
+  --vital:#E0322D; --vital-w:rgba(224,50,45,.07); --vital-r:rgba(224,50,45,.24);
+  --held:#1C5D3A; --held-w:rgba(28,93,58,.09);
+  --amber:#B8791C; --amber-w:rgba(184,121,28,.10);
+  --shadow:0 2px 0 var(--rule-2), 0 10px 26px rgba(20,20,15,.09);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;background:var(--paper);-webkit-text-size-adjust:100%}
-body{font-family:'Barlow',-apple-system,BlinkMacSystemFont,sans-serif;
- background:var(--paper);color:var(--ink);max-width:560px;margin:0 auto;
- padding:0 14px calc(112px + env(safe-area-inset-bottom));
- -webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--bus);outline-offset:2px;border-radius:4px}
+html{background:var(--tin);scroll-behavior:smooth}
+body{font-family:'Archivo',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--tin);color:var(--ink);max-width:520px;margin:0 auto;min-height:100vh;
+  padding:0 16px calc(48px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+:focus-visible{outline:2.5px solid var(--vital);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.num{font-family:'Martian Mono',monospace;font-variant-numeric:tabular-nums}
+.lot{font-family:'Martian Mono',monospace;font-size:.5rem;font-weight:800;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3)}
 
-.mono{font-family:'Roboto Mono',ui-monospace,monospace}
+/* ═════ ARMED BANNER ═════ */
+#armed{display:none;position:sticky;top:0;z-index:70;margin:0 -16px 0;
+  background:var(--vital);color:#fff;padding:9px 16px;
+  box-shadow:0 4px 14px rgba(224,50,45,.3)}
+#armed.on{display:block;animation:slideDown .3s}
+@keyframes slideDown{from{transform:translateY(-100%)}to{transform:none}}
+#armed .at{font-family:'Archivo Black',sans-serif;font-size:.72rem;
+  text-transform:uppercase;letter-spacing:-.01em}
+#armed .ab{font-family:'Martian Mono',monospace;font-size:.5rem;
+  color:rgba(255,255,255,.88);margin-top:3px;line-height:1.5}
 
-/* ── MASTHEAD ───────────────────────────── */
-.top{padding:calc(26px + env(safe-area-inset-top)) 0 0}
-.route-badge{display:inline-flex;align-items:center;gap:0;border-radius:6px;overflow:hidden;
- border:2px solid var(--ink);background:var(--ink)}
-.route-badge b{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.72rem;
- letter-spacing:.14em;text-transform:uppercase;color:var(--paper);padding:4px 9px}
-.route-badge i{font-style:normal;font-family:'Roboto Mono',monospace;font-weight:700;font-size:.72rem;
- background:var(--paper);color:var(--ink);padding:4px 9px}
-.wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:800;
- font-size:clamp(4.2rem,21vw,6rem);line-height:.8;letter-spacing:-.02em;margin:12px 0 0;
- text-transform:uppercase;color:var(--ink)}
-.wordmark em{font-style:normal;color:var(--bus)}
-.strap{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.02rem;
- letter-spacing:.02em;color:var(--ink-2);margin-top:8px;text-transform:uppercase}
-.dateline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
- margin-top:13px;padding-top:11px;border-top:2px solid var(--ink);
- font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.05em;
- text-transform:uppercase;color:var(--ink-3)}
-.dateline b{color:var(--ink);font-weight:700}
+/* ═════ HEADER ═════ */
+.topband{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(16px + env(safe-area-inset-top)) 0 12px}
+.mark{font-family:'Archivo Black',sans-serif;font-size:1.32rem;letter-spacing:-.045em;
+  line-height:1;text-transform:uppercase}
+.mark i{font-style:normal;color:var(--vital)}
+.livepill{display:flex;align-items:center;gap:6px;border:1.5px solid var(--ink);
+  border-radius:2px;padding:5px 9px;background:var(--lid)}
+.livepill .dot{width:5px;height:5px;border-radius:50%;background:var(--held);
+  animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+#hdrTick{font-family:'Martian Mono',monospace;font-size:.56rem;font-weight:800}
 
-.live{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);
- border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:13px;box-shadow:var(--lift)}
-.live div{background:var(--card);padding:11px 6px;text-align:center}
-.live .lab{font-family:'Roboto Mono',monospace;font-size:.51rem;letter-spacing:.14em;
- text-transform:uppercase;color:var(--ink-3)}
-.live .val{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.14rem;
- margin-top:4px;color:var(--ink)}
+/* ═════ LID ═════ */
+.lidwrap{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 0 4px}
+#lidSvg{width:min(300px,80vw);height:auto;display:block}
+.knurl line{stroke:var(--rule-2);stroke-width:2;stroke-linecap:round}
+.knurl line.on{stroke:var(--ink);stroke-width:2.6}
+.ring-track{fill:none;stroke:var(--rule);stroke-width:9}
+.ring-fill{fill:none;stroke:var(--held);stroke-width:9;
+  transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.disc{fill:var(--lid);stroke:var(--rule-2);stroke-width:1.5}
+.emboss{fill:none;stroke:#fff;stroke-width:2;opacity:.9}
+.lidface{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;pointer-events:none;text-align:center}
+#lidDays{font-family:'Archivo Black',sans-serif;font-size:4.5rem;line-height:.82;
+  letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.lidunit{font-family:'Martian Mono',monospace;font-size:.5rem;font-weight:800;
+  letter-spacing:.2em;color:var(--ink-2);margin-top:9px}
+#lidClock{font-family:'Martian Mono',monospace;font-size:.7rem;font-weight:600;
+  margin-top:11px;border-top:1.5px solid var(--ink);padding-top:7px;min-width:118px}
+.phasebar{display:flex;align-items:center;gap:9px;width:100%;margin:14px 0 4px}
+.phasebar .ln{flex:1;height:1.5px;background:var(--ink)}
+#phase{font-family:'Martian Mono',monospace;font-size:.55rem;font-weight:800;letter-spacing:.16em}
+#nextUp{font-family:'Martian Mono',monospace;font-size:.53rem;font-weight:600;
+  color:var(--ink-2);text-align:center;margin-top:9px}
 
-/* ── CARD ───────────────────────────────── */
-.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;
- margin-top:12px;box-shadow:var(--lift)}
-.kicker{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.72rem;
- letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
- display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
-.kicker em{font-style:normal;color:var(--bus);text-align:right;font-family:'Roboto Mono',monospace;
- font-size:.63rem;letter-spacing:.03em;font-weight:500}
+/* ═════ ACTIONS ═════ */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0 9px}
+.act{border:2px solid var(--ink);border-radius:3px;background:var(--lid);color:var(--ink);
+  cursor:pointer;padding:15px 10px 13px;text-align:left;box-shadow:0 3px 0 var(--ink);
+  transition:transform .08s,box-shadow .08s;display:flex;flex-direction:column;gap:5px;font-family:inherit}
+.act:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.act .ak{font-family:'Archivo Black',sans-serif;font-size:.95rem;letter-spacing:-.025em;
+  text-transform:uppercase;line-height:1}
+.act .as{font-family:'Martian Mono',monospace;font-size:.5rem;font-weight:600;
+  color:var(--ink-2);line-height:1.5}
+.act.red{background:var(--vital);border-color:var(--vital);color:#fff;box-shadow:0 3px 0 #9c1e1a}
+.act.red .as{color:rgba(255,255,255,.82)}
+.act.red:active{box-shadow:0 0 0 #9c1e1a}
+.act.live{background:var(--held);border-color:var(--held);color:#fff;box-shadow:0 3px 0 #0d3a23}
+.act.live .as{color:rgba(255,255,255,.82)}
+.act.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+.act.amber{background:var(--amber);border-color:var(--amber);color:#fff;box-shadow:0 3px 0 #7d5112}
+.act.amber .as{color:rgba(255,255,255,.85)}
+.act.amber:active{box-shadow:0 0 0 #7d5112}
 
-/* ── SIGNATURE: THE STRIP DIAGRAM ───────── */
-#stripCard{padding:15px 13px 13px}
-#strip{width:100%;height:196px;display:block}
-.stripnote{font-size:.72rem;color:var(--ink-3);text-align:center;margin-top:8px;line-height:1.5}
+/* ═════ PANELS ═════ */
+.panel{background:var(--lid);border:2px solid var(--ink);border-radius:3px;
+  margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:12px 14px 10px;border-bottom:2px solid var(--ink)}
+.ptitle{font-family:'Archivo Black',sans-serif;font-size:.9rem;letter-spacing:-.02em;
+  text-transform:uppercase;line-height:1}
+.pmeta{font-family:'Martian Mono',monospace;font-size:.5rem;font-weight:600;
+  color:var(--ink-2);letter-spacing:.05em;white-space:nowrap}
+.pbody{padding:12px 14px 14px}
+.subhead{font-family:'Martian Mono',monospace;font-size:.5rem;font-weight:800;
+  letter-spacing:.15em;color:var(--ink-2);text-transform:uppercase;
+  padding-bottom:7px;border-bottom:1.5px solid var(--ink);margin-bottom:4px}
 
-/* ── MODE KEY ───────────────────────────── */
-.key{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.key div{display:flex;align-items:center;gap:8px;font-size:.73rem;font-weight:600;color:var(--ink-2);
- border:1.5px solid var(--rule);border-radius:8px;padding:7px 9px}
-.key .swatch{flex:0 0 auto;width:26px;height:0;border-top-width:4px;border-top-style:solid;border-radius:2px}
-.key .kb{border-top-color:var(--bus);border-top-style:solid}
-.key .kf{border-top-color:var(--foot);border-top-style:dotted;border-top-width:5px}
-.key .kt{border-top-color:var(--tram);border-top-style:dashed}
-.key .kr{border-top-color:var(--rail);border-top-style:double;border-top-width:6px}
+/* ═════ THE CONTRACT ═════ */
+#contract{border-width:2.5px}
+#contract .phead{background:var(--ink)}
+#contract .ptitle{color:var(--tin)}
+#contract .pmeta{color:var(--rule)}
+.ctxt{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.06rem;line-height:1.55;
+  text-align:center;padding:4px 2px 14px;font-weight:600}
+.ctxt em{color:var(--vital);font-style:italic}
+.wits{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:4px}
+.wit{border:1.5px solid var(--rule-2);border-radius:2px;padding:10px 10px 9px;background:var(--tin)}
+.witn{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.22rem;font-weight:600;
+  font-style:italic;line-height:1;margin-bottom:5px}
+.witr{font-family:'Martian Mono',monospace;font-size:.44rem;font-weight:800;
+  letter-spacing:.11em;color:var(--ink-3);text-transform:uppercase}
+.witl{font-size:.7rem;line-height:1.4;color:var(--ink-2);margin-top:7px;
+  padding-top:6px;border-top:1px solid var(--rule);font-style:italic}
+.sigline{margin-top:13px;padding-top:11px;border-top:2.5px solid var(--ink);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sigL{flex:1}
+.signame{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;
+  font-style:italic;font-weight:600;line-height:1;border-bottom:1.5px solid var(--ink);
+  padding-bottom:4px;margin-bottom:5px}
+.sigcap{font-family:'Martian Mono',monospace;font-size:.44rem;font-weight:800;
+  letter-spacing:.11em;color:var(--ink-3)}
+.sigR{text-align:right}
+.sigR .sd{font-family:'Martian Mono',monospace;font-size:.62rem;font-weight:800}
 
-/* ── MAP ────────────────────────────────── */
-#mapCard{padding:15px 13px 13px}
-#map{height:380px;border-radius:10px;background:var(--wash);z-index:1}
-.leaflet-container{font-family:'Barlow',sans-serif;background:var(--wash)}
-.leaflet-control-attribution{background:rgba(255,255,255,.9)!important;color:var(--ink-3)!important;font-size:9px!important}
-.leaflet-control-attribution a{color:var(--bus)!important}
-.leaflet-bar a{background:#fff!important;color:var(--ink)!important;border-color:var(--rule)!important}
-.leaflet-popup-content-wrapper{background:#fff;color:var(--ink);border-radius:9px;
- border:1px solid var(--rule);box-shadow:0 8px 22px rgba(22,24,29,.2)}
-.leaflet-popup-content{margin:11px 13px;font-size:.79rem;line-height:1.45}
-.pop-n{font-family:'Roboto Mono',monospace;font-size:.58rem;letter-spacing:.08em;
- text-transform:uppercase;color:var(--bus)}
-.pop-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.08rem;
- margin:3px 0 9px;line-height:1.12;color:var(--ink)}
-.pop-a{display:inline-flex;align-items:center;gap:5px;background:var(--ink);color:#fff;border-radius:7px;
- padding:7px 11px;font-size:.7rem;font-weight:700;text-decoration:none;margin-right:5px}
-.pop-b{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--rule);color:var(--ink-2);
- border-radius:7px;padding:7px 11px;font-size:.7rem;font-weight:700;text-decoration:none}
-.mk{display:flex!important;align-items:center;justify-content:center;width:27px;height:27px;
- border-radius:50%;background:var(--card);color:var(--ink);border:3.5px solid var(--foot);
- box-shadow:0 2px 6px rgba(22,24,29,.3);font-family:'Roboto Mono',monospace;
- font-weight:700;font-size:12px;line-height:1;transition:transform .18s}
-.mk.b{border-color:var(--bus)} .mk.t{border-color:var(--tram)}
-.mk.on{transform:scale(1.32);box-shadow:0 0 0 5px rgba(200,16,46,.22),0 2px 7px rgba(22,24,29,.35)}
-.maprow{display:flex;gap:7px;margin-top:11px}
-.mbtn{flex:1;background:var(--card);border:1.5px solid var(--rule);color:var(--ink-2);border-radius:8px;
- padding:10px;font-family:'Barlow',sans-serif;font-size:.72rem;font-weight:700;cursor:pointer;transition:.18s}
-.mbtn:hover{border-color:var(--bus);color:var(--bus);background:var(--busfill)}
-#mapFail{display:none;padding:24px 14px;text-align:center;color:var(--ink-2);font-size:.82rem;line-height:1.6}
-#mapFail a{color:var(--bus);font-weight:700}
+/* ═════ CHECK-IN ═════ */
+.ci{padding:2px 0}
+.ciq{font-size:.83rem;font-weight:600;margin-bottom:8px;line-height:1.35}
+.cirow{display:grid;gap:7px;margin-bottom:14px}
+.cirow.c3{grid-template-columns:repeat(3,1fr)}
+.cirow.c2{grid-template-columns:repeat(2,1fr)}
+.cirow.c4{grid-template-columns:repeat(4,1fr)}
+.opt{border:1.5px solid var(--rule-2);background:var(--tin);border-radius:2px;
+  padding:10px 5px;font-family:'Martian Mono',monospace;font-size:.5rem;font-weight:800;
+  letter-spacing:.03em;color:var(--ink-2);cursor:pointer;text-align:center;
+  transition:all .15s;line-height:1.35}
+.opt:active{transform:translateY(1px)}
+.opt.sel{background:var(--ink);border-color:var(--ink);color:var(--tin)}
+.opt.sel.bad{background:var(--vital);border-color:var(--vital)}
+.opt.sel.good{background:var(--held);border-color:var(--held)}
+#ciNote{width:100%;font-family:'Archivo',sans-serif;font-size:.82rem;color:var(--ink);
+  background:var(--tin);border:1.5px solid var(--rule-2);border-radius:2px;
+  padding:10px;resize:vertical;min-height:62px;line-height:1.45}
+.btn{width:100%;border:2px solid var(--ink);background:var(--ink);color:var(--tin);
+  font-family:'Archivo Black',sans-serif;font-size:.78rem;text-transform:uppercase;
+  padding:13px;border-radius:3px;cursor:pointer;margin-top:10px}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--rule-2);margin-top:7px}
+.cidone{text-align:center;padding:6px 0 2px}
+.cidone .dk{font-family:'Archivo Black',sans-serif;font-size:1rem;color:var(--held);
+  text-transform:uppercase;letter-spacing:-.02em}
+.cidone .db{font-family:'Martian Mono',monospace;font-size:.5rem;color:var(--ink-2);
+  margin-top:7px;line-height:1.6}
 
-/* ── GLANCE ─────────────────────────────── */
-.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);
- border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:12px}
-.glance div{background:var(--card);padding:12px 3px;text-align:center}
-.glance .g-n{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.4rem;
- line-height:1;color:var(--ink)}
-.glance .g-l{font-family:'Roboto Mono',monospace;font-size:.46rem;letter-spacing:.1em;
- text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+/* ═════ HISTORY STRIP ═════ */
+.strip{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:10px}
+.sq{width:calc((100% - 18px)/7);aspect-ratio:1;border:1.5px solid var(--rule-2);
+  border-radius:2px;background:var(--tin);position:relative}
+.sq.ok{background:var(--held);border-color:var(--held)}
+.sq.drink{background:var(--amber);border-color:var(--amber)}
+.sq.close{background:var(--vital);border-color:var(--vital)}
+.sq.today{outline:2px solid var(--ink);outline-offset:1px}
+.legend{display:flex;gap:11px;flex-wrap:wrap;font-family:'Martian Mono',monospace;
+  font-size:.44rem;font-weight:800;letter-spacing:.06em;color:var(--ink-3);
+  padding-top:9px;border-top:1px solid var(--rule)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:1px;
+  margin-right:4px;vertical-align:-1px;font-style:normal}
 
-/* ── SEGMENT HEADER ─────────────────────── */
-.seg{margin:32px 0 0;display:flex;align-items:center;gap:11px}
-.seg-chip{flex:0 0 auto;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.78rem;
- letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--foot);
- padding:5px 11px;border-radius:5px}
-.seg.s-bus .seg-chip{background:var(--bus)} .seg.s-tram .seg-chip{background:var(--tram)}
-.seg-n{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;
- letter-spacing:.01em;text-transform:uppercase;color:var(--ink);line-height:1.05;flex:1}
-.seg-t{font-family:'Roboto Mono',monospace;font-size:.58rem;letter-spacing:.03em;
- color:var(--ink-3);white-space:nowrap;text-align:right}
+/* ═════ THE RECORD ═════ */
+.att{padding:11px 0;border-bottom:1.5px solid var(--rule)}
+.att:last-child{border-bottom:0;padding-bottom:1px}
+.attrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px}
+.attn{font-family:'Archivo Black',sans-serif;font-size:.86rem;letter-spacing:-.02em}
+.attd{font-family:'Martian Mono',monospace;font-size:.52rem;font-weight:800;color:var(--ink-2)}
+.attbar{height:7px;background:var(--tin);border:1.5px solid var(--ink);border-radius:1px;
+  overflow:hidden;margin:6px 0}
+.attbar > i{display:block;height:100%}
+.attbar > i.ended{background:repeating-linear-gradient(45deg,var(--vital) 0 4px,#c92b26 4px 8px)}
+.attbar > i.live{background:var(--held);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 4px,transparent 4px 8px)}
+.attl{font-size:.75rem;line-height:1.5;color:var(--ink-2)}
+.attl b{color:var(--ink);font-weight:700}
+.scar{font-family:'Martian Mono',monospace;font-size:.48rem;font-weight:800;
+  color:var(--vital);letter-spacing:.08em;margin-top:6px}
 
-/* ── THE LINE (left gutter) ─────────────── */
-.leg{position:relative;padding:14px 0 14px 34px;margin-left:2px}
-.leg::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:5px;border-radius:3px}
-.leg.m-bus::before{background:var(--bus)}
-.leg.m-foot::before{background:repeating-linear-gradient(180deg,var(--foot) 0 5px,transparent 5px 11px)}
-.leg.m-tram::before{background:repeating-linear-gradient(180deg,var(--tram) 0 12px,transparent 12px 19px)}
-.leg-in{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
-.leg a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:var(--card);
- border:1.5px solid var(--rule);border-radius:99px;padding:7px 13px 7px 10px;font-size:.72rem;
- font-weight:700;color:var(--ink-2);transition:.18s}
-.leg a:hover,.leg a:active{border-color:var(--ink);color:var(--ink)}
-.leg svg{width:14px;height:14px;flex:0 0 auto}
-.m-bus .leg svg{stroke:var(--bus)} .m-foot .leg svg{stroke:var(--foot)} .m-tram .leg svg{stroke:var(--tram)}
-.leg svg{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.leg-mode{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.09em;
- text-transform:uppercase;font-weight:700;padding:3px 7px;border-radius:4px}
-.m-bus .leg-mode{background:var(--busfill);color:var(--bus)}
-.m-foot .leg-mode{background:var(--footfill);color:var(--foot)}
-.m-tram .leg-mode{background:var(--tramfill);color:var(--tram)}
-.leg-note{font-size:.75rem;color:var(--ink-3);line-height:1.5;margin-top:7px;width:100%}
-.leg-note b{color:var(--ink-2);font-weight:700}
+/* ═════ LEDGER ═════ */
+.factline{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:8px 0;border-bottom:1px solid var(--rule)}
+.factline:last-child{border-bottom:0;padding-bottom:0}
+.factline .fk{font-size:.83rem;font-weight:500}
+.factline .fv{font-family:'Martian Mono',monospace;font-size:.86rem;font-weight:800;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.factline.heavy{border-bottom-width:5px;border-bottom-color:var(--ink);margin-bottom:2px}
+.factline.big .fk{font-family:'Archivo Black',sans-serif;font-size:.95rem;
+  text-transform:uppercase;letter-spacing:-.02em}
+.factline.big .fv{font-size:1.5rem;letter-spacing:-.04em}
+.fv.green{color:var(--held)}
+.factnote{font-family:'Martian Mono',monospace;font-size:.5rem;color:var(--ink-3);
+  line-height:1.65;margin-top:11px;padding-top:9px;border-top:1px solid var(--rule)}
 
-/* ── STOP ───────────────────────────────── */
-.stop{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:14px;
- padding:15px 15px 15px 17px;margin-left:2px;box-shadow:var(--lift);scroll-margin-top:12px;transition:.22s}
-.stop.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink),var(--lift)}
-.stop::before{content:'';position:absolute;left:-14px;top:29px;width:15px;height:15px;border-radius:50%;
- background:var(--card);border:4px solid var(--foot);z-index:3}
-.stop.n-bus::before{border-color:var(--bus)} .stop.n-tram::before{border-color:var(--tram)}
-.stop.interchange::before{width:19px;height:19px;left:-16px;border-width:5px}
-.s-top{display:flex;gap:12px;align-items:flex-start}
-.s-time{flex:0 0 auto;text-align:center}
-.s-time .hh{font-family:'Roboto Mono',monospace;font-weight:700;font-size:1.02rem;
- letter-spacing:-.02em;color:var(--ink);display:block;line-height:1}
-.s-time .dur{font-family:'Roboto Mono',monospace;font-size:.53rem;color:var(--ink-3);
- display:block;margin-top:5px;letter-spacing:.03em}
-.s-meta{flex:1;min-width:0}
-.s-kind{font-family:'Roboto Mono',monospace;font-size:.55rem;letter-spacing:.13em;
- text-transform:uppercase;color:var(--ink-3);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.s-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.42rem;
- line-height:1.06;margin-top:5px;color:var(--ink)}
-.s-addr{font-size:.76rem;color:var(--ink-2);margin-top:5px;line-height:1.45}
-.s-hours{font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--ink-3);margin-top:4px}
-.s-hours b{color:var(--ink);font-weight:700}
-.tag{display:inline-flex;align-items:center;font-family:'Roboto Mono',monospace;font-weight:700;
- font-size:.51rem;letter-spacing:.09em;text-transform:uppercase;padding:3px 7px;border-radius:3px;
- background:var(--wash);color:var(--ink-2);border:1px solid var(--rule)}
-.tag.free{background:#E7F1EA;color:#155E38;border-color:rgba(21,94,56,.3)}
-.tag.pay{background:var(--busfill);color:var(--bus);border-color:rgba(200,16,46,.28)}
-.s-body{font-size:.87rem;line-height:1.62;color:var(--ink-2);margin-top:12px}
-.s-body strong{color:var(--ink);font-weight:700}
-.s-order{margin-top:11px;padding:10px 12px;border-radius:8px;background:var(--wash);
- border-left:3px solid var(--ink)}
-.s-order .o-l{font-family:'Roboto Mono',monospace;font-size:.51rem;letter-spacing:.14em;
- text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:5px}
-.s-order p{font-size:.83rem;line-height:1.55;color:var(--ink)}
-.s-note{margin-top:11px;font-size:.82rem;line-height:1.55;color:var(--ink-2);
- padding-left:11px;border-left:2px solid var(--rule)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);
- border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:11px}
-.stats div{background:#FAF9F5;padding:8px 4px;text-align:center}
-.stats .sv{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.02rem;line-height:1;color:var(--ink)}
-.stats .sl{font-family:'Roboto Mono',monospace;font-size:.44rem;letter-spacing:.09em;
- text-transform:uppercase;color:var(--ink-3);margin-top:4px}
-.s-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
-.act{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:99px;
- padding:9px 15px;font-size:.72rem;font-weight:700;border:1.5px solid transparent;transition:.15s}
-.act:active{transform:scale(.96)}
-.act.primary{background:var(--ink);color:#fff}
-.act.ticket{background:var(--bus);color:#fff}
-.act.ghost{border-color:var(--rule);color:var(--ink-2);background:var(--card)}
-.act.ghost:hover{border-color:var(--ink);color:var(--ink)}
-.act svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+/* ═════ BODY ═════ */
+.sys{padding:9px 0;border-bottom:1px solid var(--rule)}
+.sys:last-child{border-bottom:0}
+.sysrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sysname{font-size:.79rem;font-weight:600;line-height:1.3}
+.syspct{font-family:'Martian Mono',monospace;font-size:.55rem;font-weight:800;color:var(--ink-2)}
+.sysdone{color:var(--held)}
+.track{height:8px;background:var(--tin);border:1.5px solid var(--ink);border-radius:1px;overflow:hidden}
+.fill{height:100%;background:var(--held);transition:width 1s cubic-bezier(.2,.8,.2,1);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 4px,transparent 4px 8px)}
+.systime{font-family:'Martian Mono',monospace;font-size:.46rem;color:var(--ink-3);margin-top:4px}
+.dont{border:2.5px solid var(--vital);background:var(--vital-w);border-radius:2px;
+  padding:12px 13px 11px;margin-top:16px}
+.donthead{font-family:'Archivo Black',sans-serif;font-size:.86rem;color:var(--vital);
+  text-transform:uppercase;padding-bottom:8px;border-bottom:2.5px solid var(--vital);margin-bottom:2px}
+.dontitem{padding:9px 0;border-bottom:1.5px solid var(--vital-r);font-size:.81rem;
+  font-weight:500;line-height:1.45}
+.dontitem:last-child{border-bottom:0;padding-bottom:1px}
+.dontitem b{font-family:'Archivo Black',sans-serif;font-weight:400;display:block;margin-bottom:2px}
 
-/* ── OPTIONS ────────────────────────────── */
-.opt{padding:14px 0;border-top:1px solid var(--rule2)}
-.opt:first-child{border-top:none;padding-top:3px}
-.opt h4{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.06rem;
- color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.opt .pick{font-family:'Roboto Mono',monospace;font-weight:700;font-size:.48rem;letter-spacing:.11em;
- text-transform:uppercase;background:var(--ink);color:#fff;padding:4px 8px;border-radius:3px}
-.opt .meta{font-family:'Roboto Mono',monospace;font-size:.6rem;color:var(--ink-3);margin-top:5px;line-height:1.5}
-.opt .why{font-size:.84rem;line-height:1.6;color:var(--ink-2);margin-top:7px}
-.opt .why b{color:var(--ink);font-weight:700}
-.opt a.mini{display:inline-flex;align-items:center;gap:5px;margin-top:9px;text-decoration:none;
- border:1.5px solid var(--rule);border-radius:99px;padding:7px 12px;font-size:.69rem;font-weight:700;
- color:var(--ink);background:var(--card)}
-.opt a.mini svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+/* ═════ MARKS ═════ */
+.ms{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.ms:last-child{border-bottom:0}
+.msbox{flex:0 0 auto;width:17px;height:17px;border:1.5px solid var(--ink-3);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;font-size:.62rem;color:transparent;font-weight:800}
+.ms.hit .msbox{background:var(--held);border-color:var(--held);color:#fff}
+.msl{flex:1;font-size:.82rem;font-weight:500;color:var(--ink-3)}
+.ms.hit .msl{color:var(--ink);font-weight:600}
+.msx{font-family:'Martian Mono',monospace;font-size:.52rem;font-weight:800;color:var(--ink-3)}
+.ms.hit .msx{color:var(--held)}
 
-/* ── PROSE / SECTIONS ───────────────────── */
-.h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.85rem;
- letter-spacing:-.005em;text-transform:uppercase;margin:38px 0 0;line-height:1;color:var(--ink)}
-.h2 span{color:var(--bus)}
-.sub{font-size:.9rem;color:var(--ink-2);margin-top:8px;line-height:1.55}
-.fare{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
- padding:11px 0;border-top:1px solid var(--rule2)}
-.fare:first-child{border-top:none;padding-top:2px}
-.fare .fl{flex:1}
-.fare .fn{font-weight:700;font-size:.88rem;color:var(--ink)}
-.fare .fd{font-size:.76rem;color:var(--ink-3);margin-top:3px;line-height:1.5}
-.fare .fp{flex:0 0 auto;font-family:'Roboto Mono',monospace;font-weight:700;font-size:.86rem;
- color:var(--ink);text-align:right;white-space:nowrap}
-.fare .fp small{display:block;font-size:.55rem;color:var(--ink-3);font-weight:400;margin-top:3px;letter-spacing:.05em}
-.warn{border-left:4px solid var(--foot);padding-left:13px;margin-top:16px}
-.warn:first-child{margin-top:0}
-.warn h4{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.82rem;
- letter-spacing:.06em;text-transform:uppercase;color:var(--foot)}
-.warn p{font-size:.85rem;line-height:1.6;color:var(--ink-2);margin-top:6px}
-.warn.red{border-left-color:var(--bus)} .warn.red h4{color:var(--bus)}
-.warn.rail{border-left-color:var(--rail)} .warn.rail h4{color:var(--rail)}
+/* ═════ HOLD ═════ */
+#holdCard{display:none;border-color:var(--held);box-shadow:0 3px 0 var(--held),var(--shadow)}
+#holdCard.show{display:block;animation:drop .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}
+#holdCard .phead{border-bottom-color:var(--held);background:var(--held-w)}
+#holdCard .ptitle{color:var(--held)}
+#holdClock{font-family:'Martian Mono',monospace;font-size:2.5rem;font-weight:800;
+  letter-spacing:-.05em;color:var(--held);line-height:1;text-align:center}
+#holdTask{font-size:.92rem;font-weight:600;line-height:1.45;text-align:center;
+  margin-top:12px;padding-top:12px;border-top:1.5px solid var(--rule)}
+#holdSub{font-family:'Martian Mono',monospace;font-size:.5rem;color:var(--ink-2);
+  text-align:center;margin-top:9px;line-height:1.6}
+.holdbar{height:5px;background:var(--tin);border:1.5px solid var(--held);
+  border-radius:1px;overflow:hidden;margin-top:13px}
+.holdbar > i{display:block;height:100%;background:var(--held);width:100%}
 
-/* ── DEPARTURE BOARD (Friday) ───────────── */
-.board{background:var(--ink);border-radius:14px;padding:16px 15px;margin-top:12px;color:#fff;
- box-shadow:var(--lift)}
-.board .bk{font-family:'Roboto Mono',monospace;font-size:.58rem;letter-spacing:.18em;
- text-transform:uppercase;color:#9AA3B4;display:flex;justify-content:space-between;gap:10px}
-.brow{display:grid;grid-template-columns:64px 1fr auto;gap:11px;align-items:baseline;
- padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
-.brow:nth-of-type(1){border-top:none}
-.brow .bt{font-family:'Roboto Mono',monospace;font-weight:700;font-size:1.05rem;color:#fff}
-.brow .bn{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.06rem;
- text-transform:uppercase;color:#fff;line-height:1.1}
-.brow .bd{font-size:.76rem;color:#B6BDCA;margin-top:4px;line-height:1.5}
-.brow .bd b{color:#fff;font-weight:700}
-.brow .bs{font-family:'Roboto Mono',monospace;font-size:.55rem;letter-spacing:.1em;
- text-transform:uppercase;color:#0F1115;background:#E8C547;padding:4px 7px;border-radius:3px;white-space:nowrap}
-.brow .bs.chk{background:#7FD1A6} .brow .bs.go{background:#fff}
-.board .bfoot{margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);
- font-size:.79rem;line-height:1.6;color:#C3C9D4}
-.board .bfoot b{color:#fff}
-.board a.bbtn{display:inline-flex;align-items:center;gap:6px;margin-top:11px;background:#fff;color:var(--ink);
- border-radius:99px;padding:9px 15px;font-size:.72rem;font-weight:700;text-decoration:none}
-.board a.bbtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round}
+/* ═════ OVERLAY ═════ */
+.ov{position:fixed;inset:0;z-index:95;background:var(--tin);display:none;
+  flex-direction:column;align-items:center;justify-content:center;padding:26px 22px;
+  text-align:center;overflow-y:auto}
+.ov.on{display:flex}
+#ovKick{font-family:'Martian Mono',monospace;font-size:.55rem;font-weight:800;
+  letter-spacing:.2em;color:var(--vital);margin-bottom:22px;opacity:0;animation:fu .4s .05s forwards}
+@keyframes fu{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.pouch{width:96px;height:60px;border-radius:26px/22px;background:#fff;border:2px solid var(--rule-2);
+  position:relative;box-shadow:0 8px 22px rgba(20,20,15,.16);flex:0 0 auto;
+  animation:pIn .34s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.pouch.kill{animation:pKill .5s .5s forwards cubic-bezier(.5,0,.75,0)}
+@keyframes pKill{to{opacity:0;transform:scale(.55) rotate(-9deg);filter:blur(5px)}}
+.strike{position:absolute;top:50%;left:-14px;width:calc(100% + 28px);height:5px;
+  background:var(--vital);transform:scaleX(0);transform-origin:left center;
+  animation:strk .3s .3s forwards cubic-bezier(.3,0,.2,1)}
+@keyframes strk{to{transform:scaleX(1)}}
+#ovVoice{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.62rem;line-height:1.3;
+  font-style:italic;font-weight:600;margin:32px 0 10px;opacity:0;
+  animation:fu .5s 1s forwards;max-width:17ch}
+#ovWho{font-family:'Martian Mono',monospace;font-size:.5rem;font-weight:800;
+  letter-spacing:.16em;color:var(--ink-3);opacity:0;animation:fu .4s 1.25s forwards}
+#ovLine{font-family:'Archivo Black',sans-serif;font-size:1.02rem;line-height:1.24;
+  letter-spacing:-.03em;margin:24px 0 18px;opacity:0;animation:fu .45s 1.5s forwards;max-width:22ch}
+#ovStats{width:100%;max-width:290px;opacity:0;animation:fu .45s 1.7s forwards}
+.fstat{display:flex;align-items:baseline;justify-content:space-between;padding:8px 0;
+  border-bottom:1.5px solid var(--ink)}
+.fstat:first-child{border-top:5px solid var(--ink)}
+.fstat .k{font-size:.79rem;font-weight:600}
+.fstat .v{font-family:'Martian Mono',monospace;font-size:1rem;font-weight:800;
+  color:var(--held);letter-spacing:-.03em}
+#ovClose{margin-top:24px;border:2px solid var(--ink);background:var(--ink);color:var(--tin);
+  font-family:'Archivo Black',sans-serif;font-size:.8rem;text-transform:uppercase;
+  padding:14px 32px;border-radius:3px;cursor:pointer;opacity:0;animation:fu .4s 1.95s forwards}
+#ovFoot{font-family:'Martian Mono',monospace;font-size:.48rem;color:var(--ink-3);
+  margin-top:14px;opacity:0;animation:fu .4s 2.15s forwards;line-height:1.6}
 
-footer{text-align:center;padding:34px 0 8px;color:var(--ink-3);font-size:.68rem;line-height:1.75}
-footer b{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:var(--ink);
- font-size:1rem;letter-spacing:.05em;display:block;margin-bottom:7px;text-transform:uppercase}
+/* drinking overlay variant */
+#dov{position:fixed;inset:0;z-index:96;background:var(--ink);color:var(--tin);display:none;
+  flex-direction:column;align-items:center;justify-content:center;padding:26px 22px;
+  text-align:center;overflow-y:auto}
+#dov.on{display:flex}
+#dov .dk{font-family:'Martian Mono',monospace;font-size:.55rem;font-weight:800;
+  letter-spacing:.2em;color:var(--vital);margin-bottom:20px}
+#dov .dh{font-family:'Archivo Black',sans-serif;font-size:1.28rem;line-height:1.2;
+  letter-spacing:-.035em;max-width:20ch;margin-bottom:22px}
+#dov .dwits{width:100%;max-width:300px;margin-bottom:20px}
+#dov .dw{display:flex;align-items:center;gap:11px;padding:10px 0;
+  border-bottom:1.5px solid rgba(255,255,255,.18);text-align:left}
+#dov .dw:last-child{border-bottom:0}
+#dov .dwn{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;font-style:italic;
+  font-weight:600;flex:0 0 78px}
+#dov .dwl{font-size:.76rem;line-height:1.4;color:rgba(255,255,255,.75);font-style:italic}
+#dov .dp{font-family:'Martian Mono',monospace;font-size:.53rem;line-height:1.75;
+  color:rgba(255,255,255,.65);max-width:30ch;margin-bottom:24px}
+#dov .dp b{color:#fff}
+#dov button{border:2px solid var(--tin);background:var(--tin);color:var(--ink);
+  font-family:'Archivo Black',sans-serif;font-size:.8rem;text-transform:uppercase;
+  padding:14px 32px;border-radius:3px;cursor:pointer;width:100%;max-width:300px}
+#dov button.g{background:transparent;color:rgba(255,255,255,.6);
+  border-color:rgba(255,255,255,.3);margin-top:9px;font-size:.66rem}
 
-/* ── STICKY BAR ─────────────────────────── */
-#bar{position:fixed;left:0;right:0;bottom:0;z-index:900;
- padding:0 14px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
-#barInner{max-width:532px;margin:0 auto;pointer-events:auto;background:rgba(252,251,247,.97);
- backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1.5px solid var(--rule);
- border-radius:14px;padding:8px 9px 10px 13px;box-shadow:0 -4px 24px rgba(22,24,29,.14)}
-#barTop{display:flex;align-items:center;gap:11px}
-#barTxt{flex:1;min-width:0}
-#barLab{font-family:'Roboto Mono',monospace;font-size:.5rem;letter-spacing:.12em;
- text-transform:uppercase;color:var(--ink-3)}
-#barName{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.02rem;
- margin-top:2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#barGo{flex:0 0 auto;background:var(--ink);color:#fff;border-radius:10px;padding:11px 15px;
- font-size:.73rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-#barGo:active{transform:scale(.96)}
-#barGo svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#track{position:relative;height:13px;margin:9px 3px 0}
-#trackLine{position:absolute;left:0;right:0;top:9px;height:3px;border-radius:2px;
- background:repeating-linear-gradient(90deg,var(--rule) 0 5px,transparent 5px 9px)}
-#trackDone{position:absolute;left:0;top:9px;height:3px;border-radius:2px;background:var(--bus);width:0;
- transition:width .42s cubic-bezier(.4,1.2,.5,1)}
-#car{position:absolute;top:0;left:0;width:17px;height:17px;margin-left:-8px;
- transition:left .42s cubic-bezier(.4,1.2,.5,1)}
-#car rect,#car path,#car circle{stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linejoin:round}
-#car circle{fill:var(--ink)}
-
-@media (prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}
-}
+footer{text-align:center;padding:14px 0 4px}
+.srcnote{font-family:'Martian Mono',monospace;font-size:.46rem;color:var(--ink-3);
+  line-height:1.7;text-align:center;padding:0 6px 12px}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <span class="route-badge"><b>Line</b><i>13.08</i></span>
-  <h1 class="wordmark">Oslo<em>.</em></h1>
-  <div class="strap">Two ships west · then Løkka, all afternoon</div>
-  <div class="dateline"><span><b>THU 13 AUG 2026</b></span><span>Base — Hobo</span></div>
-</header>
-
-<div class="live">
-  <div><div class="lab">Oslo now</div><div class="val mono" id="vClock">—</div></div>
-  <div><div class="lab">Forecast</div><div class="val" id="vTemp">—</div></div>
-  <div><div class="lab">Sunset</div><div class="val mono" id="vSun">—</div></div>
+<div id="armed">
+  <div class="at" id="armedT">ARMED — YOU LOGGED DRINKING TONIGHT</div>
+  <div class="ab" id="armedB">You decide before you drink, not after. The decision is being made right now.</div>
 </div>
 
-<!-- ══ SIGNATURE: THE STRIP DIAGRAM ══ -->
-<div class="card" id="stripCard">
-  <div class="kicker">The whole day, one line <em>9 stops · 3 changes</em></div>
-  <svg id="strip" viewBox="0 0 340 186" role="img" aria-label="Schematic of Thursday: bus 30 west to Bygdøy and back, tram into Grünerløkka, then everything else on foot along the Akerselva, tram home.">
-    <defs>
-      <style>
-        .sl{fill:none;stroke-linecap:round;stroke-linejoin:round}
-        .snode{fill:#FFFFFF;stroke-width:3.4}
-        .slab{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:10.5px;fill:#16181D;letter-spacing:.02em}
-        .stime{font-family:'Roboto Mono',monospace;font-size:8px;fill:#6E7686}
-        .smode{font-family:'Roboto Mono',monospace;font-size:7.6px;font-weight:700;letter-spacing:.08em}
-      </style>
-    </defs>
+<div class="topband">
+  <div class="mark">NIC<i>LESS</i></div>
+  <div class="livepill"><span class="dot"></span><span id="hdrTick">0d 00h</span></div>
+</div>
 
-    <!-- bus 30 out and back -->
-    <path class="sl" d="M30 32 H152" stroke="#C8102E" stroke-width="6"/>
-    <path class="sl" d="M152 32 C198 32 198 66 152 66" stroke="#C8102E" stroke-width="6"/>
-    <path class="sl" d="M152 66 H30" stroke="#C8102E" stroke-width="6"/>
-    <!-- tram into Løkka -->
-    <path class="sl" d="M30 66 C12 66 12 98 30 98" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
-    <path class="sl" d="M30 98 H86" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
-    <!-- foot -->
-    <path class="sl" d="M86 98 H186" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
-    <path class="sl" d="M186 98 C222 98 222 130 186 130" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
-    <path class="sl" d="M186 130 H30" stroke="#2B3A55" stroke-width="6" stroke-dasharray="1 11"/>
-    <!-- tram home -->
-    <path class="sl" d="M30 130 C12 130 12 160 30 160" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
-    <path class="sl" d="M30 160 H146" stroke="#00706A" stroke-width="6" stroke-dasharray="14 9"/>
-
-    <circle class="snode" cx="30" cy="32" r="6.4" stroke="#C8102E"/>
-    <circle class="snode" cx="114" cy="32" r="6.4" stroke="#C8102E"/>
-    <circle class="snode" cx="152" cy="32" r="6.4" stroke="#C8102E"/>
-    <circle class="snode" cx="30" cy="66" r="8.2" stroke="#C8102E" stroke-width="4.4"/>
-    <circle class="snode" cx="86" cy="98" r="8.2" stroke="#00706A" stroke-width="4.4"/>
-    <circle class="snode" cx="146" cy="98" r="6.4" stroke="#2B3A55"/>
-    <circle class="snode" cx="186" cy="98" r="6.4" stroke="#2B3A55"/>
-    <circle class="snode" cx="140" cy="130" r="6.4" stroke="#2B3A55"/>
-    <circle class="snode" cx="82" cy="130" r="6.4" stroke="#2B3A55"/>
-    <circle class="snode" cx="30" cy="130" r="8.2" stroke="#00706A" stroke-width="4.4"/>
-    <circle class="snode" cx="146" cy="160" r="6.4" stroke="#00706A"/>
-
-    <text class="slab" x="42" y="24">HOBO</text><text class="stime" x="42" y="14">08:15</text>
-    <text class="slab" x="101" y="50" text-anchor="middle">FRAM</text>
-    <text class="slab" x="160" y="24">KON-TIKI</text><text class="stime" x="160" y="14">11:05</text>
-    <text class="smode" x="58" y="84" fill="#00706A">TRAM 11 · 12 · 13</text>
-    <text class="slab" x="86" y="90" text-anchor="middle">WENDELBOE</text><text class="stime" x="86" y="116" text-anchor="middle">13:05</text>
-    <text class="slab" x="146" y="90" text-anchor="middle">MATHALLEN</text>
-    <text class="slab" x="200" y="101">DAMSTREDET</text>
-    <text class="smode" x="150" y="120" text-anchor="middle" fill="#2B3A55">ON FOOT · 3.4 KM</text>
-    <text class="slab" x="140" y="122" text-anchor="middle">HAUSKVARTALET</text>
-    <text class="slab" x="82" y="146" text-anchor="middle">OLAF RYES</text>
-    <text class="slab" x="42" y="152">DINNER</text>
-    <text class="smode" x="46" y="176" fill="#00706A">TRAM HOME</text>
-    <text class="slab" x="158" y="164">HOBO</text><text class="stime" x="158" y="176">19:50</text>
+<div class="lidwrap">
+  <svg id="lidSvg" viewBox="0 0 260 260" aria-label="Streak dial">
+    <g class="knurl" id="knurl"></g>
+    <circle class="ring-track" cx="130" cy="130" r="98"/>
+    <circle class="ring-fill" id="arc" cx="130" cy="130" r="98"
+            transform="rotate(-90 130 130)" stroke-dasharray="615.75" stroke-dashoffset="615.75"/>
+    <circle class="disc" cx="130" cy="130" r="86"/>
+    <circle class="emboss" cx="130" cy="130" r="80"/>
   </svg>
-  <div class="key">
-    <div><span class="swatch kb"></span>Bus 30 &amp; 34</div>
-    <div><span class="swatch kf"></span>On foot</div>
-    <div><span class="swatch kt"></span>Tram 11 / 12 / 13</div>
-    <div><span class="swatch kr"></span>Flytoget — Friday</div>
-  </div>
-  <p class="stripnote">Big rings are changes. One bus out and back, one tram in, and then the whole afternoon is on foot inside a square kilometre.</p>
-</div>
-
-<!-- ══ HOW TO RIDE ══ -->
-<h2 class="h2">How this <span>works</span></h2>
-<p class="sub">Yesterday was one long walk. Today you buy one ticket at breakfast and it covers every vehicle you touch until midnight.</p>
-
-<div class="card">
-  <div class="fare">
-    <div class="fl"><div class="fn">Ruter 24-hour ticket, Zone 1</div>
-      <div class="fd">Buy it once, in the <b>Ruter app</b>, and activate it before you board the first bus. Covers bus, tram, T-bane and the Ruter island ferries. Zone 1 is the whole of today. Break-even is three rides; you'll make at least five.</div></div>
-    <div class="fp">~137<small>NOK EACH</small></div>
-  </div>
-  <div class="fare">
-    <div class="fl"><div class="fn">Single ticket, if you'd rather</div>
-      <div class="fd">Valid 60 minutes including transfers. Two singles each already costs more than the day pass.</div></div>
-    <div class="fp">~46<small>NOK</small></div>
-  </div>
-  <div class="fare">
-    <div class="fl"><div class="fn">There is no on-board sale</div>
-      <div class="fd">Not on the bus, not on the tram, not on the T-bane. Buy and activate <b>before</b> you step on. Inspectors work the 30 and the fine runs 950–1150 NOK.</div></div>
-    <div class="fp">—</div>
-  </div>
-  <div class="s-acts">
-    <a class="act ticket" href="https://ruter.no/en/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 012-2h14a2 2 0 012 2v2a3 3 0 000 6v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a3 3 0 000-6z"/><path d="M15 5v14"/></svg>
-      Ruter tickets &amp; app</a>
+  <div class="lidface">
+    <div id="lidDays" class="num">0</div>
+    <div class="lidunit">DAYS — ALL NICOTINE</div>
+    <div id="lidClock">00:00:00</div>
   </div>
 </div>
+<div class="phasebar"><span class="ln"></span><span id="phase">FIRST DAY</span><span class="ln"></span></div>
+<div id="nextUp">—</div>
 
-<div class="card">
-  <div class="warn red">
-    <h4>The trap: the Bygdøy ferry is not Ruter</h4>
-    <p>The little boat from Rådhusbrygge 3 is run privately. <strong>Your Ruter ticket does not work on it</strong> — it's around 70 NOK each way bought at the pier, 75 on board, and it only sails every 20 minutes. Bus 30 is Ruter, runs every 10 minutes, and gets there just as fast. A Kon-Tiki reviewer put it best: they gave up on the ferry and took the bus. Take the bus.</p>
-  </div>
-  <div class="warn">
-    <h4>Bus 30 is the spine of the morning</h4>
-    <p>It runs Jernbanetorget — City Hall — Solli plass — Bygdøynes, and Bygdøynes is the stop shared by both museums. Three minutes from Hobo's front door to the stop, one seat, no change.</p>
-  </div>
-  <div class="warn">
-    <h4>Search stop-to-stop, not address-to-address</h4>
-    <p>The Ruter app routes better if you type the stop names: <b>Bygdøynes</b>, <b>Jernbanetorget</b>, <b>Olaf Ryes plass</b>, <b>Schous plass</b>. Live departures sit in the same screen as the ticket, so buy first and let it tell you which platform.</p>
-  </div>
-  <div class="warn rail">
-    <h4>Flytoget is a separate world</h4>
-    <p>Tomorrow morning's airport train takes none of this. Its own ticket, its own app, its own gates. That section is at the bottom of this page.</p>
+<div class="acts">
+  <button class="act red" id="tradeBtn">
+    <span class="ak">The trade</span>
+    <span class="as">What it actually<br>costs you</span>
+  </button>
+  <button class="act" id="holdBtn">
+    <span class="ak">Hold the line</span>
+    <span class="as">10 min. Cravings<br>don't outlast it</span>
+  </button>
+  <button class="act amber wide" id="drinkBtn">
+    <span><span class="ak">Going out tonight</span><br>
+    <span class="as">Arm the app before you drink — that's when you decide</span></span>
+  </button>
+</div>
+
+<div class="panel" id="holdCard">
+  <div class="phead"><div class="ptitle">Holding</div><div class="pmeta">10 MIN</div></div>
+  <div class="pbody">
+    <div id="holdClock">10:00</div>
+    <div class="holdbar"><i id="holdFill"></i></div>
+    <div id="holdTask">—</div>
+    <div id="holdSub">Do the thing. The urge peaks around three minutes and falls off a cliff after that.</div>
   </div>
 </div>
 
-<!-- ══ MAP ══ -->
-<div class="card" id="mapCard">
-  <div class="kicker">The route <em id="mapHint">Tap a stop</em></div>
-  <div id="map"></div>
-  <div id="mapFail">Map tiles didn't load — you're offline.<br>
-    <a id="failLink" href="#" target="_blank" rel="noopener">Open the whole route in Google Maps →</a></div>
-  <div class="maprow">
-    <button class="mbtn" id="btnFit" type="button">Fit whole line</button>
-    <button class="mbtn" id="btnNow" type="button">Jump to now</button>
+<!-- ═════ THE CONTRACT ═════ -->
+<div class="panel" id="contract">
+  <div class="phead"><div class="ptitle">The contract</div><div class="pmeta">2 WITNESSES</div></div>
+  <div class="pbody">
+    <div class="ctxt">I am done with nicotine. All of it. Not a switch, not a taper, not <em>just this once</em> because I've been drinking.</div>
+    <div class="wits">
+      <div class="wit"><div class="witn">Olie</div><div class="witr">Girlfriend</div>
+        <div class="witl">She wouldn't want you doing this. That's the whole sentence.</div></div>
+      <div class="wit"><div class="witn">Your kids</div><div class="witr">Not born yet</div>
+        <div class="witl">They'll ask what you were like at 24. This is part of the answer.</div></div>
+    </div>
+    <div class="sigline">
+      <div class="sigL">
+        <div class="signame">Matthew Pilch</div>
+        <div class="sigcap">SIGNED — ALL FORMS, NO EXCEPTIONS</div>
+      </div>
+      <div class="sigR"><div class="sd" id="sigDate">—</div><div class="sigcap">ANCHOR</div></div>
+    </div>
   </div>
 </div>
 
-<div class="glance">
-  <div><div class="g-n">9</div><div class="g-l">Stops</div></div>
-  <div><div class="g-n">3.4</div><div class="g-l">km on foot</div></div>
-  <div><div class="g-n">4</div><div class="g-l">Free stops</div></div>
-  <div><div class="g-n mono">19:50</div><div class="g-l">Back at Hobo</div></div>
+<!-- ═════ DAILY CHECK-IN ═════ -->
+<div class="panel">
+  <div class="phead"><div class="ptitle">Check in</div><div class="pmeta" id="ciMeta">—</div></div>
+  <div class="pbody" id="ciBody"></div>
 </div>
 
-<div id="timeline"></div>
-
-<!-- ══ TICKETS ══ -->
-<h2 class="h2">Every <span>ticket</span></h2>
-<p class="sub">Four things cost money today. Nothing needs booking ahead, but two are worth buying as a pair.</p>
-<div class="card">
-  <div class="fare">
-    <div class="fl"><div class="fn">Fram + Kon-Tiki, joint ticket</div>
-      <div class="fd"><b>Buy this at the Fram desk, not separately.</b> Sold as one adult ticket for both museums; bought apart they're 180 each. Saves 35 NOK a head and one queue. Ask for it by name — it isn't on the wall.</div></div>
-    <div class="fp">325<small>NOK EACH</small></div>
-  </div>
-  <div class="fare">
-    <div class="fl"><div class="fn">Fram Museum alone</div>
-      <div class="fd">If Kon-Tiki gets cut. Open every day 09:30–18:00 in summer. No advance booking needed.</div></div>
-    <div class="fp">180<small>NOK</small></div>
-  </div>
-  <div class="fare">
-    <div class="fl"><div class="fn">Kon-Tiki Museum alone</div>
-      <div class="fd">Same hours, 100 metres away. Students 70 NOK with a valid card — worth asking.</div></div>
-    <div class="fp">180<small>NOK</small></div>
-  </div>
-  <div class="fare">
-    <div class="fl"><div class="fn">Ruter 24-hour, Zone 1</div>
-      <div class="fd">Everything that moves you today, plus the tram home tonight.</div></div>
-    <div class="fp">~137<small>NOK</small></div>
-  </div>
-  <div class="s-acts">
-    <a class="act ticket" href="https://booking.duell.no/komiteen-til-bevarelse-polarskipet-fram-frammuseet/inngangsbilletter" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 012-2h14a2 2 0 012 2v2a3 3 0 000 6v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a3 3 0 000-6z"/></svg>Fram tickets</a>
-    <a class="act ghost" href="https://www.kon-tiki.no/en/visit" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 012-2h14a2 2 0 012 2v2a3 3 0 000 6v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a3 3 0 000-6z"/></svg>Kon-Tiki</a>
-    <a class="act ghost" href="https://frammuseum.no/the-museum/the_museum-opening_hours___prices/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>Prices, checked</a>
+<!-- ═════ HISTORY ═════ -->
+<div class="panel">
+  <div class="phead"><div class="ptitle">The wall</div><div class="pmeta" id="stripMeta">—</div></div>
+  <div class="pbody">
+    <div class="strip" id="strip"></div>
+    <div class="legend">
+      <span><i style="background:#1C5D3A"></i>CLEAN</span>
+      <span><i style="background:#B8791C"></i>DRANK</span>
+      <span><i style="background:#E0322D"></i>CLOSE CALL</span>
+      <span><i style="background:#EFEDE6;border:1.5px solid #C2BEAF"></i>NO LOG</span>
+    </div>
   </div>
 </div>
 
-<!-- ══ THE VIKING QUESTION ══ -->
-<h2 class="h2">On the <span>Vikings</span></h2>
-<p class="sub">You asked whether Bygdøy's Viking stop was redundant after Lofotr. It's worse than redundant — it isn't there.</p>
-<div class="card">
-  <div class="warn red">
-    <h4>The ships are in a locked building</h4>
-    <p>The Viking Ship Museum shut its doors on <b>1 October 2021</b> and has not opened since. It returns as the Museum of the Viking Age in a building three times the size, currently targeted for <b>late 2027</b>. Oseberg, Gokstad and Tune were physically moved into the new halls this spring — the Tune ship completed the set in February — but nothing is on public display. Guidebooks and search results still describe a museum you can walk into. You can't.</p>
-  </div>
-  <div class="warn">
-    <h4>So your instinct was right, twice over</h4>
-    <p>Lofotr gave you the reconstructed chieftain's longhouse and the boat on the water, which is arguably the better version anyway. Oslo's consolation prizes are the Oseberg gold and the burial sledges at the Historical Museum downtown — genuinely world-class, and about NOK 140 — but it's a Viking day, and today isn't a Viking day. Skipped.</p>
-  </div>
-</div>
-
-<!-- ══ FRIDAY ══ -->
-<h2 class="h2">Friday, <span>06:30</span></h2>
-<p class="sub">You asked whether 04:30 at Gardermoen is too early. Roughly, yes — but only because the old plan didn't know about the refund desk. Here's the whole chain.</p>
-
-<div class="board">
-  <div class="bk"><span>Fri 14 Aug · Departures</span><span>OSL → AMS → SFO</span></div>
-  <div class="brow">
-    <div class="bt">Tonight</div>
-    <div><div class="bn">Settle up at the desk</div>
-      <div class="bd">Hobo's check-out window opens at <b>06:00</b> and you'll be gone by 04:25. Ask reception tonight for an express check-out — pay the bill, keep the key card, walk out. Two minutes now, no scene at four in the morning.</div></div>
-    <div class="bs">Do it</div>
-  </div>
-  <div class="brow">
-    <div class="bt">Tonight</div>
-    <div><div class="bn">Check the first train</div>
-      <div class="bd">Flytoget's normal first departure from Oslo S is <b>04:40</b>. Some summers they've added 04:00 and 04:20 services. Open the Flytoget app tonight and look at tomorrow — one screen, and it decides your alarm.</div></div>
-    <div class="bs">Verify</div>
-  </div>
-  <div class="brow">
-    <div class="bt">03:55</div>
-    <div><div class="bn">Two alarms</div>
-      <div class="bd">Both phones, five minutes apart. Bags packed before bed, not at 04:00.</div></div>
-    <div class="bs chk">Set</div>
-  </div>
-  <div class="brow">
-    <div class="bt">04:30</div>
-    <div><div class="bn">Walk to Oslo S</div>
-      <div class="bd">Dronningens gate to the station concourse is about <b>7 minutes</b> on foot. Flytoget platforms are signed from inside the station.</div></div>
-    <div class="bs chk">7 min</div>
-  </div>
-  <div class="brow">
-    <div class="bt">04:40</div>
-    <div><div class="bn">Flytoget → Gardermoen</div>
-      <div class="bd">19 minutes, lands you at <b>04:59</b>. About 240 NOK each. Buy in the app or tap through the gates. Vy's L12 is roughly half the price and a few minutes slower — but at this hour Flytoget's schedule is the reliable one.</div></div>
-    <div class="bs go">04:59</div>
-  </div>
-  <div class="brow">
-    <div class="bt">05:00</div>
-    <div><div class="bn">Tax-free desk, landside</div>
-      <div class="bd">This is the reason to be early and the only reason. <b>Global Blue opens 05:00; Planet opens 06:00.</b> Both sit before security. A Planet form on a 06:30 flight is money you never collect.</div></div>
-    <div class="bs">The one</div>
-  </div>
-  <div class="brow">
-    <div class="bt">05:25</div>
-    <div><div class="bn">Bag drop — KL1196</div>
-      <div class="bd">Hold baggage typically closes <b>45 minutes</b> before departure at Gardermoen, so 05:45 is the wall. You're right that the drop itself takes seconds; the wall is what matters. One bag each, 23 kg, 158 cm.</div></div>
-    <div class="bs chk">05:45 cut</div>
-  </div>
-  <div class="brow">
-    <div class="bt">05:35</div>
-    <div><div class="bn">Security — and no passport control</div>
-      <div class="bd">Oslo and Amsterdam are both Schengen, so there's <b>no border check on the way out</b>. Security only. The 06:00–07:00 bank is the busiest hour of the OSL day, which is the other reason not to shave this too fine.</div></div>
-    <div class="bs">Peak</div>
-  </div>
-  <div class="brow">
-    <div class="bt">06:30</div>
-    <div><div class="bn">KL1196 → Amsterdam</div>
-      <div class="bd">Lands Schiphol 08:20. Then <b>KL0605 at 09:50</b> to San Francisco, arriving 11:45 the same calendar day.</div></div>
-    <div class="bs go">Wheels up</div>
-  </div>
-  <div class="bfoot">
-    <b>The short answer.</b> If you have tax-free forms in hand, 04:59 at the airport is exactly right — you arrive as the Global Blue counter unlocks and you're through with 40 minutes to spare. If you have no forms, take the 05:00 train instead, land at 05:19, and sleep twenty minutes longer. Either way the old 04:00-departure plan was about half an hour heavier than it needed to be.
-    <br><br>
-    <b>One trick worth using.</b> Flytoget's <i>Flytag</i> lets you print your bag tag on board the train. Tag the bag at 04:50, walk past the tagging queue, drop and go.
-    <a class="bbtn" href="https://flytoget.no/en/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M4 17h16M6 17V8a2 2 0 012-2h8a2 2 0 012 2v9M9 17v2M15 17v2M7 10h10"/></svg>
-      Flytoget — times &amp; tickets</a>
+<!-- ═════ THE RECORD ═════ -->
+<div class="panel">
+  <div class="phead"><div class="ptitle">The record</div><div class="pmeta">PERMANENT</div></div>
+  <div class="pbody">
+    <div class="att">
+      <div class="attrow"><div class="attn">Attempt 01</div><div class="attd">AUG 1 → AUG 22</div></div>
+      <div class="attbar"><i class="ended" style="width:100%"></i></div>
+      <div class="attl">Quit pouches. <b>Kept the nicotine.</b> Switched to cigarettes and called it progress. Ended at 21 days off Zyn and zero days off nicotine.</div>
+      <div class="scar">▲ LESSON: THE SUBSTANCE, NOT THE FORMAT</div>
+    </div>
+    <div class="att">
+      <div class="attrow"><div class="attn">Attempt 02</div><div class="attd" id="a2d">SEP 13 → NOW</div></div>
+      <div class="attbar"><i class="live" id="a2bar" style="width:4%"></i></div>
+      <div class="attl">All nicotine. Pouches, cigarettes, vapes, anything. <b>No format loopholes this time.</b></div>
+    </div>
   </div>
 </div>
 
-<!-- ══ WHERE THIS BREAKS ══ -->
-<h2 class="h2">Where this <span>breaks</span></h2>
-<p class="sub">The honest list. Most of today has slack in it; these are the places it doesn't.</p>
-<div class="card">
-  <div class="warn red">
-    <h4>Mathallen is shut on Mondays — but not on a Thursday</h4>
-    <p>Thursday hours are <b>10:00–20:00</b>, so lunch at three is comfortably inside. Worth knowing because half the internet lists it as closed without saying which day.</p>
-  </div>
-  <div class="warn red">
-    <h4>Fretex shuts at 19:00 and it is the only clock in the afternoon</h4>
-    <p>Everything else after lunch is a street, a courtyard or a riverbank, and none of them close. If the day slides, the vintage shop is what you lose — so if you're behind at five o'clock, do the square before the Haus quarter rather than after.</p>
-  </div>
-  <div class="warn">
-    <h4>The two most interesting rooms in the Haus quarter open after your bedtime</h4>
-    <p>Kafé Hærverk in the Hausmania courtyard doesn't open until <b>20:00</b>, and Blå's live programme runs late into the night. You're getting the daylight version of both: the graffiti wall, the galleries, and Blå's riverside courtyard with nobody in it. That's the trade for a 03:55 alarm, and the courtyard in the afternoon sun is genuinely the nicer half.</p>
-  </div>
-  <div class="warn red">
-    <h4>Bønder i Byen wants a phone call, and its own website will send you to the wrong city</h4>
-    <p>Small room, Thursday, August. <b>Ring it this morning</b> — and note a reviewer's warning that the booking site steers you to the Kristiansand branch, so confirm you've booked <b>Oslo</b>. If it's full, 200 Gastrobar is spacious enough that reviewers say a table usually isn't necessary, and Villa Paradiso on the square needs no call at all.</p>
-  </div>
-  <div class="warn">
-    <h4>Damstredet is now a 700-metre detour for one street</h4>
-    <p>With the church and Telthusbakken cut, it stands on its own: you leave the river at Vulkan, climb about forty metres, look at 160 metres of wooden houses, and come back down to the water. Worth it — it's the last unaltered piece of the old city and the only reason to leave the flat. But if the legs have filed a complaint by three o'clock, drop it and go straight from Mathallen to the Haus quarter. You'd save half an hour and a hill.</p>
-  </div>
-  <div class="warn">
-    <h4>Two places today are people's homes, not exhibits</h4>
-    <p>Damstredet is a residential street — quiet voices, no photographs through windows. And around thirty people <em>live</em> in the Haus quarter. The courtyard and galleries are open to anyone, the front doors are not. Read the room, and if a space feels private, it is.</p>
-  </div>
-  <div class="warn">
-    <h4>Bring a layer for the museums, not for the weather</h4>
-    <p>The Fram has no air conditioning and reviewers consistently flag it as hot inside on summer days. Wear something you can take off, and do the Gjøa half — through the underground tunnel — before you overheat in the main hall.</p>
-  </div>
-  <div class="warn">
-    <h4>If you shopped again today, the forms matter more than the goods</h4>
-    <p>Minimum 315 NOK per shop per day to qualify, passport at every till, and ask which provider the shop uses <b>before</b> you pay. A Global Blue form gets refunded at 05:00 tomorrow. A Planet form does not.</p>
+<!-- ═════ LEDGER ═════ -->
+<div class="panel">
+  <div class="phead"><div class="ptitle">What you didn't</div><div class="pmeta">SINCE SEP 13</div></div>
+  <div class="pbody">
+    <div class="factline heavy big"><span class="fk">Kept</span><span class="fv green num" id="lCash">$0</span></div>
+    <div class="factline"><span class="fk">Doses skipped</span><span class="fv num" id="lPouch">0</span></div>
+    <div class="factline"><span class="fk">Nicotine avoided</span><span class="fv num" id="lMg">0 mg</span></div>
+    <div class="factline"><span class="fk">Hours clean</span><span class="fv num" id="lHrs">0 h</span></div>
+    <div class="factline"><span class="fk">Cravings beaten</span><span class="fv num green" id="lCrav">0</span></div>
+    <div class="factnote">Baseline 20/day at $7.00 · 9mg each. That's $7.00 and 180mg a day. Five years of it ran roughly $12,775 — a trip, a wardrobe, or invested.</div>
   </div>
 </div>
 
-<footer>
-  <b>Siste dag</b>
-  Twelve stops · one bus line out and back · everything after lunch is downhill<br>
-  Every leg checked to close: arrival + time on site + travel = the next slot<br>
-  Hours and fares verified against each venue's own listing, 12 Aug 2026
-</footer>
-
-<div id="bar"><div id="barInner">
-  <div id="barTop">
-    <div id="barTxt"><div id="barLab">Next up</div><div id="barName">—</div></div>
-    <a id="barGo" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Go</a>
+<!-- ═════ BODY ═════ -->
+<div class="panel">
+  <div class="phead"><div class="ptitle">Body</div><div class="pmeta" id="bodyMeta">—</div></div>
+  <div class="pbody">
+    <div class="subhead">Recovers</div>
+    <div id="sysList"></div>
+    <div class="dont">
+      <div class="donthead">Doesn't</div>
+      <div class="dontitem"><b>Gum recession is permanent.</b>Five years of daily placement is banked. Quitting stops the clock — it doesn't rewind it.</div>
+      <div class="dontitem"><b>Exposed roots stay exposed.</b>No enamel down there. Permanent sensitivity, permanent cavity risk at the gumline.</div>
+      <div class="dontitem"><b>The total only moves one way.</b>Every dose adds to a number that has never once gone down.</div>
+    </div>
   </div>
-  <div id="track">
-    <div id="trackLine"></div><div id="trackDone"></div>
-    <svg id="car" viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="4" y="5" width="16" height="12" rx="3"/>
-      <path d="M4 12h16"/>
-      <path d="M7 20l2-3M17 20l-2-3"/>
-      <circle cx="8.5" cy="14.5" r="1.1" stroke="none"/>
-      <circle cx="15.5" cy="14.5" r="1.1" stroke="none"/>
-    </svg>
-  </div>
-</div></div>
+</div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- ═════ MARKS ═════ -->
+<div class="panel">
+  <div class="phead"><div class="ptitle">Marks</div><div class="pmeta" id="msMeta">—</div></div>
+  <div class="pbody" id="msList"></div>
+</div>
+
+<div class="srcnote">Timelines from general nicotine-cessation guidance. Anchor locked in source — no reset button by design.</div>
+<footer><span class="lot" id="footLot">NICLESS</span></footer>
+
+<!-- ═════ TRADE OVERLAY ═════ -->
+<div class="ov" id="ov" role="dialog" aria-modal="true">
+  <div id="ovKick">ONE DOSE</div>
+  <div class="pouch" id="ovPouch"><span class="strike"></span></div>
+  <div id="ovVoice">—</div>
+  <div id="ovWho">—</div>
+  <div id="ovLine">—</div>
+  <div id="ovStats">
+    <div class="fstat"><span class="k">It would've cost</span><span class="v num">$0.35</span></div>
+    <div class="fstat"><span class="k">It would've dosed</span><span class="v num">9 mg</span></div>
+    <div class="fstat"><span class="k">It would've reset</span><span class="v num" id="ovReset">0d 00h</span></div>
+  </div>
+  <button id="ovClose">Not worth it</button>
+  <div id="ovFoot">Counted as a craving beaten.</div>
+</div>
+
+<!-- ═════ DRINKING OVERLAY ═════ -->
+<div id="dov" role="dialog" aria-modal="true">
+  <div class="dk">BEFORE YOU DRINK</div>
+  <div class="dh">You don't decide at the bar. You decide right now, sober.</div>
+  <div class="dwits">
+    <div class="dw"><div class="dwn">Olie</div><div class="dwl">She wouldn't want you doing this.</div></div>
+    <div class="dw"><div class="dwn">Your kids</div><div class="dwl">They'll ask what you were like at 24.</div></div>
+  </div>
+  <div class="dp">Last time it wasn't the offer that got you — <b>you'd already decided hours earlier.</b> That decision is happening right now. Make it here.</div>
+  <button id="dovArm">I'm not using tonight</button>
+  <button class="g" id="dovClose">Close</button>
+</div>
+
 <script>
-/* mode: bus | foot | tram — carried by the leg INTO each stop */
-const STOPS=[
-{n:1,t:'08:15',dur:'45 min',kind:'Breakfast',seg:'west',mode:'foot',
- name:'Hobo Bar',q:'Hobo Hotel Oslo, Dronningens gate 23, Oslo',pid:'ChIJTaeQNQFvQUYRym9DNMSCRK4',
- addr:'Dronningens gate 23–25 · ground floor',lat:59.9114,lon:10.7471,
- hours:'Breakfast Mon–Fri <b>07:00–10:00</b>',
- body:'Eat properly. Lunch today is at three o\u2019clock in a food hall two kilometres north of here, which is a long way off if you skip this. Reviewers single out the enclosed courtyard and the spread of breads, cured fish and cheese \u2014 build the second plate.',
- note:'Two jobs over coffee: buy and activate the Ruter 24-hour ticket, and ring a table for tonight. Both take under five minutes and both remove a problem later.',
- tag:'free'},
+/* ════════ ANCHOR — source constant. No UI changes it. ════════ */
+const ANCHOR = new Date('2026-09-13T00:00:00-04:00').getTime();
+const PRIOR  = new Date('2026-08-01T13:00:00-07:00').getTime();
 
-{n:2,t:'09:25',dur:'95 min',kind:'Museum',seg:'west',mode:'bus',interchange:true,
- name:'The Fram Museum',q:'The Fram Museum, Bygd\u00f8ynesveien 39, Oslo',pid:'ChIJMcBwszpsQUYReqPeWg4Oe4A',
- addr:'Bygd\u00f8ynesveien 39 · Bygd\u00f8ynes',lat:59.9033813,lon:10.699729,
- hours:'Daily <b>09:30–18:00</b> · 180 NOK, or 325 for both ships',
- legTxt:'Bus 30 · 26 min',legMode:'Line 30',
- legNote:'<b>Walk 3 min to Jernbanetorget</b>, then bus 30 towards Bygd\u00f8y \u2014 every 10 minutes, one seat, no change. Get off at <b>Bygd\u00f8ynes</b>, the last stop, and both museums are in front of you.',
- body:'The strongest wooden ship ever built, indoors, with walkways at three levels so you climb aboard and go down through the cabins and the engine room. Nansen had the hull rounded so the polar ice would <strong>squeeze the ship upward instead of crushing it</strong>, then deliberately froze it in for three years to drift with the current. It later took Amundsen to Antarctica. Further north and further south than any vessel in history.',
- order:'Buy the joint Fram + Kon-Tiki ticket here at the desk \u2014 325 NOK covers both and it isn\u2019t advertised. Then take the underground tunnel to the Gj\u00f8a building first, before the main hall gets warm.',
- stats:[['4.7','Rating'],['15,482','Reviews'],['09:30','Opens']]},
+const PPD=20, PACK=20, COST=7.00, MG=9;
+const PER=COST/PACK;
 
-{n:3,t:'11:05',dur:'55 min',kind:'Museum',seg:'west',mode:'foot',
- name:'Kon-Tiki Museum',q:'Kon-Tiki Museum, Bygd\u00f8ynesveien 36, Oslo',pid:'ChIJu4wrvDpsQUYRgF8XWfTcwBU',
- addr:'Bygd\u00f8ynesveien 36 · next door',lat:59.9035075,lon:10.6979806,
- hours:'Daily <b>09:30–18:00</b> · on your joint ticket',
- legTxt:'2 min · 100 m',legMode:'On foot',
- legNote:'Literally the next building. Ninety-nine metres.',
- body:'The other half of the same idea: a balsa raft that crossed 8,000 km of Pacific in 1947 because Thor Heyerdahl wanted to prove it could be done, and the reed boat <em>Ra II</em> that crossed the Atlantic in 1970 for the same reason. Underneath the raft there\u2019s a submerged installation with a ten-metre whale shark, and a thirty-metre replica of an Easter Island family cave.',
- order:'The Oscar-winning 1950 documentary screens on a loop \u2014 catch it early in the visit and the rest of the rooms land harder. Fifty-five minutes is the honest amount of time this needs.',
- note:'A neat rhyme with the week you\u2019ve had: both of these ships are here because Norwegians kept sailing wooden boats into places that should have killed them, and kept coming back.',
- stats:[['4.6','Rating'],['4,269','Reviews'],['100 m','From Fram']]},
+const mem={};
+const store={
+  get(k){try{const v=localStorage.getItem(k);return v===null?mem[k]??null:v}catch(e){return mem[k]??null}},
+  set(k,v){mem[k]=String(v);try{localStorage.setItem(k,v)}catch(e){}}
+};
+let cravings=parseFloat(store.get('nl_crav'))||0;
+let holdEnd=parseFloat(store.get('nl_hold'))||0;
+let holdTask=store.get('nl_task')||'';
+let logs=JSON.parse(store.get('nl_logs')||'{}');
+let armedNight=store.get('nl_armed')||'';
 
-{n:4,t:'13:05',dur:'35 min',kind:'Coffee',seg:'lokka',mode:'tram',interchange:true,
- name:'Tim Wendelboe',q:'Tim Wendelboe, Gr\u00fcners gate 1, Oslo',pid:'ChIJ9SVQVG9uQUYRh2k5AHiREC8',
- addr:'Gr\u00fcners gate 1 \u00b7 tiny, six seats',lat:59.9233709,lon:10.7556998,
- hours:'Thu <b>08:30\u201318:00</b>',
- legTxt:'Bus 30 + tram \u00b7 ~50 min',legMode:'Bus + tram',
- legNote:'Bus 30 back to <b>Jernbanetorget</b> (about 27 min). Hobo is three minutes from that stop \u2014 <b>drop everything you don\u2019t need</b>, you carry it until eight otherwise. Then tram <b>11, 12 or 13</b> up Thorvald Meyers gate to <b>Olaf Ryes plass</b>, and three minutes on foot. Same ticket, no new purchase.',
- body:'Coffee first, deliberately, so it lands at one in the afternoon rather than five. Founded by a World Barista Champion, ranked at or near the top of every list of coffee bars on earth for fifteen years, and it is a room with a counter and almost nowhere to sit. Reviewers who expect theatre describe something quieter: very small servings, no prices on the menu, and coffee clean enough that it reorganises what you thought the drink was.',
- order:'Ask what the filter is today and drink it black. <b>They will happily pour a half, or a decaf, if the caffeine is the issue</b> \u2014 ask, this is exactly the kind of place that takes that seriously. Grab something to eat too; lunch is still an hour away.',
- note:'Supreme Roastworks has its partisans and some rate it higher \u2014 but it shuts at 17:00, sits 700 m further north, and would pull the whole afternoon off the line. Wendelboe is on the route.',
- stats:[['4.7','Rating'],['2,634','Reviews'],['18:00','Closes']]},
-
-{n:5,t:'13:50',dur:'75 min',kind:'Lunch',seg:'lokka',mode:'foot',
- name:'Mathallen',q:'Mathallen Oslo, Vulkan 5, Oslo',pid:'ChIJLSeTf2VuQUYRw9V12gQwpqU',
- addr:'Vulkan 5 \u00b7 the old foundry on the river',lat:59.9222297,lon:10.7520516,
- hours:'Thu <b>10:00\u201320:00</b>',
- legTxt:'9 min \u00b7 650 m',legMode:'On foot',
- legNote:'South-west, down through Gr\u00fcnerl\u00f8kka and across the Akerselva at Vulkan.',
- body:'Thirty-odd independent stalls in a converted foundry on the river \u2014 fishmongers, charcuterie, cheese, and a dozen kitchens, roughly 130\u2013190 NOK a plate. A reviewer\u2019s line worth repeating: <strong>not touristy at all, more of a local vibe.</strong> The neighbourhood actually eats here, which is not true of most food halls.',
- order:'If you want one more properly Norwegian meal before the flight, <b>Helt Vilt</b> inside the hall does reindeer, moose and elk and rates 4.6 from 600-odd people \u2014 book a table on their site or you may not get one. Otherwise split up, buy from three different counters, meet at a table.',
- note:'Ten past two is a civilised lunch hour here \u2014 the midday crush has cleared and you still have six hours of daylight after it.',
- stats:[['4.5','Rating'],['10,051','Reviews'],['20:00','Closes']]},
-
-{n:6,t:'15:15',dur:'20 min',kind:'Free',seg:'river',mode:'foot',free:true,
- name:'Damstredet',q:'Damstredet, Oslo',pid:'ChIJQSsc6WRuQUYRbhReAW8dylc',
- addr:'Between Akersveien and Fredensborgveien \u00b7 160 m long',lat:59.9200245,lon:10.7476252,
- hours:'A public street \u00b7 <b>free, always</b> \u00b7 people live here',
- legTxt:'10 min \u00b7 700 m',legMode:'On foot',
- legNote:'West out of Vulkan and up a short hill. This is the one climb in the afternoon and it is about forty metres of it.',
- body:'A crooked cobbled lane of wooden houses from the first half of the 1800s, painted in colours nobody would choose today, still lived in. The open-air museum out on Bygd\u00f8y rebuilds streets like this one from salvaged parts. <strong>This one was never taken apart.</strong> It is 160 metres long, it takes twenty minutes including photographs, and it is the only piece of the old wooden city left on the plan.',
- note:'Every door is somebody\u2019s front door. Quiet voices, and no photographs through windows.',
- stats:[['4.5','Rating'],['1800s','Built'],['FREE','Entry']]},
-
-{n:7,t:'15:50',dur:'70 min',kind:'The Haus quarter',seg:'river',mode:'foot',free:true,
- name:'Hauskvartalet',q:'Hausmania, Hausmanns gate 34, Oslo',pid:'ChIJp_IoPmRuQUYRSZRdHOoY5zc',
- addr:'Hausmanns gate 34, then 300 m upriver to Bl\u00e5',lat:59.9191726,lon:10.7519856,
- hours:'Hausmania courtyard <b>from 08:00</b> \u00b7 Bl\u00e5 from <b>12:00</b> \u00b7 free to walk in',
- legTxt:'6 min \u00b7 400 m',legMode:'On foot',
- legNote:'Back downhill and east to the river.',
- body:'<strong>This is the closest thing Oslo has to Christiania, and it is the answer to the question you started with.</strong> Artists squatted Hausmanns gate 34 in 1999, ran it collectively, and eventually got the state to rent it to them rather than evict them. Around thirty people still live in the quarter. The house holds roughly 40 studios, 20 band rehearsal rooms, three galleries, four theatre companies, a skate hall, a cinema and a vegan caf\u00e9 \u2014 and the courtyard is one of Oslo\u2019s <strong>legal graffiti walls</strong>, repainted constantly. A reviewer calls it plain intelligent counter-culture and a realness you don\u2019t find elsewhere. It is not Christiania: smaller, no cannabis market, city-owned rather than sovereign. But it is the same idea, it survived, and nobody is charging you to look at it.',
- order:'Three things, in order. <b>Walk into the Hausmania courtyard</b> and look at the wall \u2014 it will be different from any photograph you\u2019ve seen of it. <b>Put your head into the galleries</b>, which are free and often have somebody in them who made the work. Then <b>walk 300 m upriver to Bl\u00e5</b> and take a drink out into the courtyard hanging over the water \u2014 the beer garden is the payoff, and mid-afternoon it is quiet enough to actually sit.',
- note:'Vega Scene, the independent cinema on the same block, has a good bar in the lobby and is open from 11:00 \u2014 the wet-weather version of this stop. Kaf\u00e9 H\u00e6rverk in the same courtyard is superb but does not open until 20:00, which is after your bedtime tonight.',
- stats:[['1999','Squatted'],['~30','Still live here'],['FREE','Entry']]},
-
-{n:8,t:'17:10',dur:'60 min',kind:'Shops',seg:'river',mode:'foot',
- name:'Olaf Ryes plass',q:'Olaf Ryes plass, Gr\u00fcnerl\u00f8kka, Oslo',
- addr:'The square, plus Thorvald Meyers gate and Markveien either side',lat:59.9233,lon:10.7578,
- hours:'Square always open \u00b7 <b>Fretex Arkivet to 19:00</b>',
- legTxt:'10 min \u00b7 750 m',legMode:'On foot',
- legNote:'North along the Akerselva and up into Gr\u00fcnerl\u00f8kka proper. Follow the water, not the road \u2014 there is a footpath the whole way.',
- body:'The living room of the neighbourhood \u2014 a leafy square ringed by 19th-century blocks, and on a warm August evening every bench is taken. This is the browse, not the buy: Thorvald Meyers gate and Markveien run either side of it lined with vintage rails, record shops and small design boutiques. Nothing here is a flagship, which is the entire appeal after yesterday.',
- order:'<b>Fretex Arkivet</b> at Olaf Ryes plass 3 is the one worth the door \u2014 reviewers call it bigger and better curated than the rest of L\u00f8kka\u2019s vintage, though you\u2019ll look past some chain-store filler. Shuts at 19:00, so it is the one thing here on a clock.',
- note:'Munch called this neighbourhood his creative haven, which reads as a plaque line until you\u2019ve come up from the river and seen the evening light on the buildings.',
- stats:[['19:00','Shops shut'],['VINTAGE','The format'],['FREE','The square']]},
-
-{n:9,t:'18:20',dur:'75 min',kind:'Dinner',seg:'river',mode:'foot',
- name:'Dinner \u2014 three ways',q:'B\u00f8nder i Byen Gr\u00fcnerl\u00f8kka, Seilduksgata 15, Oslo',pid:'ChIJ37FJIEdvQUYRfID7gtdWe-E',
- addr:'Default: Seilduksgata 15',lat:59.925428,lon:10.7587242,
- hours:'All three within eight minutes of the square',
- legTxt:'5 min \u00b7 400 m',legMode:'On foot',
- legNote:'North-east off the square.',
- body:'My call is <strong>B\u00f8nder i Byen</strong> \u2014 farm-to-table Norwegian, open straight through so there is no seating-slot pressure on a night you want to end early, and bread baked in-house that reviewers keep buying a loaf of on the way out. <strong>Ring it this morning.</strong>',
- menu:[
-  {name:'B\u00f8nder i Byen',pick:true,meta:'Farm-to-table Norwegian \u00b7 4.6 \u2605 456 \u00b7 \u00a3\u00a3 \u00b7 Thu 11:00\u201322:00',
-   q:'B\u00f8nder i Byen Gr\u00fcnerl\u00f8kka, Seilduksgata 15, Oslo',pid:'ChIJ37FJIEdvQUYRfID7gtdWe-E',
-   why:'<b>Book this one.</b> Norwegian ingredients cooked plainly and well, moderate by Oslo standards, in a relaxed room with the windows open in summer. Reviewers name the chicken salad and the house bread unprompted. Six minutes from the square, and the right last supper after a week of the country\u2019s coastline. One warning from a review: their website can push you to the Kristiansand branch \u2014 make sure you book <b>Oslo</b>.'},
-  {name:'200 Gastrobar',meta:'Gastrobar \u00b7 4.8 \u2605 189 \u00b7 \u00a3\u00a3 \u00b7 Thu 16:00 to late \u00b7 walk-in',
-   q:'200 Gastrobar, Sofienberggata 17, Oslo',pid:'ChIJc0hmnglvQUYR8w_qj9a52R4',
-   why:'The highest-rated room on this page and the one that does not need a phone call \u2014 <b>reviewers say it is spacious enough that a reservation usually isn\u2019t necessary.</b> Corner site with big windows onto Sofienbergparken, soul and funk on the stereo, dogs on the floor, and cooking well above what the room lets on. Ten minutes east of the square. Take this if the call to B\u00f8nder i Byen doesn\u2019t land.'},
-  {name:'Villa Paradiso',meta:'Neapolitan pizza \u00b7 4.2 \u2605 2,837 \u00b7 \u00a3\u00a3 \u00b7 Thu to 22:30',
-   q:'Villa Paradiso Gr\u00fcnerl\u00f8kka, Olaf Ryes plass 8, Oslo',pid:'ChIJBdEVpGhuQUYRJpvUC3sbzcw',
-   why:'The zero-thought option, directly on the square you are already standing in. Wood-fired pizza, most of the ingredients brought in from Italy, tables outside. Reviews split between people who call it the best Italian in Norway and people who found the portions small for the money \u2014 both are probably right. Take it if nobody wants to walk any further.'}]}
+const VOICES=[
+ {v:"Olie wouldn't want you doing this.",w:"THE SIMPLEST REASON"},
+ {v:"Your kids will ask what you were like at 24. This is part of the answer.",w:"NOT BORN YET"},
+ {v:"You want to be the dad who quit, not the dad who kept trying.",w:"FUTURE YOU"},
+ {v:"You were completely dependent on it. It made your decisions for you.",w:"YOU, SEPTEMBER"},
+ {v:"Attempt 01 died because you kept the nicotine and changed the wrapper.",w:"THE RECORD"},
+ {v:"You'd already decided hours ago. This is just where you admit it.",w:"THE PATTERN"},
+ {v:"Twenty-one days meant nothing the second you called a cigarette different.",w:"AUG 22"}
 ];
-const HOME={q:'Hobo Hotel Oslo, Dronningens gate 23, Oslo',pid:'ChIJTaeQNQFvQUYRym9DNMSCRK4'};
-const SEGS={
- west:['bus','Line 30 — west','Hobo → Bygd\u00f8ynes · 08:15–12:10'],
- lokka:['tram','Tram — into L\u00f8kka','Coffee, then lunch · 13:05–15:05'],
- river:['foot','On foot — the river','Damstredet → dinner · 15:15 until you\u2019re done']};
+const LINES=[
+ "It was fun. You were also completely dependent on something that ran your day.",
+ "One is never one. You have five years of evidence.",
+ "You're sober enough to be reading this. That means you're sober enough to not.",
+ "The version of you that wakes up and goes to the gym doesn't do this.",
+ "$12,775. A trip, a wardrobe, or invested. You lit it.",
+ "Attempt 01 ended because you told yourself a format change counted.",
+ "Olie wouldn't want you doing this. That is the entire argument.",
+ "Nothing about tonight is different from every other night you said that."
+];
+const TASKS=[
+ "Cold water on your face and the inside of your wrists.",
+ "Twenty pushups. Slow ones.",
+ "Brush your teeth. Kills the oral cue directly.",
+ "Walk to the end of the block and back.",
+ "Chug a full glass of water without stopping.",
+ "Four in, seven hold, eight out. Six rounds.",
+ "Text Olie. Right now. Anything.",
+ "Say out loud what actually set this off.",
+ "Picture telling your kid you quit at 24. Sit with that.",
+ "Put the phone down and look out a window for sixty seconds.",
+ "Ten slow squats. Move the blood somewhere else.",
+ "Open The Record. Read what killed Attempt 01."
+];
+const SYS=[
+ {n:"Nicotine cleared from your system",h:72,t:"~3 days"},
+ {n:"Withdrawal peak passed",h:72,t:"peaks days 2–3"},
+ {n:"Worst physical symptoms gone",h:336,t:"10–14 days"},
+ {n:"Saliva production normalizes",h:336,t:"~2 weeks"},
+ {n:"Taste and smell sharpen",h:336,t:"~2 weeks"},
+ {n:"Blood flow to gums restored",h:720,t:"~1 month"},
+ {n:"Gum inflammation heals",h:1008,t:"~6 weeks"},
+ {n:"85–90% of withdrawal resolved",h:720,t:"~30 days"},
+ {n:"Situational cravings faded",h:2160,t:"~3 months"},
+ {n:"Resting heart rate normalized",h:2160,t:"~3 months"},
+ {n:"Blood pressure settled",h:2160,t:"~12 weeks"}
+];
+const MARKS=[
+ {l:"One day",h:24,x:"24H"},{l:"Three days",h:72,x:"72H"},{l:"One week",h:168,x:"7D"},
+ {l:"Two weeks",h:336,x:"14D"},{l:"Past Attempt 01",h:504,x:"21D"},{l:"One month",h:720,x:"30D"},
+ {l:"Two months",h:1440,x:"60D"},{l:"Ninety days",h:2160,x:"90D"},
+ {l:"Six months",h:4380,x:"6M"},{l:"One year",h:8760,x:"1Y"}
+];
+const money=n=>'$'+n.toLocaleString(undefined,{minimumFractionDigits:n<100?2:0,maximumFractionDigits:n<100?2:0});
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=d=>{const x=d||new Date();return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
 
-function dirUrl(a,b,mode){const p=new URLSearchParams();p.set('api','1');
- p.set('origin',a.q);if(a.pid)p.set('origin_place_id',a.pid);
- p.set('destination',b.q);if(b.pid)p.set('destination_place_id',b.pid);
- p.set('travelmode',mode==='foot'?'walking':'transit');
- return 'https://www.google.com/maps/dir/?'+p.toString();}
-function pinUrl(s){const p=new URLSearchParams();p.set('api','1');p.set('query',s.q);
- if(s.pid)p.set('query_place_id',s.pid);return 'https://www.google.com/maps/search/?'+p.toString();}
-function fullRouteUrl(){const p=new URLSearchParams();p.set('api','1');
- p.set('origin',STOPS[0].q);p.set('destination',STOPS[STOPS.length-1].q);
- p.set('waypoints',STOPS.slice(1,-1).map(s=>s.q).join('|'));
- p.set('travelmode','transit');return 'https://www.google.com/maps/dir/?'+p.toString();}
+(function(){let s='';for(let i=0;i<72;i++){
+  const a=(i/72)*Math.PI*2-Math.PI/2,r1=112,r2=i%6===0?120:117;
+  s+=`<line x1="${130+Math.cos(a)*r1}" y1="${130+Math.sin(a)*r1}" x2="${130+Math.cos(a)*r2}" y2="${130+Math.sin(a)*r2}"${i%6===0?' class="on"':''}/>`;
+}document.getElementById('knurl').innerHTML=s})();
 
-const I_BUS='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 11h16M7 20l1.5-4M17 20l-1.5-4"/><circle cx="8" cy="13.5" r=".6"/><circle cx="16" cy="13.5" r=".6"/></svg>';
-const I_FOOT='<svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M11 21l1.5-6-3-2.5V8l4-1.5 3 3 3 1"/><path d="M9.5 12.5L7 16l-2 5"/></svg>';
-const I_TRAM='<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M12 3V1M8 20l1.5-3M16 20l-1.5-3"/></svg>';
-const I_PIN='<svg viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="11" r="2.5"/></svg>';
-const MODEI={bus:I_BUS,foot:I_FOOT,tram:I_TRAM};
+document.getElementById('sysList').innerHTML=SYS.map((x,i)=>
+ `<div class="sys"><div class="sysrow"><div class="sysname">${x.n}</div>
+  <div class="syspct" id="t${i}">0%</div></div>
+  <div class="track"><div class="fill" id="f${i}" style="width:0%"></div></div>
+  <div class="systime">TYPICAL: ${x.t.toUpperCase()}</div></div>`).join('');
+document.getElementById('msList').innerHTML=MARKS.map(x=>
+ `<div class="ms" data-h="${x.h}"><div class="msbox">✓</div>
+  <div class="msl">${x.l}</div><div class="msx">${x.x}</div></div>`).join('');
+document.getElementById('sigDate').textContent='09.13.26';
 
-function buildTimeline(){
- const wrap=document.getElementById('timeline');let seg=null;
- STOPS.forEach((s,i)=>{
-  if(s.seg!==seg){seg=s.seg;const S=SEGS[seg];
-   const h=document.createElement('div');h.className='seg s-'+S[0];
-   h.innerHTML='<span class="seg-chip">'+(S[0]==='bus'?'Bus':S[0]==='tram'?'Tram':'Walk')+'</span>'
-     +'<div class="seg-n">'+S[1]+'</div><div class="seg-t">'+S[2]+'</div>';
-   wrap.appendChild(h);}
-  if(i>0){const leg=document.createElement('div');leg.className='leg m-'+s.mode;
-   leg.innerHTML='<div class="leg-in"><a href="'+dirUrl(STOPS[i-1],s,s.mode)+'" target="_blank" rel="noopener">'
-     +MODEI[s.mode]+s.legTxt+'</a><span class="leg-mode">'+s.legMode+'</span></div>'
-     +(s.legNote?'<div class="leg-note">'+s.legNote+'</div>':'');
-   wrap.appendChild(leg);}
-  const c=document.createElement('article');
-  c.className='stop n-'+s.mode+(s.interchange?' interchange':'');c.id='stop-'+s.n;
-  let menu='';
-  if(s.menu)menu=s.menu.map(m=>'<div class="opt"><h4>'+m.name
-    +(m.pick?'<span class="pick">Take this</span>':'')+'</h4><div class="meta">'+m.meta+'</div>'
-    +'<p class="why">'+m.why+'</p><a class="mini" href="'+pinUrl(m)+'" target="_blank" rel="noopener">'
-    +I_PIN+' Open in Maps</a></div>').join('');
-  let stats='';
-  if(s.stats)stats='<div class="stats">'+s.stats.map(x=>'<div><div class="sv">'+x[0]+'</div><div class="sl">'+x[1]+'</div></div>').join('')+'</div>';
-  c.innerHTML='<div class="s-top"><div class="s-time"><span class="hh">'+s.t+'</span><span class="dur">'+s.dur+'</span></div>'
-   +'<div class="s-meta"><div class="s-kind">'+s.kind
-   +(s.free?'<span class="tag free">Free</span>':'')
-   +(s.n===2||s.n===3?'<span class="tag pay">Ticket</span>':'')+'</div>'
-   +'<h3 class="s-name">'+s.name+'</h3><div class="s-addr">'+s.addr+'</div>'
-   +'<div class="s-hours">'+s.hours+'</div></div></div>'
-   +'<p class="s-body">'+s.body+'</p>'
-   +(s.order?'<div class="s-order"><div class="o-l">What to do here</div><p>'+s.order+'</p></div>':'')
-   +stats+menu+(s.note?'<p class="s-note">'+s.note+'</p>':'')
-   +'<div class="s-acts">'
-   +(i>0?'<a class="act primary" href="'+dirUrl(STOPS[i-1],s,s.mode)+'" target="_blank" rel="noopener">'
-     +MODEI[s.mode]+' Route from '+STOPS[i-1].n+'</a>':'')
-   +'<a class="act ghost" href="'+pinUrl(s)+'" target="_blank" rel="noopener">'+I_PIN+' Open in Maps</a></div>';
-  wrap.appendChild(c);});
+/* ════════ CHECK-IN ════════ */
+let draft={drank:null,crav:null,mood:null};
+function renderCI(){
+  const k=dayKey(), done=logs[k];
+  const b=document.getElementById('ciBody');
+  if(done){
+    document.getElementById('ciMeta').textContent='LOGGED TODAY';
+    b.innerHTML=`<div class="cidone"><div class="dk">Logged</div>
+      <div class="db">${done.drank==='yes'?'Drank today.':'No drinking.'} Cravings: ${done.crav||'—'}.
+      ${done.note?'<br>“'+done.note.replace(/</g,'&lt;')+'”':''}</div></div>
+      <button class="btn ghost" id="ciRedo">Edit today's log</button>`;
+    document.getElementById('ciRedo').onclick=()=>{delete logs[k];save();renderCI()};
+    return;
+  }
+  document.getElementById('ciMeta').textContent='NOT YET TODAY';
+  b.innerHTML=`<div class="ci">
+    <div class="ciq">Drinking today?</div>
+    <div class="cirow c2" data-f="drank">
+      <div class="opt" data-v="no">NO</div><div class="opt" data-v="yes">YES</div></div>
+    <div class="ciq">Cravings?</div>
+    <div class="cirow c3" data-f="crav">
+      <div class="opt" data-v="none">NONE</div><div class="opt" data-v="handled">HANDLED</div>
+      <div class="opt" data-v="close">CLOSE CALL</div></div>
+    <div class="ciq">How are you actually doing?</div>
+    <div class="cirow c4" data-f="mood">
+      <div class="opt" data-v="rough">ROUGH</div><div class="opt" data-v="ok">OK</div>
+      <div class="opt" data-v="good">GOOD</div><div class="opt" data-v="strong">STRONG</div></div>
+    <div class="ciq">One line — what's going on?</div>
+    <textarea id="ciNote" placeholder="Optional. Future you reads this."></textarea>
+    <button class="btn" id="ciSave">Log it</button></div>`;
+  b.querySelectorAll('.cirow').forEach(row=>{
+    row.onclick=e=>{const o=e.target.closest('.opt');if(!o)return;
+      row.querySelectorAll('.opt').forEach(x=>x.className='opt');
+      const v=o.dataset.v;
+      o.className='opt sel'+(['yes','close','rough'].includes(v)?' bad':
+        ['none','strong','good'].includes(v)?' good':'');
+      draft[row.dataset.f]=v;};
+  });
+  document.getElementById('ciSave').onclick=()=>{
+    logs[dayKey()]={drank:draft.drank||'no',crav:draft.crav||'none',
+      mood:draft.mood||'ok',note:document.getElementById('ciNote').value.slice(0,180)};
+    draft={drank:null,crav:null,mood:null};
+    save();renderCI();renderStrip();
+    if(logs[dayKey()].drank==='yes')openDrink();
+  };
+}
+function save(){store.set('nl_logs',JSON.stringify(logs))}
 
- const leg=document.createElement('div');leg.className='leg m-tram';
- leg.innerHTML='<div class="leg-in"><a href="'+dirUrl(STOPS[STOPS.length-1],HOME,'transit')+'" target="_blank" rel="noopener">'
-  +I_TRAM+'Tram · ~15 min</a><span class="leg-mode">11 / 12 / 13</span></div>'
-  +'<div class="leg-note">Any of the three from <b>Schous plass</b> or <b>Olaf Ryes plass</b> straight down Thorvald Meyers gate to <b>Jernbanetorget</b>, then three minutes on foot to the door. Still the same 24-hour ticket you activated at breakfast.</div>';
- wrap.appendChild(leg);
-
- const fin=document.createElement('article');fin.className='stop n-tram';fin.id='stop-fin';
- fin.innerHTML='<div class="s-top"><div class="s-time"><span class="hh">19:50</span><span class="dur">Done</span></div>'
-  +'<div class="s-meta"><div class="s-kind">Home <span class="tag">Last night</span></div>'
-  +'<h3 class="s-name">Hobo</h3><div class="s-addr">Dronningens gate 23–25</div>'
-  +'<div class="s-hours">Alarms at <b>03:55</b></div></div></div>'
-  +'<p class="s-body">Bags packed tonight, not at four in the morning. Three things before you sleep: <strong>ask the desk for an express check-out</strong> (their window doesn\u2019t open until 06:00 and you leave at 04:25), <strong>check tomorrow\u2019s first Flytoget in the app</strong>, and put the tax-free forms and both passports somewhere you can reach without opening a bag.</p>'
-  +'<p class="s-note">You landed here on the 11th at nine at night and you leave before dawn on the 14th. Two days. You did the fjord, the shops, the Opera roof, two polar ships, the last wooden street in the old city and the quarter people squatted and kept. That\u2019s a good haul for two days.</p>'
-  +'<div class="s-acts"><a class="act ghost" href="'+pinUrl(HOME)+'" target="_blank" rel="noopener">'+I_PIN+' Open in Maps</a></div>';
- wrap.appendChild(fin);
+function renderStrip(){
+  const out=[],today=dayKey();
+  for(let i=27;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const k=dayKey(d),l=logs[k];
+    let c='sq';
+    if(new Date(k+'T12:00:00')<new Date(ANCHOR)) c+='';
+    else if(l){c+=l.crav==='close'?' close':l.drank==='yes'?' drink':' ok'}
+    if(k===today)c+=' today';
+    out.push(`<div class="${c}" title="${k}"></div>`);
+  }
+  document.getElementById('strip').innerHTML=out.join('');
+  const n=Object.keys(logs).length;
+  document.getElementById('stripMeta').textContent=n?`${n} LOGGED`:'START LOGGING';
 }
 
-let map=null,markers={},bounds=null;
-function buildMap(){
- if(typeof L==='undefined'){document.getElementById('map').style.display='none';
-  document.getElementById('mapFail').style.display='block';
-  document.getElementById('failLink').href=fullRouteUrl();return;}
- map=L.map('map',{scrollWheelZoom:false});
- L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-  {subdomains:'abcd',maxZoom:20,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
- const COL={bus:'#C8102E',foot:'#2B3A55',tram:'#00706A'};
- const DASH={bus:null,foot:'2 9',tram:'14 8'};
- for(let i=1;i<STOPS.length;i++){
-  const a=STOPS[i-1],b=STOPS[i],m=b.mode;
-  L.polyline([[a.lat,a.lon],[b.lat,b.lon]],{color:'#FFFFFF',weight:8,opacity:.95}).addTo(map);
-  L.polyline([[a.lat,a.lon],[b.lat,b.lon]],
-   {color:COL[m],weight:4,opacity:.92,dashArray:DASH[m],lineCap:'round'}).addTo(map);}
- const last=STOPS[STOPS.length-1];
- L.polyline([[last.lat,last.lon],[59.9114,10.7471]],{color:'#FFFFFF',weight:8,opacity:.95}).addTo(map);
- L.polyline([[last.lat,last.lon],[59.9114,10.7471]],
-  {color:COL.tram,weight:4,opacity:.92,dashArray:'14 8',lineCap:'round'}).addTo(map);
- STOPS.forEach((s,i)=>{
-  const cls=s.mode==='bus'?'b':s.mode==='tram'?'t':'';
-  const icon=L.divIcon({className:'',iconSize:[27,27],iconAnchor:[13,13],
-   html:'<div class="mk '+cls+'" data-n="'+s.n+'">'+s.n+'</div>'});
-  const mk=L.marker([s.lat,s.lon],{icon:icon,title:s.n+'. '+s.name}).addTo(map);
-  mk.bindPopup('<div class="pop-n">Stop '+s.n+' \u00b7 '+s.t+' \u00b7 '+(s.legMode||'Start')+'</div>'
-   +'<div class="pop-t">'+s.name+'</div>'
-   +(i>0?'<a class="pop-a" href="'+dirUrl(STOPS[i-1],s,s.mode)+'" target="_blank" rel="noopener">Route here</a>':'')
-   +'<a class="pop-b" href="#stop-'+s.n+'">Details</a>',{maxWidth:250});
-  mk.on('click',()=>select(s.n,false));markers[s.n]=mk;});
- bounds=L.latLngBounds(STOPS.map(s=>[s.lat,s.lon]));map.fitBounds(bounds,{padding:[32,32]});
- map.on('click',()=>map.scrollWheelZoom.enable());
+/* ════════ DRINKING ════════ */
+const dov=document.getElementById('dov');
+function openDrink(){dov.className='on'}
+document.getElementById('drinkBtn').onclick=openDrink;
+document.getElementById('dovClose').onclick=()=>{dov.className=''};
+document.getElementById('dovArm').onclick=()=>{
+  armedNight=dayKey();store.set('nl_armed',armedNight);
+  dov.className='';renderArmed();
+};
+function renderArmed(){
+  const a=document.getElementById('armed');
+  a.className=(armedNight===dayKey())?'on':'';
 }
 
-function select(n,scroll){
- const s=STOPS.find(x=>x.n===n),i=STOPS.indexOf(s);
- document.querySelectorAll('.mk').forEach(e=>e.classList.toggle('on',+e.dataset.n===n));
- document.querySelectorAll('.stop').forEach(c=>c.classList.toggle('on',c.id==='stop-'+n));
- document.getElementById('barLab').textContent='Stop '+n+' of 9 \u00b7 '+s.t+' \u00b7 '+(s.legMode||'On foot');
- document.getElementById('barName').textContent=s.name;
- document.getElementById('barGo').href=i>0?dirUrl(STOPS[i-1],s,s.mode):pinUrl(s);
- document.getElementById('mapHint').textContent=s.name;
- const pct=(i/(STOPS.length-1))*100;
- document.getElementById('trackDone').style.width=pct+'%';
- document.getElementById('car').style.left=pct+'%';
- if(scroll){const el=document.getElementById('stop-'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
-}
-function nowStop(){const d=new Date();
- const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
- if(day!=='2026-08-13')return 1;
- const hm=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
- let p=1;STOPS.forEach(s=>{if(s.t<=hm)p=s.n;});return p;}
-function tick(){document.getElementById('vClock').textContent=
- new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());}
-async function weather(){
- try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=59.9114&longitude=10.7471'
-  +'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset'
-  +'&timezone=Europe%2FOslo&start_date=2026-08-13&end_date=2026-08-13');
-  if(!r.ok)throw 0;const d=(await r.json()).daily;
-  const rain=d.precipitation_probability_max?d.precipitation_probability_max[0]:null;
-  document.getElementById('vTemp').textContent=Math.round(d.temperature_2m_max[0])+'\u00b0 / '
-   +Math.round(d.temperature_2m_min[0])+'\u00b0'+(rain!=null&&rain>=30?'  \u2602'+rain+'%':'');
-  document.getElementById('vSun').textContent=d.sunset[0].slice(11,16);
- }catch(e){document.getElementById('vTemp').textContent='\u2014';
-  document.getElementById('vSun').textContent='~21:00';}}
+/* ════════ TRADE ════════ */
+const ov=document.getElementById('ov'),pouch=document.getElementById('ovPouch');
+document.getElementById('tradeBtn').onclick=()=>{
+  const V=VOICES[Math.floor(Math.random()*VOICES.length)];
+  document.getElementById('ovVoice').textContent='“'+V.v+'”';
+  document.getElementById('ovWho').textContent='— '+V.w;
+  document.getElementById('ovLine').textContent=LINES[Math.floor(Math.random()*LINES.length)];
+  pouch.className='pouch';void pouch.offsetWidth;pouch.className='pouch kill';
+  ov.className='ov on';document.getElementById('ovClose').focus();
+};
+document.getElementById('ovClose').onclick=()=>{
+  ov.className='ov';cravings++;store.set('nl_crav',cravings);tick();
+};
 
-buildTimeline();buildMap();
-document.getElementById('btnFit').addEventListener('click',()=>{if(map&&bounds)map.fitBounds(bounds,{padding:[32,32]});});
-document.getElementById('btnNow').addEventListener('click',()=>{const n=nowStop();select(n,true);
- if(map&&markers[n]){map.setView(markers[n].getLatLng(),16);markers[n].openPopup();}});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#stop-"]');if(!a)return;
- e.preventDefault();const n=+a.getAttribute('href').replace('#stop-','');
- if(map)map.closePopup();select(n,true);});
-select(nowStop(),false);tick();setInterval(tick,20000);weather();
+document.getElementById('holdBtn').onclick=()=>{
+  if(holdEnd>Date.now())return;
+  holdEnd=Date.now()+6e5;holdTask=TASKS[Math.floor(Math.random()*TASKS.length)];
+  store.set('nl_hold',holdEnd);store.set('nl_task',holdTask);tick();
+  document.getElementById('holdCard').scrollIntoView({block:'center'});
+};
+
+/* ════════ TICK ════════ */
+function tick(){
+  const now=Date.now(),diff=Math.max(0,now-ANCHOR),hrs=diff/36e5;
+  const d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),
+        m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1000);
+  document.getElementById('lidDays').textContent=d;
+  document.getElementById('lidClock').textContent=`${pad(h)}:${pad(m)}:${pad(s)}`;
+  document.getElementById('hdrTick').textContent=`${d}d ${pad(h)}h`;
+  document.getElementById('ovReset').textContent=`${d}d ${pad(h)}h`;
+  document.getElementById('phase').textContent=
+    hrs<24?'FIRST DAY':hrs<72?'CLEARING':hrs<168?'THE HARD PART':hrs<720?'HOLDING':'ESTABLISHED';
+
+  const next=MARKS.find(x=>hrs<x.h),prev=[...MARKS].reverse().find(x=>hrs>=x.h);
+  const lo=prev?prev.h:0,hi=next?next.h:MARKS[MARKS.length-1].h;
+  const p=next?Math.min(1,(hrs-lo)/(hi-lo)):1;
+  document.getElementById('arc').style.strokeDashoffset=(2*Math.PI*98)*(1-p);
+  document.getElementById('nextUp').textContent=next
+    ?`${Math.round((hi-hrs)*10)/10} h to ${next.l.toLowerCase()}`:'Every mark cleared.';
+
+  const sk=(diff/864e5)*PPD;
+  document.getElementById('lPouch').textContent=Math.round(sk).toLocaleString();
+  document.getElementById('lCash').textContent=money(sk*PER);
+  document.getElementById('lMg').textContent=Math.round(sk*MG).toLocaleString()+' mg';
+  document.getElementById('lHrs').textContent=Math.round(hrs).toLocaleString()+' h';
+  document.getElementById('lCrav').textContent=cravings;
+
+  const done=SYS.filter(x=>hrs>=x.h).length;
+  document.getElementById('bodyMeta').textContent=`${done} / ${SYS.length} COMPLETE`;
+  SYS.forEach((x,i)=>{
+    const pc=Math.min(100,hrs/x.h*100);
+    document.getElementById('f'+i).style.width=pc+'%';
+    const t=document.getElementById('t'+i);
+    t.textContent=pc>=100?'DONE':Math.floor(pc)+'%';
+    t.className='syspct'+(pc>=100?' sysdone':'');
+  });
+
+  document.getElementById('a2bar').style.width=Math.max(3,Math.min(100,(d/21)*100))+'%';
+  document.getElementById('a2d').textContent=`SEP 13 → DAY ${d}`;
+
+  const hb=document.getElementById('holdBtn'),hc=document.getElementById('holdCard');
+  if(holdEnd>now){
+    const r=holdEnd-now,mm=Math.floor(r/6e4),ss=Math.floor(r%6e4/1000);
+    hb.className='act live';
+    hb.querySelector('.ak').textContent=`${pad(mm)}:${pad(ss)}`;
+    hb.querySelector('.as').innerHTML='Still holding.<br>Stay here.';
+    hc.className='panel show';
+    document.getElementById('holdClock').textContent=`${pad(mm)}:${pad(ss)}`;
+    document.getElementById('holdTask').textContent=holdTask;
+    document.getElementById('holdFill').style.width=(r/6e5*100)+'%';
+  }else{
+    if(hb.className==='act live'){cravings++;store.set('nl_crav',cravings);}
+    hb.className='act';
+    hb.querySelector('.ak').textContent='Hold the line';
+    hb.querySelector('.as').innerHTML="10 min. Cravings<br>don't outlast it";
+    hc.className='panel';
+  }
+
+  let hit=0;
+  document.querySelectorAll('#msList .ms').forEach(el=>{
+    const on=hrs>=parseFloat(el.dataset.h);if(on)hit++;el.classList.toggle('hit',on);
+  });
+  document.getElementById('msMeta').textContent=`${hit} / ${MARKS.length}`;
+  document.getElementById('footLot').textContent=
+    `LOT ${pad(d)} · ANCHOR 09.13.26 00:00 ET · ALL NICOTINE · NO RESET`;
+}
+
+renderCI();renderStrip();renderArmed();tick();
+setInterval(tick,1000);
+setInterval(()=>{renderCI();renderStrip();renderArmed()},6e4);
 </script>
 </body>
 </html>
